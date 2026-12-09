@@ -9,6 +9,7 @@
       "desc": "Бухгалтерское сопровождение селлера маркетплейса, контроль отчётов комиссионера и налоговый учёт.",
       "url": "https://www.wildberries.ru/brands/mr-koff",
       "logo": "assets/img/clients/c3-mrkoff.jpg",
+      "style": "invert",
       "mark": "MK"
     },
     {
@@ -17,6 +18,7 @@
       "desc": "Комплексное ведение учёта, расчёт налогов и документальное сопровождение.",
       "url": "https://obivkimaster.ru/",
       "logo": "assets/img/clients/c2-obivki.png",
+      "style": "badge",
       "mark": "ОМ"
     },
     {
@@ -25,6 +27,7 @@
       "desc": "Бухгалтерия, отчётность, сопровождение поставок и работа с контрагентами.",
       "url": "https://ivanovobrezent.ru/",
       "logo": "assets/img/clients/c6-brezent.png",
+      "style": "clean",
       "mark": "ИБ"
     },
     {
@@ -33,6 +36,7 @@
       "desc": "Ведение учёта, онлайн-кассы и своевременная сдача отчётности.",
       "url": "https://vk.com/sharovnya1",
       "logo": "assets/img/clients/c4-sharovnya.png",
+      "style": "badge",
       "mark": "ШР"
     },
     {
@@ -41,23 +45,25 @@
       "desc": "Регулярное бухгалтерское обслуживание и налоговое сопровождение.",
       "url": "https://xn----dtbhlclbgeydrcjp.xn--p1ai/",
       "logo": "assets/img/clients/c1-yurkov.jpg",
+      "style": "round",
       "mark": "ЮР"
     },
     {
-      "name": "Корпоративный клиент",
-      "category": "Производство и B2B-поставки",
+      "name": "Экран для ванны",
+      "category": "Производство и интернет-торговля",
       "desc": "Ведение учёта, кадры, торги ЭТП и защита интересов перед контролирующими органами.",
       "url": "https://xn--80aafh2aimeaw3kna6a.xn--p1ai/",
       "logo": "assets/img/clients/c5-partner.png",
-      "mark": "Б2"
+      "style": "invert-hue",
+      "mark": "ЭВ"
     }
   ],
   "partners": [
-    { "name": "ПАО Сбербанк", "logo": "assets/img/partners/sber.svg", "note": "Официальный партнёр · АО «Деловая среда»" },
-    { "name": "Банк ВТБ", "logo": "assets/img/partners/vtb.svg", "note": "Банк-партнёр · подбор тарифов РКО" },
-    { "name": "Альфа-Банк", "logo": "assets/img/partners/alfa.svg", "note": "Банк-партнёр · РКО и комплаенс" },
-    { "name": "1С:Предприятие", "logo": "assets/img/partners/1c.svg", "note": "Облачные базы 1С (0 ₽ в тарифе)" },
-    { "name": "СКБ Контур", "logo": "assets/img/partners/kontur.svg", "note": "ТКС, электронная отчётность и ЭДО" },
-    { "name": "Честный ЗНАК", "logo": "assets/img/partners/chz.svg", "note": "Национальная система маркировки" }
+    { "name": "ПАО Сбербанк", "logoDark": "assets/img/partners/sber.svg", "logoLight": "assets/img/partners/sber.svg", "note": "Официальный партнёр · АО «Деловая среда»" },
+    { "name": "Банк ВТБ", "logoDark": "assets/img/partners/vtb-dark.svg", "logoLight": "assets/img/partners/vtb.svg", "note": "Банк-партнёр · подбор тарифов РКО" },
+    { "name": "Альфа-Банк", "logoDark": "assets/img/partners/alfa.svg", "logoLight": "assets/img/partners/alfa.svg", "note": "Банк-партнёр · РКО и комплаенс" },
+    { "name": "1С:Предприятие", "logoDark": "assets/img/partners/1c.svg", "logoLight": "assets/img/partners/1c.svg", "note": "Облачные базы 1С (0 ₽ в тарифе)" },
+    { "name": "СКБ Контур", "logoDark": "assets/img/partners/kontur-dark.svg", "logoLight": "assets/img/partners/kontur.svg", "note": "ТКС, электронная отчётность и ЭДО" },
+    { "name": "Честный ЗНАК", "logoDark": "assets/img/partners/chz-dark.svg", "logoLight": "assets/img/partners/chz.svg", "note": "Национальная система маркировки" }
   ]
 }
