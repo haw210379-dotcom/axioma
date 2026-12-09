@@ -21,8 +21,10 @@ for (const [file, html] of pages) {
   await writeFile(out, html, 'utf8');
 }
 for (const [file, text] of Object.entries(files)) {
-  await writeFile(join(ROOT, file), text, 'utf8');
+  const out = join(ROOT, file);
+  await mkdir(dirname(out), { recursive: true });
+  await writeFile(out, text, 'utf8');
 }
 await writeFile(join(ROOT, '.nojekyll'), '', 'utf8');
 
-console.log(`AXIOMA: собрано ${pages.length} страниц (+ sitemap.xml, robots.txt, .nojekyll)`);
+console.log(`AXIOMA: собрано ${pages.length} страниц (+ ${Object.keys(files).join(', ')}, .nojekyll)`);
