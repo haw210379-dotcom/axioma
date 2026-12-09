@@ -8,8 +8,8 @@
       "category": "Бренд на Wildberries",
       "desc": "Бухгалтерское сопровождение селлера маркетплейса, контроль отчётов комиссионера и налоговый учёт.",
       "url": "https://www.wildberries.ru/brands/mr-koff",
-      "logo": "assets/img/clients/c3-mrkoff.jpg",
-      "style": "invert",
+      "logoDark": "assets/img/clients/c3-mrkoff-dark.png",
+      "logoLight": "assets/img/clients/c3-mrkoff-light.png",
       "mark": "MK"
     },
     {
@@ -26,8 +26,8 @@
       "category": "Текстильное производство и опт",
       "desc": "Бухгалтерия, отчётность, сопровождение поставок и работа с контрагентами.",
       "url": "https://ivanovobrezent.ru/",
-      "logo": "assets/img/clients/c6-brezent.png",
-      "style": "clean",
+      "logoDark": "assets/img/clients/c6-brezent-dark.png",
+      "logoLight": "assets/img/clients/c6-brezent-light.png",
       "mark": "ИБ"
     },
     {

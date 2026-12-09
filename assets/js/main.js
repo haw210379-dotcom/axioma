@@ -16,11 +16,26 @@
     });
   });
 
-  // 2. Тень шапки при скролле
+  // 2. Тень шапки, верхняя линия прогресса чтения и кнопка «Наверх» с кольцом
   const header = $('.header');
-  const onScroll = () => header && header.classList.toggle('is-scrolled', window.scrollY > 10);
+  const progressEl = $('[data-scroll-progress]');
+  const backTopBtn = $('[data-back-top]');
+  const ringCircle = backTopBtn && $('circle', backTopBtn);
+  const RING_C = 125.66;
+  const onScroll = () => {
+    const y = window.scrollY;
+    header && header.classList.toggle('is-scrolled', y > 10);
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, y / max));
+    if (progressEl) progressEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    if (backTopBtn) {
+      backTopBtn.classList.toggle('is-show', y > 380);
+      if (ringCircle) ringCircle.style.strokeDashoffset = String((RING_C * (1 - ratio)).toFixed(2));
+    }
+  };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+  backTopBtn && backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
   // 3. Мобильное меню
   const menu = $('#mobile-menu');
@@ -210,6 +225,14 @@
 
       sumEl.textContent = `${fmt(total)} ₽ / мес`;
       saveEl.textContent = `Экономия ≈ ${fmt(saved)} ₽/мес по сравнению со штатным бухгалтером и налогами на ФОТ`;
+      const ihEl = $('[data-calc-inhouse]', calc);
+      const ourEl = $('[data-calc-ours]', calc);
+      const barEl = $('[data-calc-bar]', calc);
+      const yrEl = $('[data-calc-year]', calc);
+      if (ihEl) ihEl.textContent = `${fmt(inHouse)} ₽`;
+      if (ourEl) ourEl.textContent = `${fmt(total)} ₽`;
+      if (barEl) barEl.style.width = `${Math.max(8, Math.min(100, Math.round((total / inHouse) * 100)))}%`;
+      if (yrEl) yrEl.textContent = `≈ ${fmt(saved * 12)} ₽ / год`;
       linesEl.innerHTML = lines.map(([k, v, isDisc]) =>
         `<div class="calc-res__line${isDisc ? ' calc-res__line--disc' : ''}"><span>${k}</span><b>${v}</b></div>`
       ).join('');
@@ -322,7 +345,75 @@
     openModal(btn.dataset.modal, btn.dataset.context || '');
   });
   modal && modal.addEventListener('click', (e) => { if (e.target === modal || e.target.closest('[data-close]')) closeModal(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal(); toggleMenu(false); } });
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openCmd();
+      return;
+    }
+    if (e.key === 'Escape') { closeModal(); toggleMenu(false); closeCmd(); }
+  });
+
+  // 10b. Командная палитра мгновенного поиска (Ctrl+K)
+  const cmd = $('#cmd-palette');
+  const cmdInput = $('#cmd-input');
+  const cmdItems = cmd ? $$('.cmd__item', cmd) : [];
+  const cmdEmpty = $('#cmd-empty');
+  let cmdIdx = 0;
+
+  const visibleCmdItems = () => cmdItems.filter((el) => !el.hidden);
+  const highlightCmd = () => {
+    const vis = visibleCmdItems();
+    cmdItems.forEach((el) => el.classList.remove('is-sel'));
+    if (vis.length) {
+      cmdIdx = ((cmdIdx % vis.length) + vis.length) % vis.length;
+      vis[cmdIdx].classList.add('is-sel');
+      vis[cmdIdx].scrollIntoView({ block: 'nearest' });
+    }
+  };
+  const filterCmd = (val = '') => {
+    const words = val.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    cmdItems.forEach((el) => {
+      const hay = el.dataset.q || '';
+      const ok = !words.length || words.every((w) => hay.includes(w));
+      el.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (cmdEmpty) cmdEmpty.hidden = shown > 0;
+    cmdIdx = 0;
+    highlightCmd();
+  };
+  const openCmd = () => {
+    if (!cmd) return;
+    cmd.classList.add('is-open');
+    document.body.classList.add('no-scroll');
+    filterCmd(cmdInput ? cmdInput.value : '');
+    setTimeout(() => cmdInput && cmdInput.focus(), 70);
+  };
+  const closeCmd = () => {
+    if (!cmd || !cmd.classList.contains('is-open')) return;
+    cmd.classList.remove('is-open');
+    document.body.classList.remove('no-scroll');
+  };
+  $$('[data-search-open]').forEach((b) => b.addEventListener('click', openCmd));
+  $$('[data-search-close]').forEach((b) => b.addEventListener('click', closeCmd));
+  cmd && cmd.addEventListener('click', (e) => { if (e.target === cmd) closeCmd(); });
+  cmdInput && cmdInput.addEventListener('input', () => filterCmd(cmdInput.value));
+  cmdInput && cmdInput.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); cmdIdx++; highlightCmd(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); cmdIdx--; highlightCmd(); }
+    else if (e.key === 'Enter') {
+      const vis = visibleCmdItems();
+      if (vis[cmdIdx]) { e.preventDefault(); vis[cmdIdx].click(); }
+    }
+  });
+  cmd && $$('[data-cmd-tag]', cmd).forEach((t) => t.addEventListener('click', () => {
+    if (!cmdInput) return;
+    cmdInput.value = t.dataset.cmdTag;
+    filterCmd(cmdInput.value);
+    cmdInput.focus();
+  }));
 
   // 11. Квиз подбора формата
   $$('[data-quiz]').forEach((quiz) => {
