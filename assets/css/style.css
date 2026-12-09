@@ -1431,6 +1431,111 @@ html[data-theme="light"] .marquee { background: rgba(255, 255, 255, .72); }
   background: var(--gold); box-shadow: 0 0 10px rgba(230, 199, 156, .75);
 }
 
+/* ---------- Кликабельная бегущая строка новостей и законов 2026 ---------- */
+.news-ticker {
+  position: relative; display: flex; align-items: stretch; overflow: hidden;
+  margin: 0 0 12px; border-bottom: 1px solid rgba(231, 103, 130, .26);
+  background: linear-gradient(90deg, rgba(24, 13, 36, .92) 0%, rgba(44, 19, 46, .84) 50%, rgba(24, 13, 36, .92) 100%);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .28);
+}
+html[data-theme="light"] .news-ticker {
+  background: linear-gradient(90deg, #faf6f0 0%, #f7edf1 50%, #faf6f0 100%);
+  border-color: rgba(217, 75, 107, .24); box-shadow: none;
+}
+.news-ticker__badge {
+  position: relative; z-index: 3; flex: none; display: inline-flex; align-items: center; gap: 9px;
+  padding: 13px 20px; background: linear-gradient(135deg, rgba(231, 103, 130, .26), rgba(100, 67, 100, .38));
+  border-right: 1px solid rgba(231, 103, 130, .34);
+  font-family: var(--font-display); font-size: 12.5px; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; color: #fff; white-space: nowrap;
+  transition: background .2s ease;
+}
+.news-ticker__badge:hover { background: linear-gradient(135deg, rgba(231, 103, 130, .42), rgba(100, 67, 100, .52)); }
+html[data-theme="light"] .news-ticker__badge { background: rgba(217, 75, 107, .14); color: var(--ink); }
+.news-ticker__dot {
+  width: 8px; height: 8px; border-radius: 50%; flex: none;
+  background: var(--accent-2); box-shadow: 0 0 0 4px rgba(231, 103, 130, .24), 0 0 12px var(--accent-2);
+  animation: livePulse 2s ease-in-out infinite;
+}
+@keyframes livePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .65; transform: scale(.86); } }
+.news-ticker__viewport {
+  flex: 1; min-width: 0; overflow: hidden; display: flex; align-items: center;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+.news-ticker__track {
+  display: flex; align-items: center; width: max-content; gap: 12px; padding: 8px 16px;
+  animation: axiomaNewsScroll 64s linear infinite;
+}
+.news-ticker:hover .news-ticker__track, .news-ticker:focus-within .news-ticker__track { animation-play-state: paused; }
+@keyframes axiomaNewsScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.news-ticker__item {
+  display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+  padding: 6px 14px 6px 8px; border-radius: 999px;
+  background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .09);
+  font-size: 13.5px; font-weight: 500; color: var(--ink-2);
+  transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+.news-ticker__item:hover {
+  background: rgba(231, 103, 130, .18); border-color: rgba(255, 138, 163, .52);
+  color: #fff; transform: translateY(-1px);
+}
+html[data-theme="light"] .news-ticker__item { background: rgba(255, 255, 255, .85); border-color: var(--line); color: var(--ink-2); }
+html[data-theme="light"] .news-ticker__item:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.news-ticker__tag {
+  padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .04em;
+  text-transform: uppercase; background: var(--gold-soft); border: 1px solid rgba(230, 199, 156, .34); color: var(--gold);
+}
+.news-ticker__go {
+  display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 700;
+  color: var(--accent-2); margin-left: 2px;
+}
+.news-ticker__go svg { width: 13px; height: 13px; transition: transform .18s ease; }
+.news-ticker__item:hover .news-ticker__go svg { transform: translateX(3px); }
+.news-ticker__all {
+  position: relative; z-index: 3; flex: none; display: inline-flex; align-items: center; gap: 6px;
+  padding: 0 20px; border-left: 1px solid var(--line); background: rgba(16, 10, 26, .88);
+  font-size: 13px; font-weight: 700; color: var(--gold); white-space: nowrap;
+  transition: color .18s ease, background .18s ease;
+}
+.news-ticker__all:hover { color: #fff; background: rgba(231, 103, 130, .24); }
+.news-ticker__all svg { width: 14px; height: 14px; }
+html[data-theme="light"] .news-ticker__all { background: rgba(255, 255, 255, .92); color: var(--accent-2); }
+
+/* ---------- Раздел новостей и законов (/news/) ---------- */
+.news-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.news-filters button {
+  height: 40px; padding: 0 18px; border-radius: 999px; font-size: 14px; font-weight: 700;
+  background: var(--card); border: 1px solid var(--line); color: var(--ink-2);
+  transition: all .18s ease;
+}
+.news-filters button:hover { border-color: rgba(231, 103, 130, .48); color: var(--accent-2); }
+.news-filters button.is-active { background: var(--grad); border-color: transparent; color: #fff; box-shadow: var(--shadow-accent); }
+.news-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.news-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.news-card { border-radius: var(--r-xl); padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.news-card[hidden] { display: none; }
+.news-card__top { display: flex; align-items: center; gap: 14px; }
+.news-card__meta { display: flex; flex-direction: column; gap: 4px; }
+.news-card__tag {
+  align-self: flex-start; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+  letter-spacing: .05em; text-transform: uppercase; background: var(--gold-soft);
+  border: 1px solid rgba(230, 199, 156, .34); color: var(--gold);
+}
+.news-card__meta small { font-size: 12.5px; color: var(--muted); }
+.news-card h3 { font-family: var(--font-display); font-size: 20px; line-height: 1.26; color: var(--ink); }
+.news-card > p { font-size: 14.5px; color: var(--ink-2); line-height: 1.56; }
+.news-card__kpi {
+  padding: 12px 15px; border-radius: 14px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line);
+  display: flex; align-items: baseline; gap: 10px;
+}
+html[data-theme="light"] .news-card__kpi { background: var(--card-soft); }
+.news-card__kpi b { font-family: var(--font-display); font-size: 17px; color: var(--accent-2); white-space: nowrap; }
+.news-card__kpi span { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.news-card__go { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 6px; font-size: 13.5px; font-weight: 800; color: var(--accent-2); }
+.news-card__go svg { width: 15px; height: 15px; transition: transform .2s ease; }
+.news-card:hover .news-card__go svg { transform: translateX(4px); }
+
 /* ---------- Визуальный счётчик сравнения в калькуляторе ---------- */
 .calc-cmp {
   padding: 15px 16px; border-radius: 16px;
@@ -1633,7 +1738,8 @@ html[data-theme="light"] .cmd__item-ic {
   .hero .tile--a, .hero .tile--b, .hero .tile--c, .hero .tile--d { grid-column: auto; grid-row: auto; min-height: 230px; }
   .hero .tile--d { grid-row: span 2; }
   .stats, .why, .gloss-grid { grid-template-columns: repeat(2, 1fr); }
-  .features, .sub-items, .mistake { grid-template-columns: 1fr; }
+  .features, .sub-items, .mistake, .news-grid--3 { grid-template-columns: 1fr; }
+  .news-grid { grid-template-columns: 1fr; }
   .gloss-facts { grid-template-columns: 1fr; }
   .pains, .services, .clients-grid, .schedule, .cases, .certs { grid-template-columns: repeat(2, 1fr); }
   .dirs, .prose { grid-template-columns: 1fr; }
@@ -1655,7 +1761,9 @@ html[data-theme="light"] .cmd__item-ic {
   .logo__name { font-size: 26px; }
   .logo__sub { font-size: 11.5px; }
   .hero__grid, .stats, .pains, .services, .why, .timeline, .quiz__options, .about__facts, .clients-grid, .features, .sub-items, .gloss-grid, .gloss-facts, .mistake, .calc-sliders, .schedule, .subs, .cases, .docs-list, .dir__list, .certs { grid-template-columns: 1fr; }
-  .feature, .sub-item, .mistake { padding: 20px; }
+  .feature, .sub-item, .mistake, .news-card { padding: 20px; }
+  .news-ticker__badge { padding: 11px 12px; font-size: 11px; }
+  .news-ticker__all { display: none; }
   .cmd__item-cat { display: none; }
   .hero .tile--d { grid-row: auto; min-height: 300px; }
   .partners-strip { grid-template-columns: repeat(2, 1fr); }

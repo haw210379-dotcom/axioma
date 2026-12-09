@@ -62,6 +62,19 @@
     }));
   });
 
+  // 4b. Фильтр новостей законодательства (/news/)
+  const nf = $('[data-news-filters]');
+  const ng = $('[data-news-grid]');
+  if (nf && ng) {
+    const btns = $$('button[data-filter]', nf);
+    const cards = $$('[data-news-cat]', ng);
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const f = b.dataset.filter;
+      btns.forEach((x) => x.classList.toggle('is-active', x === b));
+      cards.forEach((c) => { c.hidden = f !== 'all' && c.dataset.newsCat !== f; });
+    }));
+  }
+
   // 5. Слайдер отзывов
   $$('[data-slider]').forEach((slider) => {
     const sec = slider.closest('section') || slider;
