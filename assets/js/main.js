@@ -86,6 +86,15 @@
     }));
   }
 
+  // 4c. Кнопка паузы / запуска в плавающей ленте новостей законодательства
+  $$('[data-news-ticker]').forEach((tk) => {
+    const btn = $('[data-ticker-toggle]', tk);
+    btn && btn.addEventListener('click', () => {
+      const paused = tk.classList.toggle('is-paused');
+      btn.setAttribute('aria-pressed', String(paused));
+    });
+  });
+
   // 5. Слайдер отзывов
   $$('[data-slider]').forEach((slider) => {
     const sec = slider.closest('section') || slider;
