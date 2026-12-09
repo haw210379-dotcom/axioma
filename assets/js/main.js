@@ -36,6 +36,17 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
   backTopBtn && backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  $$('[data-back-top-link]').forEach((b) => b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' })));
+
+  // 2b. Минималистичная плашка согласия (в стиле stihiarest.ru)
+  const cookieBar = $('#cookie-bar');
+  if (cookieBar && !localStorage.getItem('axioma-cookie-ok')) {
+    cookieBar.hidden = false;
+    $('[data-cookie-ok]', cookieBar)?.addEventListener('click', () => {
+      localStorage.setItem('axioma-cookie-ok', '1');
+      cookieBar.hidden = true;
+    });
+  }
 
   // 3. Мобильное меню
   const menu = $('#mobile-menu');
