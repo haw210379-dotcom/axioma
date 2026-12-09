@@ -365,4 +365,27 @@
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
   }, { rootMargin: '0px 0px -6% 0px' });
   $$('.reveal').forEach((el) => (io ? io.observe(el) : el.classList.add('is-visible')));
+
+  // 13. Стеклянное отражение под курсором и деликатный 3D-наклон карточек (desktop hover)
+  if (canHover && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $$('.gcard, .svc').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        card.style.setProperty('--mx', `${x}px`);
+        card.style.setProperty('--my', `${y}px`);
+        if (card.matches('a.gcard, .gcard--interactive, .svc')) {
+          const rx = (((y / r.height) - 0.5) * -4.2).toFixed(2);
+          const ry = (((x / r.width) - 0.5) * 4.2).toFixed(2);
+          card.style.setProperty('--rx', `${rx}deg`);
+          card.style.setProperty('--ry', `${ry}deg`);
+        }
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
 })();

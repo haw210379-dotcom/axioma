@@ -9,7 +9,7 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const load = async (name) => JSON.parse(await readFile(join(ROOT, 'data/content', `${name}.json`), 'utf8'));
 
 const content = {};
-for (const name of ['site', 'home', 'services', 'tariffs', 'glossary', 'clients']) {
+for (const name of ['site', 'home', 'services', 'service_details', 'tariffs', 'glossary', 'clients']) {
   content[name] = await load(name);
 }
 
