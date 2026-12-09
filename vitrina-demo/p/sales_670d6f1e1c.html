@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru" data-scheme="cobalt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Продажи по точкам и номенклатуре — Платформа</title>
+<link rel="manifest" href="../static/manifest.json">
+<meta name="theme-color" content="#1d63b8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Витрина">
+<link rel="icon" type="image/png" sizes="192x192" href="../static/icon-192.png?v=5">
+<link rel="icon" type="image/svg+xml" href="../static/favicon.svg?v=5">
+<link rel="shortcut icon" href="../static/vitrina.ico?v=5">
+<link rel="apple-touch-icon" href="../static/apple-touch-icon.png?v=5">
+<link rel="stylesheet" href="../static/style.css?v=5">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../reports.html"><img class="brand-ico" src="../static/icon-192.png?v=5" alt="" width="26" height="26"> ГК «Нева-Индустрия» · СПб · Витрина</a>
+  <nav>
+    <a href="../index.html">Руководителю</a>
+    <a href="../reports.html">Отчёты</a>
+    <a href="../sales.html" class="active">Продажи</a>
+    <a href="../osv.html">Бухгалтерия</a>
+    <a href="../docs.html">Документы</a>
+    
+    <a href="../director-brief.html" class="nav-cubes">📋 Досье</a>
+    <a href="../audit-economist.html" class="nav-cubes">🛡 Аудит</a>
+    <a href="../olap-excel.html" class="nav-cubes">🧊 Кубы Excel</a>
+    
+    
+    
+    
+    
+    
+  </nav>
+  <span class="right">
+    <button id="theme-btn" type="button" title="Тёмная тема">🌙</button>
+    <span class="who" title="Публичная демо-витрина"><i class="who-dot"></i>Демо-витрина · Обзор</span> 
+  </span>
+</header>
+<main>
+
+
+<h1>Продажи по точкам и номенклатуре</h1>
+
+<form class="filters" method="get" action="/sales">
+  <label>С даты <input type="date" name="d1" value="2025-01-01"></label>
+  <label>По дату <input type="date" name="d2" value="2025-12-31"></label>
+  <button type="submit">Показать</button>
+  <a class="preset" href="sales_56d56b41ae.html">Этот месяц</a><a class="preset" href="sales_f30c18e312.html">Прошлый месяц</a><a class="preset" href="sales_76b8596c78.html">С начала года</a><a class="preset" href="sales_670d6f1e1c.html">Прошлый год</a>
+</form>
+
+Нажмите на точку, товар, дату или номер документа — раскладка доходит до первичного документа 1С/СБИС.
+
+  <h2>Продажи по точкам СПб</h2>
+  
+  
+  <p class="muted">Строк: 6.
+    <a href="../sales.html">Скачать в Excel</a></p>
+  <div class="scroll"><table class="grid">
+  <tr><th>Точка</th><th>SKU</th><th>Количество</th><th>Выручка, ₽</th><th>Себестоимость, ₽</th><th>Валовая прибыль, ₽</th><th>Маржа</th><th>Доля</th></tr>
+  <tr><td><a href="sales_shop_shop1_8404897e63.html">ТРЦ «Галерея» · Лиговский пр., 30</a></td><td class="num">17</td><td class="num">714</td><td class="num">3 493 807</td><td class="num">1 838 169</td><td class="num">1 655 638</td><td>47,4%</td><td>24,3%</td></tr><tr><td><a href="sales_shop_shop2_bc5ad42e49.html">ДЛТ · Б. Конюшенная, 21 (Флагман)</a></td><td class="num">18</td><td class="num">591</td><td class="num">2 667 268</td><td class="num">1 392 406</td><td class="num">1 274 862</td><td>47,8%</td><td>18,6%</td></tr><tr><td><a href="sales_shop_shop3_47b0bea774.html">«Пассаж» · Невский пр., 48</a></td><td class="num">18</td><td class="num">534</td><td class="num">2 312 952</td><td class="num">1 214 659</td><td class="num">1 098 293</td><td>47,5%</td><td>16,1%</td></tr><tr><td><a href="sales_shop_shop4_3bc05479c9.html">«Севкабель Порт» · Васильевский о-в</a></td><td class="num">18</td><td class="num">461</td><td class="num">2 074 762</td><td class="num">1 093 508</td><td class="num">981 254</td><td>47,3%</td><td>14,4%</td></tr><tr><td><a href="sales_shop_shop5_da30257d4b.html">«Большой Гостиный Двор» · Невский, 35</a></td><td class="num">18</td><td class="num">413</td><td class="num">2 020 884</td><td class="num">1 072 734</td><td class="num">948 150</td><td>46,9%</td><td>14,1%</td></tr><tr><td><a href="sales_shop_shop6_1b5d318236.html">«Охта Молл» · Брантовская дор., 3</a></td><td class="num">18</td><td class="num">381</td><td class="num">1 803 553</td><td class="num">951 739</td><td class="num">851 814</td><td>47,2%</td><td>12,5%</td></tr>
+  <tr class="total"><td>Итого</td><td class="num"></td><td class="num">3 094</td><td class="num">14 373 226</td><td class="num">7 563 214</td><td class="num">6 810 011</td><td></td><td></td></tr>
+  </table></div>
+  
+
+  <h2>Продажи по номенклатуре (ТОП товаров)</h2>
+  
+  
+  <p class="muted">Строк: 18.
+    <a href="../sales.html">Скачать в Excel</a></p>
+  <div class="scroll"><table class="grid">
+  <tr><th>Номенклатура</th><th>Точек</th><th>Количество</th><th>Ср. цена, ₽</th><th>Выручка, ₽</th><th>Себестоимость, ₽</th><th>Прибыль, ₽</th><th>Маржа</th><th>Доля</th></tr>
+  <tr><td><a href="../sales.html">Часы «Ракета · Петродворец»</a></td><td class="num">6</td><td class="num">191</td><td class="num">12 966</td><td class="num">2 476 513</td><td class="num">1 381 759</td><td class="num">1 094 754</td><td>44,2%</td><td>17,2%</td></tr><tr><td><a href="../sales.html">Фарфор ИФЗ «Кобальтовая сетка»</a></td><td class="num">6</td><td class="num">248</td><td class="num">6 475</td><td class="num">1 605 867</td><td class="num">827 768</td><td class="num">778 100</td><td>48,5%</td><td>11,2%</td></tr><tr><td><a href="../sales.html">Кардиган «Василеостровский» Шерсть</a></td><td class="num">6</td><td class="num">282</td><td class="num">4 671</td><td class="num">1 317 167</td><td class="num">707 266</td><td class="num">609 902</td><td>46,3%</td><td>9,2%</td></tr><tr><td><a href="../sales.html">Пальто «Невская мануфактура»</a></td><td class="num">6</td><td class="num">140</td><td class="num">9 022</td><td class="num">1 263 100</td><td class="num">714 202</td><td class="num">548 898</td><td>43,5%</td><td>8,8%</td></tr><tr><td><a href="../sales.html">Свитер «Балтийский бриз» Кашемир</a></td><td class="num">6</td><td class="num">227</td><td class="num">5 494</td><td class="num">1 247 179</td><td class="num">682 664</td><td class="num">564 515</td><td>45,3%</td><td>8,7%</td></tr><tr><td><a href="../sales.html">Плед «Ладога Меринос» Premium</a></td><td class="num">6</td><td class="num">252</td><td class="num">4 873</td><td class="num">1 227 986</td><td class="num">647 377</td><td class="num">580 609</td><td>47,3%</td><td>8,5%</td></tr><tr><td><a href="../sales.html">Платок «Эрмитаж» Натуральный шёлк</a></td><td class="num">6</td><td class="num">154</td><td class="num">5 321</td><td class="num">819 366</td><td class="num">417 203</td><td class="num">402 164</td><td>49,1%</td><td>5,7%</td></tr><tr><td><a href="../sales.html">Худи «Севкабель» Лимитированная серия</a></td><td class="num">6</td><td class="num">205</td><td class="num">3 776</td><td class="num">774 034</td><td class="num">399 820</td><td class="num">374 213</td><td>48,3%</td><td>5,4%</td></tr><tr><td><a href="../sales.html">Подарочный бокс «Белые ночи СПб»</a></td><td class="num">6</td><td class="num">153</td><td class="num">4 269</td><td class="num">653 229</td><td class="num">324 175</td><td class="num">329 054</td><td>50,4%</td><td>4,5%</td></tr><tr><td><a href="../sales.html">Зонт-трость «Невский проспект»</a></td><td class="num">6</td><td class="num">172</td><td class="num">2 987</td><td class="num">513 805</td><td class="num">249 840</td><td class="num">263 964</td><td>51,4%</td><td>3,6%</td></tr><tr><td><a href="../sales.html">Кофеобжарка «Северная Венеция» (1 кг)</a></td><td class="num">6</td><td class="num">250</td><td class="num">1 993</td><td class="num">498 143</td><td class="num">232 988</td><td class="num">265 155</td><td>53,2%</td><td>3,5%</td></tr><tr><td><a href="../sales.html">Шоколад «Фабрика Крупской · Особый» (набор)</a></td><td class="num">6</td><td class="num">234</td><td class="num">1 885</td><td class="num">441 078</td><td class="num">209 728</td><td class="num">231 350</td><td>52,5%</td><td>3,1%</td></tr><tr><td><a href="../sales.html">Термокомплект «Финский залив»</a></td><td class="num">6</td><td class="num">132</td><td class="num">3 288</td><td class="num">433 972</td><td class="num">220 915</td><td class="num">213 057</td><td>49,1%</td><td>3,0%</td></tr><tr><td><a href="../sales.html">Набор «Невская Косметика · Жемчуг»</a></td><td class="num">6</td><td class="num">236</td><td class="num">1 649</td><td class="num">389 275</td><td class="num">178 487</td><td class="num">210 788</td><td>54,1%</td><td>2,7%</td></tr><tr><td><a href="../sales.html">Шарф «Мариинский» Кашемир-модал</a></td><td class="num">6</td><td class="num">130</td><td class="num">2 503</td><td class="num">325 333</td><td class="num">155 935</td><td class="num">169 399</td><td>52,1%</td><td>2,3%</td></tr><tr><td><a href="../sales.html">Сервиз ИФЗ «Императорский сад»</a></td><td class="num">6</td><td class="num">27</td><td class="num">9 438</td><td class="num">254 839</td><td class="num">147 016</td><td class="num">107 823</td><td>42,3%</td><td>1,8%</td></tr><tr><td><a href="../sales.html">Ремень «Адмиралтейский» Премиум кожа</a></td><td class="num">5</td><td class="num">21</td><td class="num">3 453</td><td class="num">72 507</td><td class="num">39 157</td><td class="num">33 349</td><td>46,0%</td><td>0,5%</td></tr><tr><td><a href="../sales.html">Свеча интерьерная «Летний сад»</a></td><td class="num">6</td><td class="num">40</td><td class="num">1 496</td><td class="num">59 832</td><td class="num">26 913</td><td class="num">32 919</td><td>55,0%</td><td>0,4%</td></tr>
+  <tr class="total"><td>Итого</td><td class="num"></td><td class="num">3 094</td><td class="num"></td><td class="num">14 373 226</td><td class="num">7 563 214</td><td class="num">6 810 011</td><td></td><td></td></tr>
+  </table></div>
+  
+
+  <h2>Динамика продаж по дням</h2>
+  
+  
+  <p class="muted">Строк: 31.
+    <a href="../sales.html">Скачать в Excel</a></p>
+  <div class="scroll"><table class="grid">
+  <tr><th>Дата</th><th>SKU</th><th>Количество</th><th>Выручка, ₽</th><th>Валовая прибыль, ₽</th></tr>
+  <tr><td><a href="../sales.html">2025-12-31</a></td><td class="num">15</td><td class="num">85</td><td class="num">409 189</td><td class="num">192 881</td></tr><tr><td><a href="../sales.html">2025-12-30</a></td><td class="num">15</td><td class="num">86</td><td class="num">566 920</td><td class="num">261 209</td></tr><tr><td><a href="../sales.html">2025-12-29</a></td><td class="num">14</td><td class="num">101</td><td class="num">503 185</td><td class="num">235 393</td></tr><tr><td><a href="../sales.html">2025-12-28</a></td><td class="num">16</td><td class="num">115</td><td class="num">502 475</td><td class="num">240 900</td></tr><tr><td><a href="../sales.html">2025-12-27</a></td><td class="num">15</td><td class="num">131</td><td class="num">670 697</td><td class="num">314 782</td></tr><tr><td><a href="../sales.html">2025-12-26</a></td><td class="num">14</td><td class="num">119</td><td class="num">622 293</td><td class="num">289 537</td></tr><tr><td><a href="../sales.html">2025-12-25</a></td><td class="num">13</td><td class="num">86</td><td class="num">356 368</td><td class="num">173 670</td></tr><tr><td><a href="../sales.html">2025-12-24</a></td><td class="num">16</td><td class="num">99</td><td class="num">390 433</td><td class="num">185 654</td></tr><tr><td><a href="../sales.html">2025-12-23</a></td><td class="num">14</td><td class="num">103</td><td class="num">501 898</td><td class="num">235 455</td></tr><tr><td><a href="../sales.html">2025-12-22</a></td><td class="num">14</td><td class="num">70</td><td class="num">265 755</td><td class="num">128 858</td></tr><tr><td><a href="../sales.html">2025-12-21</a></td><td class="num">14</td><td class="num">111</td><td class="num">624 989</td><td class="num">291 336</td></tr><tr><td><a href="../sales.html">2025-12-20</a></td><td class="num">15</td><td class="num">117</td><td class="num">595 443</td><td class="num">278 885</td></tr><tr><td><a href="../sales.html">2025-12-19</a></td><td class="num">13</td><td class="num">125</td><td class="num">678 110</td><td class="num">319 237</td></tr><tr><td><a href="../sales.html">2025-12-18</a></td><td class="num">15</td><td class="num">91</td><td class="num">356 129</td><td class="num">171 169</td></tr><tr><td><a href="../sales.html">2025-12-17</a></td><td class="num">13</td><td class="num">97</td><td class="num">483 476</td><td class="num">226 628</td></tr><tr><td><a href="../sales.html">2025-12-16</a></td><td class="num">16</td><td class="num">91</td><td class="num">421 568</td><td class="num">199 315</td></tr><tr><td><a href="../sales.html">2025-12-15</a></td><td class="num">14</td><td class="num">93</td><td class="num">403 918</td><td class="num">189 959</td></tr><tr><td><a href="../sales.html">2025-12-14</a></td><td class="num">14</td><td class="num">103</td><td class="num">414 235</td><td class="num">200 336</td></tr><tr><td><a href="../sales.html">2025-12-13</a></td><td class="num">13</td><td class="num">104</td><td class="num">472 443</td><td class="num">226 198</td></tr><tr><td><a href="../sales.html">2025-12-12</a></td><td class="num">14</td><td class="num">117</td><td class="num">486 191</td><td class="num">231 525</td></tr><tr><td><a href="../sales.html">2025-12-11</a></td><td class="num">15</td><td class="num">77</td><td class="num">353 769</td><td class="num">170 364</td></tr><tr><td><a href="../sales.html">2025-12-10</a></td><td class="num">13</td><td class="num">89</td><td class="num">425 476</td><td class="num">203 652</td></tr><tr><td><a href="../sales.html">2025-12-09</a></td><td class="num">14</td><td class="num">76</td><td class="num">374 946</td><td class="num">178 441</td></tr><tr><td><a href="../sales.html">2025-12-08</a></td><td class="num">13</td><td class="num">85</td><td class="num">341 955</td><td class="num">164 542</td></tr><tr><td><a href="../sales.html">2025-12-07</a></td><td class="num">13</td><td class="num">124</td><td class="num">429 339</td><td class="num">209 749</td></tr><tr><td><a href="../sales.html">2025-12-06</a></td><td class="num">15</td><td class="num">118</td><td class="num">681 547</td><td class="num">316 435</td></tr><tr><td><a href="../sales.html">2025-12-05</a></td><td class="num">14</td><td class="num">125</td><td class="num">429 893</td><td class="num">212 855</td></tr><tr><td><a href="../sales.html">2025-12-04</a></td><td class="num">14</td><td class="num">85</td><td class="num">472 740</td><td class="num">218 632</td></tr><tr><td><a href="../sales.html">2025-12-03</a></td><td class="num">15</td><td class="num">107</td><td class="num">483 384</td><td class="num">229 759</td></tr><tr><td><a href="../sales.html">2025-12-02</a></td><td class="num">13</td><td class="num">81</td><td class="num">297 522</td><td class="num">143 278</td></tr><tr><td><a href="../sales.html">2025-12-01</a></td><td class="num">16</td><td class="num">83</td><td class="num">356 941</td><td class="num">169 375</td></tr>
+  <tr class="total"><td>Итого</td><td class="num"></td><td class="num">3 094</td><td class="num">14 373 226</td><td class="num">6 810 011</td></tr>
+  </table></div>
+  
+
+  <h2>Первичные документы реализации периода (1С / СБИС)</h2>
+  
+  
+  <p class="muted">Строк: 3.
+    <a href="../sales.html">Скачать в Excel</a></p>
+  <div class="scroll"><table class="grid">
+  <tr><th>Номер</th><th>Вид операции</th><th>Дата</th><th>Сумма, ₽</th></tr>
+  <tr><td><a href="../docs.html">ПР-00001</a></td><td>Реализация (розница)</td><td>2025-12-31</td><td class="num">14 373 226</td></tr><tr><td><a href="../docs.html">ПР-00002</a></td><td>Списание себестоимости</td><td>2025-12-29</td><td class="num">7 563 214</td></tr><tr><td><a href="../docs.html">ПР-00005</a></td><td>Поступление эквайринга</td><td>2025-12-28</td><td class="num">11 211 116</td></tr>
+  <tr class="total"><td>Итого</td><td></td><td></td><td class="num">33 147 556</td></tr>
+  </table></div>
+  
+
+
+</main>
+<script src="../static/theme.js"></script>
+<script>window.__DEMO_BASE="../";</script>
+<script src="../static/demo-runtime.js?v=1"></script>
+</body>
+</html>

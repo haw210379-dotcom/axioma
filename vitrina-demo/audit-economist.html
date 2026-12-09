@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="ru" data-scheme="cobalt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аудит и финконтроль экономиста — Платформа</title>
+<link rel="manifest" href="./static/manifest.json">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Витрина">
+<link rel="icon" type="image/png" sizes="192x192" href="./static/icon-192.png?v=5">
+<link rel="icon" type="image/svg+xml" href="./static/favicon.svg?v=5">
+<link rel="shortcut icon" href="./static/vitrina.ico?v=5">
+<link rel="apple-touch-icon" href="./static/apple-touch-icon.png?v=5">
+<link rel="stylesheet" href="./static/style.css?v=5">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="reports.html"><img class="brand-ico" src="./static/icon-192.png?v=5" alt="" width="26" height="26"> ГК «Нева-Индустрия» · СПб · Витрина</a>
+  <nav>
+    <a href="index.html">Руководителю</a>
+    <a href="reports.html">Отчёты</a>
+    <a href="sales.html">Продажи</a>
+    <a href="osv.html">Бухгалтерия</a>
+    <a href="docs.html">Документы</a>
+    
+    <a href="director-brief.html" class="nav-cubes">📋 Досье</a>
+    <a href="audit-economist.html" class="nav-cubes active">🛡 Аудит</a>
+    <a href="olap-excel.html" class="nav-cubes">🧊 Кубы Excel</a>
+    
+    
+    
+    
+    
+    
+  </nav>
+  <span class="right">
+    <button id="theme-btn" type="button" title="Тёмная тема">🌙</button>
+    <span class="who" title="Публичная демо-витрина"><i class="who-dot"></i>Демо-витрина · Обзор</span> 
+  </span>
+</header>
+<main>
+
+<script src="./static/chart.umd.js"></script>
+<script src="./static/gauge4k.js?v=2"></script>
+<style>
+.ar-wrap { margin:-16px -20px 0; padding:18px 22px 32px; min-height:78vh; background:radial-gradient(1000px 420px at 10% 0%, var(--page-rad1,rgba(124,58,237,.15)), transparent 60%), var(--page-bg,#f3effe); }
+.ar-head { background:var(--hero-grad); color:#fff; border-radius:20px; padding:20px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:16px; box-shadow:0 18px 36px -18px rgba(15,23,42,.48); }
+.ar-head h1 { margin:0; color:#fff; font-size:22px; font-weight:900; }
+.ar-head p { margin:4px 0 0; opacity:.92; font-size:13.5px; }
+.ar-acts { display:flex; gap:8px; flex-wrap:wrap; }
+.ar-btnw { padding:8px 13px; border-radius:10px; background:#fff; color:var(--head-deep,#4c1d95) !important; font-weight:800; font-size:13px; text-decoration:none; border:0; cursor:pointer; }
+.ar-btng { padding:8px 13px; border-radius:10px; background:rgba(255,255,255,.18); color:#fff !important; border:1px solid rgba(255,255,255,.3); font-weight:700; font-size:13px; text-decoration:none; cursor:pointer; }
+
+.g4k-wrap { width:196px; max-width:100%; margin:0 auto; }
+.g4k-canvas { display:block; width:100%; height:auto; aspect-ratio:1/1; }
+
+.ar-top { display:grid; grid-template-columns:260px 1fr; gap:16px; margin-bottom:16px; align-items:stretch; }
+@media (max-width:960px) { .ar-top { grid-template-columns:1fr; } }
+.ar-gcard { background:linear-gradient(145deg,#1e1044 0%,#3b177d 58%,#5b21b6 100%); color:#fff; border:1px solid rgba(255,255,255,.22); border-radius:20px; padding:16px 14px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 18px 36px -14px rgba(46,16,101,.55), inset 0 1px 0 rgba(255,255,255,.26); }
+.ar-gcard .ar-gtitle { font-size:12px; font-weight:800; color:rgba(255,255,255,.92); text-transform:uppercase; letter-spacing:.45px; margin-bottom:8px; }
+.ar-gcard .pill { margin-top:10px; background:rgba(255,255,255,.18); color:#fff; border:1px solid rgba(255,255,255,.32); }
+
+.ar-mgrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+@media (max-width:680px) { .ar-mgrid { grid-template-columns:1fr; } }
+.ar-gcard, .ar-mcard { text-decoration:none; transition:transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s ease; cursor:pointer; }
+.ar-gcard:hover, .ar-mcard:hover { transform:translateY(-3px); box-shadow:0 22px 40px -14px rgba(15,23,42,.52), inset 0 1px 0 rgba(255,255,255,.42); }
+.ar-cue { display:inline-flex; align-items:center; gap:5px; margin-top:8px; font-style:normal; font-size:11.5px; font-weight:800; color:rgba(255,255,255,.94); background:rgba(15,23,42,.22); border:1px solid rgba(255,255,255,.26); padding:3px 10px; border-radius:999px; align-self:flex-start; }
+.ar-gcard .ar-cue { align-self:center; }
+.ar-mcard { position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; color:#fff; background:linear-gradient(135deg,#4338ca 0%,#6d28d9 100%); border:1px solid rgba(255,255,255,.25); border-radius:18px; padding:16px 18px; box-shadow:0 16px 32px -14px rgba(15,23,42,.42), inset 0 1px 0 rgba(255,255,255,.32); }
+.ar-mcard::before { content:''; position:absolute; top:-42%; right:-18%; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.22) 0%,transparent 68%); pointer-events:none; }
+.ar-mcard.st-ok { background:linear-gradient(135deg,#047857 0%,#059669 55%,#10b981 100%); }
+.ar-mcard.st-teal { background:linear-gradient(135deg,#0f766e 0%,#0891b2 55%,#06b6d4 100%); }
+.ar-mcard.st-warn { background:linear-gradient(135deg,#b45309 0%,#d97706 55%,#f59e0b 100%); }
+.ar-mcard.st-bad { background:linear-gradient(135deg,#b91c1c 0%,#e11d48 55%,#f43f5e 100%); }
+.ar-mcard.st-violet { background:linear-gradient(135deg,#4338ca 0%,#6d28d9 55%,#8b5cf6 100%); }
+.ar-mcard span { display:block; font-size:11.5px; font-weight:800; text-transform:uppercase; color:rgba(255,255,255,.88); letter-spacing:.4px; }
+.ar-mcard b { display:block; font-size:26px; font-weight:900; color:#fff; margin:6px 0 4px; text-shadow:0 2px 10px rgba(15,23,42,.22); }
+.ar-mcard small { display:block; font-size:12.5px; color:rgba(255,255,255,.94); line-height:1.45; }
+.ar-mcard small b { display:inline; font-size:inherit; margin:0; }
+.ar-mcard .pill { display:inline-block; align-self:flex-start; width:auto; margin-top:6px; background:rgba(255,255,255,.20); color:#fff; border:1px solid rgba(255,255,255,.34); }
+
+.ar-sec { background:#fff; border:1px solid var(--soft-line,#ddd6fe); border-radius:18px; padding:16px 18px; margin-bottom:16px; box-shadow:0 12px 28px -18px rgba(15,23,42,.28); min-width:0; max-width:100%; box-sizing:border-box; }
+.ar-sec h2 { margin:0 0 12px; font-size:17px; color:var(--head-deep); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+.ar-h2r { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.ar-sec .scroll { max-width:100%; overflow-x:auto; }
+.ar-2col { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:16px; }
+@media (max-width:980px) { .ar-2col { grid-template-columns:1fr; } }
+
+.xl-pill { display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; padding:0; border-radius:12px; background:linear-gradient(145deg,#107c41 0%,#185c37 100%); color:#fff !important; text-decoration:none !important; border:1px solid rgba(255,255,255,.32); box-shadow:0 8px 18px -8px rgba(16,124,65,.78), inset 0 1px 0 rgba(255,255,255,.35); transition:transform .18s ease, box-shadow .18s ease, filter .18s ease; flex-shrink:0; }
+.xl-pill:hover { transform:translateY(-2px) scale(1.06); box-shadow:0 12px 22px -8px rgba(16,124,65,.88), inset 0 1px 0 rgba(255,255,255,.45); filter:brightness(1.08); }
+.xl-pill svg { width:30px; height:30px; display:block; }
+
+.pill { display:inline-block; padding:2px 9px; border-radius:999px; font-size:11.5px; font-weight:800; }
+.pill.ok { background:#dcfce7; color:#166534; }
+.pill.warn { background:#fef3c7; color:#92400e; }
+.pill.bad, .pill.high { background:#fee2e2; color:#991b1b; }
+.pill.med { background:#fef3c7; color:#92400e; }
+
+.find-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+@media (max-width:780px) { .find-grid { grid-template-columns:1fr; } }
+.find-card { display:flex; flex-direction:column; justify-content:space-between; border:1px solid #cbd5e1; border-left:6px solid var(--head); border-radius:14px; padding:13px 15px; background:linear-gradient(135deg,#f8fafc,#eef2ff); }
+.find-card.bad { border-color:#fecdd3; border-left-color:#dc2626; background:linear-gradient(135deg,#fff1f2,#ffe4e6); }
+.find-card.warn { border-color:#fde68a; border-left-color:#d97706; background:linear-gradient(135deg,#fffbeb,#fef3c7); }
+.find-card.ok { border-color:#a7f3d0; border-left-color:#059669; background:linear-gradient(135deg,#ecfdf5,#d1fae5); }
+.find-card h3 { margin:6px 0 4px; font-size:14.5px; color:#0f172a; }
+.find-card p { margin:0 0 6px; font-size:12.5px; color:#334155; }
+.find-act { font-size:12px; font-weight:700; color:var(--head-deep); }
+.find-foot { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:10px; padding-top:8px; border-top:1px dashed rgba(15,23,42,.14); }
+.find-link { font-size:12px; font-weight:800; color:var(--head-deep); text-decoration:none; padding:4px 9px; border-radius:8px; background:rgba(255,255,255,.72); border:1px solid rgba(109,40,217,.22); }
+.find-link:hover { background:#fff; }
+
+.proof-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+@media (max-width:960px) { .proof-grid { grid-template-columns:1fr; } }
+.proof-card { border:1px solid #ddd6fe; border-top:4px solid #6d28d9; border-radius:14px; padding:13px 15px; background:linear-gradient(180deg,#faf8ff,#ffffff); min-width:0; }
+.proof-card.pc-em { border-top-color:#059669; background:linear-gradient(180deg,#f0fdf6,#ffffff); }
+.proof-card.pc-tl { border-top-color:#0891b2; background:linear-gradient(180deg,#ecfeff,#ffffff); }
+.proof-card.pc-vl { border-top-color:#6d28d9; background:linear-gradient(180deg,#f5f3ff,#ffffff); }
+.proof-card.pc-dk { border-top-color:#4c1d95; background:linear-gradient(180deg,#f3e8ff,#ffffff); }
+.proof-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px; }
+.proof-head h3 { margin:0; font-size:14.5px; color:#0f172a; }
+.proof-formula { font-family:Consolas,monospace; font-size:11.5px; padding:6px 9px; border-radius:8px; background:#0f172a; color:#e2e8f0; margin:6px 0 8px; overflow-x:auto; white-space:nowrap; }
+.proof-links { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; font-size:12px; font-weight:700; }
+.proof-links a { color:var(--head-deep); text-decoration:none; }
+.proof-links a:hover { text-decoration:underline; }
+.src-strip { display:flex; flex-wrap:wrap; gap:8px; margin:-4px 0 10px; font-size:12px; color:#475569; align-items:center; }
+.src-chip { padding:3px 8px; border-radius:8px; background:#f5f3ff; border:1px solid #ddd6fe; font-weight:700; color:#4c1d95; text-decoration:none; }
+.src-chip:hover { background:#ede9fe; }
+
+.ar-pulse { animation:arPulse 1.6s ease; }
+@keyframes arPulse { 0% { box-shadow:0 0 0 0 rgba(124,58,237,.65); } 35% { box-shadow:0 0 0 8px rgba(124,58,237,.25); } 100% { box-shadow:0 12px 28px -18px rgba(15,23,42,.28); } }
+
+html.dark .ar-wrap { background:#0b1220; }
+html.dark .ar-sec, html.dark .proof-card { background:#16233b; border-color:#2b3a55; color:#e2e8f0; }
+html.dark .find-card { background:#111b2e; border-color:#2b3a55; }
+html.dark .find-card h3, html.dark .proof-head h3 { color:#f8fafc; }
+html.dark .find-card p { color:#cbd5e1; }
+html.dark .find-foot { border-top-color:rgba(255,255,255,.12); }
+html.dark .find-link { background:rgba(30,41,59,.9); color:#e2e8f0; border-color:#334155; }
+html.dark .src-chip { background:#1e293b; border-color:#334155; color:#c4b5fd; }
+@media print { header.top, .ar-acts, .xl-pill, .find-link { display:none !important; } .ar-wrap { margin:0; padding:0; background:#fff !important; } }
+</style>
+
+
+
+<div class="ar-wrap">
+  <div class="ar-head">
+    <div>
+      <h1>🛡 Аудит и финансовый контроль экономиста</h1>
+      <p>Период 2026-12-01 — 2026-12-31 · Цифровой форензик-анализ: Закон Бенфорда (MAD/χ²), Modified Z-Score & IQR, Altman Z″, Beneish M-Score, МСА 320/315/330, сверка 1С и СБИС</p>
+    </div>
+    <div class="ar-acts">
+      <a class="ar-btng" href="olap-excel.html">🧊 Кубы Excel</a>
+      <button type="button" class="ar-btng" onclick="window.print()">🖨 Печать / PDF</button>
+      <a class="ar-btnw" href="downloads/audit_economist_export_docx_8bd5edcead.docx">📄 Скачать отчёт в Word (.docx)</a>
+      <a class="ar-btnw" href="downloads/audit_economist_export_xlsx_5fb0ae5eb1.xlsx">⬇ Выгрузить в Excel (.xlsx)</a>
+    </div>
+  </div>
+
+  <div class="ar-top">
+    <a class="ar-gcard ar-jump" href="#sec-score-calc">
+      <div class="ar-gtitle">Индекс надёжности учёта</div>
+      <div class="g4k-wrap" style="width:184px;max-width:100%;margin:0 auto"><canvas id="aud_sc_g_c" class="g4k-canvas g4k-big" width="440" height="440" data-mode="big" data-val="67.00" data-max="100.00" data-sfx="" data-dec="0" data-invert="0" data-zones="1" aria-label="67.0"></canvas></div>
+      <span class="pill warn">Требуются выборочные процедуры (67/100)</span>
+      <em class="ar-cue">↓ Из чего сложен балл</em>
+    </a>
+    <div class="ar-mgrid">
+      <a class="ar-mcard ar-jump st-bad" href="#sec-benford">
+        <div>
+          <span>Закон Бенфорда (цифры 1–9)</span>
+          <b>MAD 1,96%</b>
+          <small>χ² = 433.2 · 9593 сумм<br><span class="pill bad">Существенное отклонение — углублённый контроль</span></small>
+        </div>
+        <em class="ar-cue">↓ Таблица цифр и источники</em>
+      </a>
+      <a class="ar-mcard ar-jump st-ok" href="#sec-calc-altman">
+        <div>
+          <span>Индекс банкротства Altman Z″</span>
+          <b>10,19</b>
+          <small>Z″ &gt; 2,6 — устойчивая зона<br><span class="pill ok">Зелёная зона (высокая устойчивость)</span></small>
+        </div>
+        <em class="ar-cue">↓ Откуда Z″ = 10,19 (ОСВ и P&amp;L)</em>
+      </a>
+      <a class="ar-mcard ar-jump st-ok st-teal" href="#sec-calc-beneish">
+        <div>
+          <span>Достоверность отчётности Beneish M</span>
+          <b>-2,67</b>
+          <small>GMI 1.0 · SGI 1.0 · SGAI 1.0 · DSRI 1.0<br><span class="pill ok">Признаков искажения нет (M ≤ −1,78)</span></small>
+        </div>
+        <em class="ar-cue">↓ Откуда факторы и формула</em>
+      </a>
+      <a class="ar-mcard ar-jump st-violet" href="#sec-calc-msa320">
+        <div>
+          <span>МСА 320 · Уровни существенности</span>
+          <b>213 098 ₽</b>
+          <small>Рабочая (75%): <b>159 824 ₽</b><br>Порог малозначительности (5%): <b>10 655 ₽</b></small>
+        </div>
+        <em class="ar-cue">↓ Откуда пороги МСА 320</em>
+      </a>
+    </div>
+  </div>
+
+  <div class="ar-sec" id="sec-findings">
+    <h2>Реестр аудиторских замечаний и процедур (МСА)
+      <span class="ar-h2r">
+        <span class="pill warn">4 процедуры</span>
+        
+<a class="xl-pill" href="downloads/audit_economist_export_xlsx_5fb0ae5eb1.xlsx" title="Скачать в Excel: Весь аудит в Excel" aria-label="Скачать в Excel: Весь аудит в Excel">
+  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="10" y="4" width="18" height="24" rx="2.5" fill="#21A366"/>
+    <rect x="19" y="4" width="9" height="6" rx="1" fill="#33C481"/>
+    <rect x="19" y="10" width="9" height="6" fill="#21A366"/>
+    <rect x="19" y="16" width="9" height="6" fill="#107C41"/>
+    <rect x="19" y="22" width="9" height="6" rx="1" fill="#185C37"/>
+    <path d="M10 10h9v12h-9z" fill="#185C37"/>
+    <rect x="3" y="8" width="16" height="16" rx="3" fill="#0F6B37" stroke="#E2F8EC" stroke-width="1.2"/>
+    <path d="M8.1 12.2l2.9 3.8-3 3.9h2.2l1.9-2.6 1.9 2.6h2.2l-3-3.9 2.9-3.8h-2.1l-1.9 2.5-1.8-2.5H8.1z" fill="#FFFFFF"/>
+  </svg>
+</a>
+
+      </span>
+    </h2>
+    <div class="find-grid">
+      
+      <div class="find-card bad">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <b style="font-size:12px;color:var(--head)">AUD-01 · Закон Бенфорда (цифровой аудит)</b>
+            <span class="pill bad">Замечание</span>
+          </div>
+          <h3>Распределение первых цифр: MAD = 1.96% (пик отклонения на цифре «1»: 5.51%)</h3>
+          <p>Проверено 9 593 сумм из продаж, касс ОФД, документов ОСВ и затрат. Критерий Нигрини: Существенное отклонение — углублённый контроль; χ² = 433.2.</p>
+          <div class="find-act">→ Проверить пакет операций на цифру «1» превышающих порог существенности 10 655 ₽.</div>
+        </div>
+        <div class="find-foot">
+          <a class="ar-jump find-link" href="#sec-benford">↓ Откуда цифры ниже</a>
+          
+<a class="xl-pill" href="downloads/audit_economist_proc_aud_01__4388dae845.xlsx" title="Скачать в Excel: Скачать Excel (AUD-01)" aria-label="Скачать в Excel: Скачать Excel (AUD-01)">
+  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="10" y="4" width="18" height="24" rx="2.5" fill="#21A366"/>
+    <rect x="19" y="4" width="9" height="6" rx="1" fill="#33C481"/>
+    <rect x="19" y="10" width="9" height="6" fill="#21A366"/>
+    <rect x="19" y="16" width="9" height="6" fill="#107C41"/>
+    <rect x="19" y="22" width="9" height="6" rx="1" fill="#185C37"/>
+    <path d="M10 10h9v12h-9z" fill="#185C37"/>
+    <rect x="3" y="8" width="16" height="16" rx="3" fill="#0F6B37" stroke="#E2F8EC" stroke-width="1.2"/>
+    <path d="M8.1 12.2l2.9 3.8-3 3.9h2.2l1.9-2.6 1.9 2.6h2.2l-3-3.9 2.9-3.8h-2.1l-1.9 2.5-1.8-2.5H8.1z" fill="#FFFFFF"/>
+  </svg>
+</a>
+
+        </div>
+      </div>
+      
+      <div class="find-card bad">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <b style="font-size:12px;color:var(--head)">AUD-02 · Тест выбросов IQR / Modified Z-Score и круглых сумм</b>
+            <span class="pill bad">Риск</span>
+          </div>
+          <h3>Выявлено 40 статистических выбросов и кассовых триггеров (круглые чеки 0.0%)</h3>
+          <p>Возвратов по кассам: 0, ночных чеков: 0, совпадающих дублей: 0, продаж ниже себестоимости: 0.</p>
+          <div class="find-act">→ Запросить объяснительные по строкам с |Z| &gt; 3,2 и провести инвентаризацию возвратов.</div>
+        </div>
+        <div class="find-foot">
+          <a class="ar-jump find-link" href="#sec-anomalies">↓ Откуда цифры ниже</a>
+          
+<a class="xl-pill" href="downloads/audit_economist_proc_aud_02__ea636b1d06.xlsx" title="Скачать в Excel: Скачать Excel (AUD-02)" aria-label="Скачать в Excel: Скачать Excel (AUD-02)">
+  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="10" y="4" width="18" height="24" rx="2.5" fill="#21A366"/>
+    <rect x="19" y="4" width="9" height="6" rx="1" fill="#33C481"/>
+    <rect x="19" y="10" width="9" height="6" fill="#21A366"/>
+    <rect x="19" y="16" width="9" height="6" fill="#107C41"/>
+    <rect x="19" y="22" width="9" height="6" rx="1" fill="#185C37"/>
+    <path d="M10 10h9v12h-9z" fill="#185C37"/>
+    <rect x="3" y="8" width="16" height="16" rx="3" fill="#0F6B37" stroke="#E2F8EC" stroke-width="1.2"/>
+    <path d="M8.1 12.2l2.9 3.8-3 3.9h2.2l1.9-2.6 1.9 2.6h2.2l-3-3.9 2.9-3.8h-2.1l-1.9 2.5-1.8-2.5H8.1z" fill="#FFFFFF"/>
+  </svg>
+</a>
+
+        </div>
+      </div>
+      
+      <div class="find-card ok">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <b style="font-size:12px;color:var(--head)">AUD-03 · Модель достоверности Beneish M-Score и Altman Z″</b>
+            <span class="pill ok">Устойчиво</span>
+          </div>
+          <h3>Altman Z″ = 10.19 (Зелёная зона (высокая устойчивость)) · Beneish M = -2.67</h3>
+          <p>Индексы качества прибыли: GMI = 1.00, SGI = 1.00, SGAI = 1.00, DSRI = 1.00.</p>
+          <div class="find-act">→ Сохранять текущую маржинальную дисциплину и контролировать оборачиваемость ДЗ (62 счёт).</div>
+        </div>
+        <div class="find-foot">
+          <a class="ar-jump find-link" href="#sec-calc-altman">↓ Откуда цифры ниже</a>
+          
+<a class="xl-pill" href="downloads/audit_economist_proc_aud_03__0132b48bd2.xlsx" title="Скачать в Excel: Скачать Excel (AUD-03)" aria-label="Скачать в Excel: Скачать Excel (AUD-03)">
+  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="10" y="4" width="18" height="24" rx="2.5" fill="#21A366"/>
+    <rect x="19" y="4" width="9" height="6" rx="1" fill="#33C481"/>
+    <rect x="19" y="10" width="9" height="6" fill="#21A366"/>
+    <rect x="19" y="16" width="9" height="6" fill="#107C41"/>
+    <rect x="19" y="22" width="9" height="6" rx="1" fill="#185C37"/>
+    <path d="M10 10h9v12h-9z" fill="#185C37"/>
+    <rect x="3" y="8" width="16" height="16" rx="3" fill="#0F6B37" stroke="#E2F8EC" stroke-width="1.2"/>
+    <path d="M8.1 12.2l2.9 3.8-3 3.9h2.2l1.9-2.6 1.9 2.6h2.2l-3-3.9 2.9-3.8h-2.1l-1.9 2.5-1.8-2.5H8.1z" fill="#FFFFFF"/>
+  </svg>
+</a>
+
+        </div>
+      </div>
+      
+      <div class="find-card ok">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <b style="font-size:12px;color:var(--head)">AUD-04 · CAAT-сверка 1С / СБИС и двойная запись ОСВ</b>
+            <span class="pill ok">Сошлось</span>
+          </div>
+          <h3>Сверено 75 документов (1С: 69, СБИС: 6), расхождение Дт−Кт: 0 ₽</h3>
+          <p>Документов без проводок: 0. Порог явной малозначительности по МСА 320: 10 655 ₽.</p>
+          <div class="find-act">→ Подтвердить закрытие регистров 1С и ЭДО СБИС перед формированием регламентной отчётности.</div>
+        </div>
+        <div class="find-foot">
+          <a class="ar-jump find-link" href="#sec-caat">↓ Откуда цифры ниже</a>
+          
+<a class="xl-pill" href="downloads/audit_economist_proc_aud_04__731ceecea5.xlsx" title="Скачать в Excel: Скачать Excel (AUD-04)" aria-label="Скачать в Excel: Скачать Excel (AUD-04)">
+  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="10" y="4" width="18" height="24" rx="2.5" fill="#21A366"/>
+    <rect x="19" y="4" width="9" height="6" rx="1" fill="#33C481"/>
+    <rect x="19" y="10" width="9" height="6" fill="#21A366"/>
+    <rect x="19" y="16" width="9" height="6" fill="#107C41"/>
+    <rect x="19" y="22" width="9" height="6" rx="1" fill="#185C37"/>
+    <path d="M10 10h9v12h-9z" fill="#185C37"/>
+    <rect x="3" y="8" width="16" height="16" rx="3" fill="#0F6B37" stroke="#E2F8EC" stroke-width="1.2"/>
+    <path d="M8.1 12.2l2.9 3.8-3 3.9h2.2l1.9-2.6 1.9 2.6h2.2l-3-3.9 2.9-3.8h-2.1l-1.9 2.5-1.8-2.5H8.1z" fill="#FFFFFF"/>
+  </svg>
+</a>
+
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <div class="ar-sec" id="sec-proof">
+    <h2>Расшифровка расчётов: откуда взялись ключевые показатели
+      <span class="ar-h2r">
+        <a class="find-link" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ К спидометру</a>
+      </span>
+    </h2>
+    <div class="proof-grid">
+      <div class="proof-card pc-em" id="sec-calc-altman">
+        <div class="proof-head">
+          <h3>Откуда Altman Z″ = 10,19</h3>
+          
+<a class="xl-pill" href="downloads/audit_economist_proc_aud_03__0132b48bd2.xlsx" title="Скачать в Excel: Excel (Altman/Beneish)" aria-label="Скачать в Excel: Excel (Altman/Beneish)">
+  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="10" y="4" width="18" height="24" rx="2.5" fill="#21A366"/>
+    <rect x="19" y="4" width="9" height="6" rx="1" fill="#33C481"/>
+    <rect x="19" y="10" width="9" height="6" fill="#21A366"/>
+    <rect x="19" y="16" width="9" height="6" fill="#107C41"/>
+    <rect x="19" y="22" width="9" height="6" rx="1" fill="#185C37"/>
+    <path d="M10 10h9v12h-9z" fill="#185C37"/>
+    <rect x="3" y="8" width="16" height="16" rx="3" fill="#0F6B37" stroke="#E2F8EC" stroke-width="1.2"/>
+    <path d="M8.1 12.2l2.9 3.8-3 3.9h2.2l1.9-2.6 1.9 2.6h2.2l-3-3.9 2.9-3.8h-2.1l-1.9 2.5-1.8-2.5H8.1z" fill="#FFFFFF"/>
+  </svg>
+</a>
+
+        </div>
+        <div class="proof-formula">Z″ = 6,56·X₁ + 3,26·X₂ + 6,72·X₃ + 1,05·X₄</div>
+        <div class="scroll"><table class="grid">
+          <tr><th>Компонент / база ОСВ</th><th>Значение</th><th>Вклад в Z″</th></tr>
+          <tr><td>Запасы + Касса/Банк (50,51,57) + ДЗ (62)</td><td class="num">100 801 952 ₽</td><td class="num">Активы 100 801 952 ₽</td></tr>
+          <tr><td>Кредиторка сч. 60 · Оборотный капитал (WC)</td><td class="num">19 528 010 ₽</td><td class="num">WC 81 273 942 ₽</td></tr>
+          <tr><td>X₁ = WC / Активы (× 6,56)</td><td class="num">0.806</td><td class="num"><b>+5.29</b></td></tr>
+          <tr><td>X₂ = Реинвест. прибыль / Активы (× 3,26)</td><td class="num">0.032</td><td class="num"><b>0.1</b></td></tr>
+          <tr><td>X₃ = EBIT год (6 452 253 ₽) / Активы (× 6,72)</td><td class="num">0.064</td><td class="num"><b>0.43</b></td></tr>
+          <tr><td>X₄ = Собственный капитал / КЗ сч. 60 (× 1,05)</td><td class="num">4.162</td><td class="num"><b>+4.37</b></td></tr>
+        </table></div>
+        <div class="proof-links">
+          <a href="osv.html">Открыть счета ОСВ →</a>
+          <a href="p/olap_1f1a608803.html">Открыть P&amp;L в OLAP →</a>
+        </div>
+      </div>
+
+      <div class="proof-card pc-tl" id="sec-calc-beneish">
+        <div class="proof-head">
+          <h3>Откуда Beneish M = -2,67</h3>
+          
+<a class="xl-pill" href="downloads/audit_economist_proc_aud_03__0132b48bd2.xlsx" title="Скачать в Excel: Excel (Beneish M)" aria-label="Скачать в Excel: Excel (Beneish M)">
+  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="10" y="4" width="18" height="24" rx="2.5" fill="#21A366"/>
+    <rect x="19" y="4" width="9" height="6" rx="1" fill="#33C481"/>
+    <rect x="19" y="10" width="9" height="6" fill="#21A366"/>
+    <rect x="19" y="16" width="9" height="6" fill="#107C41"/>
+    <rect x="19" y="22" width="9" height="6" rx="1" fill="#185C37"/>
+    <path d="M10 10h9v12h-9z" fill="#185C37"/>
+    <rect x="3" y="8" width="16" height="16" rx="3" fill="#0F6B37" stroke="#E2F8EC" stroke-width="1.2"/>
+    <path d="M8.1 12.2l2.9 3.8-3 3.9h2.2l1.9-2.6 1.9 2.6h2.2l-3-3.9 2.9-3.8h-2.1l-1.9 2.5-1.8-2.5H8.1z" fill="#FFFFFF"/>
+  </svg>
+</a>
+
+        </div>
+        <div class="proof-formula">M = −4,84 + 0,92·DSRI + 0,528·GMI + 0,404·AQI + 0,892·SGI + 0,115·DEPI − 0,172·SGAI + 4,679·TATA − 0,327·LVGI</div>
+        <div class="scroll"><table class="grid">
+          <tr><th>Индекс</th><th>Значение</th><th>Исходные данные периода</th></tr>
+          <tr><td><b>GMI</b> (индекс валовой маржи)</td><td class="num">1.0</td><td>Маржа пред. 47,5% / тек. 47,5%</td></tr>
+          <tr><td><b>SGI</b> (индекс роста выручки)</td><td class="num">1.0</td><td>Выручка 2 219 769 ₽ / 2 219 769 ₽</td></tr>
+          <tr><td><b>SGAI</b> (доля расходов 44.01)</td><td class="num">1.0</td><td>Расходы 44.01: 517 655 ₽</td></tr>
+          <tr><td><b>DSRI</b> (индекс ДЗ сч. 62)</td><td class="num">1.0</td><td>Сальдо ДЗ сч. 62: 43 546 977 ₽</td></tr>
+          <tr><td><b>TATA</b> (начисления к активам)</td><td class="num">-0.04</td><td>(EBIT − 8% × касса) / Активы</td></tr>
+        </table></div>
+        <div class="proof-links">
+          <a href="p/olap_b3e6ff8623.html">Затраты 44.01 в OLAP →</a>
+          <a href="osv.html">Карточка счёта 62 →</a>
+        </div>
+      </div>
+
+      <div class="proof-card pc-vl" id="sec-calc-msa320">
+        <div class="proof-head">
+          <h3>Откуда МСА 320 · Пороги существенности</h3>
+          
+<a class="xl-pill" href="downloads/audit_economist_proc_aud_03__0132b48bd2.xlsx" title="Скачать в Excel: Excel (МСА 320)" aria-label="Скачать в Excel: Excel (МСА 320)">
+  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="10" y="4" width="18" height="24" rx="2.5" fill="#21A366"/>
+    <rect x="19" y="4" width="9" height="6" rx="1" fill="#33C481"/>
+    <rect x="19" y="10" width="9" height="6" fill="#21A366"/>
+    <rect x="19" y="16" width="9" height="6" fill="#107C41"/>
+    <rect x="19" y="22" width="9" height="6" rx="1" fill="#185C37"/>
+    <path d="M10 10h9v12h-9z" fill="#185C37"/>
+    <rect x="3" y="8" width="16" height="16" rx="3" fill="#0F6B37" stroke="#E2F8EC" stroke-width="1.2"/>
+    <path d="M8.1 12.2l2.9 3.8-3 3.9h2.2l1.9-2.6 1.9 2.6h2.2l-3-3.9 2.9-3.8h-2.1l-1.9 2.5-1.8-2.5H8.1z" fill="#FFFFFF"/>
+  </svg>
+</a>
+
+        </div>
+        <div class="proof-formula">Общая (OM) = max(2% × Выручка периода ; 0,8% × Годовая выручка)</div>
+        <div class="scroll"><table class="grid">
+          <tr><th>Уровень МСА 320</th><th>Сумма, ₽</th><th>Расчёт от базы</th></tr>
+          <tr><td>Выручка за период (база)</td><td class="num">2 219 769 ₽</td><td>Годовая экстраполяция (×12): 26 637 227 ₽</td></tr>
+          <tr><td>Критерий 2% периода / 0,8% год</td><td class="num">44 395 / 213 098 ₽</td><td>Берётся максимум из двух оценок</td></tr>
+          <tr><td><b>Общая существенность (OM)</b></td><td class="num"><b>213 098 ₽</b></td><td>Порог искажения отчётности в целом</td></tr>
+          <tr><td><b>Рабочая существенность (75%)</b></td><td class="num"><b>159 824 ₽</b></td><td>0,75 × 213 098 ₽</td></tr>
+          <tr><td><b>Порог малозначительности (5%)</b></td><td class="num"><b>10 655 ₽</b></td><td>Фильтр операций для проверки Бенфорда</td></tr>
+        </table></div>
+        <div class="proof-links">
+          <a class="ar-jump" href="#sec-anomalies">К выбросам выше порога ↓</a>
+          <a href="p/olap_1f1a608803.html">Выручка в OLAP →</a>
+        </div>
+      </div>
+
+      <div class="proof-card pc-dk" id="sec-score-calc">
+        <div class="proof-head">
+          <h3>Откуда Индекс надёжности = 67/100</h3>
+          
+<a class="xl-pill" href="downloads/audit_economist_proc_score_x_62d33483f0.xlsx" title="Скачать в Excel: Excel (Расчёт балла)" aria-label="Скачать в Excel: Excel (Расчёт балла)">
+  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="10" y="4" width="18" height="24" rx="2.5" fill="#21A366"/>
+    <rect x="19" y="4" width="9" height="6" rx="1" fill="#33C481"/>
+    <rect x="19" y="10" width="9" height="6" fill="#21A366"/>
+    <rect x="19" y="16" width="9" height="6" fill="#107C41"/>
+    <rect x="19" y="22" width="9" height="6" rx="1" fill="#185C37"/>
+    <path d="M10 10h9v12h-9z" fill="#185C37"/>
+    <rect x="3" y="8" width="16" height="16" rx="3" fill="#0F6B37" stroke="#E2F8EC" stroke-width="1.2"/>
+    <path d="M8.1 12.2l2.9 3.8-3 3.9h2.2l1.9-2.6 1.9 2.6h2.2l-3-3.9 2.9-3.8h-2.1l-1.9 2.5-1.8-2.5H8.1z" fill="#FFFFFF"/>
+  </svg>
+</a>
+
+        </div>
+        <div class="proof-formula">Балл = 96 − Штраф(Бенфорд) − Штраф(Выбросы) − Beneish − БезПроводок − Маржа</div>
+        <div class="scroll"><table class="grid">
+          <tr><th>Фактор оценки среды контроля</th><th>Влияние</th><th>Фактический триггер</th></tr>
+          <tr><td>Базовый уровень надёжности</td><td class="num"><b>96</b></td><td>Исходная шкала (макс. 98 / мин. 15)</td></tr>
+          <tr><td>Отклонение Бенфорда (MAD × 5,5)</td><td class="num"><b>−10.8</b></td><td>MAD 1,96% (лимит −18 б.)</td></tr>
+          <tr><td>Критические выбросы (|Z| &gt; 4,2)</td><td class="num"><b>−18.0</b></td><td>40 критических × 1,8 (лимит −18 б.)</td></tr>
+          <tr><td>Риск искажения Beneish M &gt; −1,78</td><td class="num"><b>−0.0</b></td><td>M = -2,67</td></tr>
+          <tr><td>Документы без проводок / Отр. маржа</td><td class="num"><b>−0.0</b></td><td>0 без пров. / 0 с отр. маржой</td></tr>
+        </table></div>
+        <div class="proof-links">
+          <a class="ar-jump" href="#sec-benford">К таблице Бенфорда ↓</a>
+          <a class="ar-jump" href="#sec-caat">К сверке 1С/СБИС ↓</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ar-2col">
+    <div class="ar-sec" id="sec-benford">
+      <h2>Закон Бенфорда: факт платформы против логарифмического эталона
+        
+<a class="xl-pill" href="downloads/audit_economist_proc_aud_01__4388dae845.xlsx" title="Скачать в Excel: Excel · Бенфорд" aria-label="Скачать в Excel: Excel · Бенфорд">
+  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="10" y="4" width="18" height="24" rx="2.5" fill="#21A366"/>
+    <rect x="19" y="4" width="9" height="6" rx="1" fill="#33C481"/>
+    <rect x="19" y="10" width="9" height="6" fill="#21A366"/>
+    <rect x="19" y="16" width="9" height="6" fill="#107C41"/>
+    <rect x="19" y="22" width="9" height="6" rx="1" fill="#185C37"/>
+    <path d="M10 10h9v12h-9z" fill="#185C37"/>
+    <rect x="3" y="8" width="16" height="16" rx="3" fill="#0F6B37" stroke="#E2F8EC" stroke-width="1.2"/>
+    <path d="M8.1 12.2l2.9 3.8-3 3.9h2.2l1.9-2.6 1.9 2.6h2.2l-3-3.9 2.9-3.8h-2.1l-1.9 2.5-1.8-2.5H8.1z" fill="#FFFFFF"/>
+  </svg>
+</a>
+
+      </h2>
+      <div class="src-strip">
+        <span>Источники (9593 сумм):</span>
+        <a class="src-chip" href="p/olap_e025cf9646.html">Продажи 1С: 9432</a>
+        <a class="src-chip" href="p/olap_e228f2c928.html">Кассы ОФД: 8</a>
+        <a class="src-chip" href="osv.html">Проводки ОСВ: 75</a>
+        <a class="src-chip" href="p/olap_b3e6ff8623.html">Затраты 44.01: 78</a>
+      </div>
+      <div style="height:230px;margin-bottom:12px"><canvas id="benford-chart"></canvas></div>
+      <div class="scroll"><table class="grid">
+        <tr><th>Цифра</th><th>Операций</th><th>Факт, %</th><th>Эталон, %</th><th>|Δ|, %</th><th>Статус</th></tr>
+        
+        <tr>
+          <td style="text-align:center"><b>1</b></td>
+          <td class="num">3416</td>
+          <td class="num">35,61%</td>
+          <td class="num">30,10%</td>
+          <td class="num">5,51%</td>
+          <td style="text-align:center"><span class="pill bad">Отклонение</span></td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center"><b>2</b></td>
+          <td class="num">1616</td>
+          <td class="num">16,85%</td>
+          <td class="num">17,61%</td>
+          <td class="num">0,76%</td>
+          <td style="text-align:center"><span class="pill ok">Норма</span></td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center"><b>3</b></td>
+          <td class="num">1041</td>
+          <td class="num">10,85%</td>
+          <td class="num">12,49%</td>
+          <td class="num">1,64%</td>
+          <td style="text-align:center"><span class="pill ok">Норма</span></td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center"><b>4</b></td>
+          <td class="num">510</td>
+          <td class="num">5,32%</td>
+          <td class="num">9,69%</td>
+          <td class="num">4,37%</td>
+          <td style="text-align:center"><span class="pill bad">Отклонение</span></td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center"><b>5</b></td>
+          <td class="num">625</td>
+          <td class="num">6,52%</td>
+          <td class="num">7,92%</td>
+          <td class="num">1,40%</td>
+          <td style="text-align:center"><span class="pill ok">Норма</span></td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center"><b>6</b></td>
+          <td class="num">689</td>
+          <td class="num">7,18%</td>
+          <td class="num">6,69%</td>
+          <td class="num">0,49%</td>
+          <td style="text-align:center"><span class="pill ok">Норма</span></td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center"><b>7</b></td>
+          <td class="num">497</td>
+          <td class="num">5,18%</td>
+          <td class="num">5,80%</td>
+          <td class="num">0,62%</td>
+          <td style="text-align:center"><span class="pill ok">Норма</span></td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center"><b>8</b></td>
+          <td class="num">581</td>
+          <td class="num">6,06%</td>
+          <td class="num">5,12%</td>
+          <td class="num">0,94%</td>
+          <td style="text-align:center"><span class="pill ok">Норма</span></td>
+        </tr>
+        
+        <tr>
+          <td style="text-align:center"><b>9</b></td>
+          <td class="num">618</td>
+          <td class="num">6,44%</td>
+          <td class="num">4,58%</td>
+          <td class="num">1,87%</td>
+          <td style="text-align:center"><span class="pill ok">Норма</span></td>
+        </tr>
+        
+      </table></div>
+    </div>
+
+    <div class="ar-sec">
+      <h2 id="sec-caat">CAAT-сверка бухгалтерии (1С / СБИС / Двойная запись)
+        
+<a class="xl-pill" href="downloads/audit_economist_proc_aud_04__731ceecea5.xlsx" title="Скачать в Excel: Excel · Сверка 1С/СБИС" aria-label="Скачать в Excel: Excel · Сверка 1С/СБИС">
+  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="10" y="4" width="18" height="24" rx="2.5" fill="#21A366"/>
+    <rect x="19" y="4" width="9" height="6" rx="1" fill="#33C481"/>
+    <rect x="19" y="10" width="9" height="6" fill="#21A366"/>
+    <rect x="19" y="16" width="9" height="6" fill="#107C41"/>
+    <rect x="19" y="22" width="9" height="6" rx="1" fill="#185C37"/>
+    <path d="M10 10h9v12h-9z" fill="#185C37"/>
+    <rect x="3" y="8" width="16" height="16" rx="3" fill="#0F6B37" stroke="#E2F8EC" stroke-width="1.2"/>
+    <path d="M8.1 12.2l2.9 3.8-3 3.9h2.2l1.9-2.6 1.9 2.6h2.2l-3-3.9 2.9-3.8h-2.1l-1.9 2.5-1.8-2.5H8.1z" fill="#FFFFFF"/>
+  </svg>
+</a>
+
+      </h2>
+      <div class="scroll"><table class="grid">
+        <tr><th>Контрольная процедура CAAT</th><th>Значение</th><th>Статус</th></tr>
+        <tr><td>Оборот по дебету проводок</td><td class="num"><b>679 171 837 ₽</b></td><td><span class="pill ok">Учтено</span></td></tr>
+        <tr><td>Оборот по кредиту проводок</td><td class="num"><b>679 171 837 ₽</b></td><td><span class="pill ok">Учтено</span></td></tr>
+        <tr><td>Разбаланс двойной записи (Дт − Кт)</td><td class="num"><b>0 ₽</b></td><td><span class="pill ok">Сошлось</span></td></tr>
+        <tr><td>Документов 1С / документов СБИС ЭДО</td><td class="num">69 / <b>6</b></td><td><span class="pill ok">Сверено</span></td></tr>
+        <tr><td>Документы без бухгалтерских проводок</td><td class="num">0</td><td><span class="pill ok">Чисто</span></td></tr>
+        <tr><td>Круглые суммы чеков (кратные 1000 ₽)</td><td class="num">0,0%</td><td><span class="pill ok">Норма</span></td></tr>
+        <tr><td>Возвраты касс / дубли чеков / ночные</td><td class="num">0 / 0 / 0</td><td><span class="pill warn">Мониторинг</span></td></tr>
+        <tr><td>Продажи с отрицательной / низкой маржой</td><td class="num">0 / 0</td><td><span class="pill ok">Норма</span></td></tr>
+      </table></div>
+
+      <h2 id="sec-risks" style="margin-top:16px">Риск-матрица площадок СПб (МСА 315 / 330)
+        
+<a class="xl-pill" href="downloads/audit_economist_proc_risks_x_64cb43566c.xlsx" title="Скачать в Excel: Excel · Риски СПб" aria-label="Скачать в Excel: Excel · Риски СПб">
+  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="10" y="4" width="18" height="24" rx="2.5" fill="#21A366"/>
+    <rect x="19" y="4" width="9" height="6" rx="1" fill="#33C481"/>
+    <rect x="19" y="10" width="9" height="6" fill="#21A366"/>
+    <rect x="19" y="16" width="9" height="6" fill="#107C41"/>
+    <rect x="19" y="22" width="9" height="6" rx="1" fill="#185C37"/>
+    <path d="M10 10h9v12h-9z" fill="#185C37"/>
+    <rect x="3" y="8" width="16" height="16" rx="3" fill="#0F6B37" stroke="#E2F8EC" stroke-width="1.2"/>
+    <path d="M8.1 12.2l2.9 3.8-3 3.9h2.2l1.9-2.6 1.9 2.6h2.2l-3-3.9 2.9-3.8h-2.1l-1.9 2.5-1.8-2.5H8.1z" fill="#FFFFFF"/>
+  </svg>
+</a>
+
+      </h2>
+      <div class="scroll"><table class="grid">
+        <tr><th>Площадка СПб</th><th>Маржа</th><th>Возвр.</th><th>Нал.</th><th>Риск</th><th>Приоритет</th></tr>
+        
+        <tr>
+          <td>«Большой Гостиный Двор» · Невский, 35</td>
+          <td class="num">47,3%</td>
+          <td class="num">0,0%</td>
+          <td class="num">100,0%</td>
+          <td class="num"><b>45</b></td>
+          <td style="text-align:center"><span class="pill warn">Средний</span></td>
+        </tr>
+        
+        <tr>
+          <td>Логистический хаб «Шушары» · КАД СПб</td>
+          <td class="num">0,0%</td>
+          <td class="num">0,0%</td>
+          <td class="num">0,0%</td>
+          <td class="num"><b>25</b></td>
+          <td style="text-align:center"><span class="pill ok">Низкий</span></td>
+        </tr>
+        
+        <tr>
+          <td>«Севкабель Порт» · Васильевский о-в</td>
+          <td class="num">47,1%</td>
+          <td class="num">0,0%</td>
+          <td class="num">0,0%</td>
+          <td class="num"><b>21</b></td>
+          <td style="text-align:center"><span class="pill ok">Низкий</span></td>
+        </tr>
+        
+        <tr>
+          <td>«Охта Молл» · Брантовская дор., 3</td>
+          <td class="num">47,2%</td>
+          <td class="num">0,0%</td>
+          <td class="num">0,0%</td>
+          <td class="num"><b>20</b></td>
+          <td style="text-align:center"><span class="pill ok">Низкий</span></td>
+        </tr>
+        
+        <tr>
+          <td>«Пассаж» · Невский пр., 48</td>
+          <td class="num">47,2%</td>
+          <td class="num">0,0%</td>
+          <td class="num">0,0%</td>
+          <td class="num"><b>20</b></td>
+          <td style="text-align:center"><span class="pill ok">Низкий</span></td>
+        </tr>
+        
+        <tr>
+          <td>ДЛТ · Б. Конюшенная, 21 (Флагман)</td>
+          <td class="num">47,3%</td>
+          <td class="num">0,0%</td>
+          <td class="num">0,0%</td>
+          <td class="num"><b>19</b></td>
+          <td style="text-align:center"><span class="pill ok">Низкий</span></td>
+        </tr>
+        
+        <tr>
+          <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+          <td class="num">47,1%</td>
+          <td class="num">0,0%</td>
+          <td class="num">0,0%</td>
+          <td class="num"><b>19</b></td>
+          <td style="text-align:center"><span class="pill ok">Низкий</span></td>
+        </tr>
+        
+      </table></div>
+    </div>
+  </div>
+
+  <div class="ar-sec" id="sec-anomalies">
+    <h2>Статистические выбросы и аномалии (Modified Z-Score Iglewicz-Hoaglin &amp; Tukey IQR)
+      
+<a class="xl-pill" href="downloads/audit_economist_proc_aud_02__ea636b1d06.xlsx" title="Скачать в Excel: Excel · Выбросы (AUD-02)" aria-label="Скачать в Excel: Excel · Выбросы (AUD-02)">
+  <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect x="10" y="4" width="18" height="24" rx="2.5" fill="#21A366"/>
+    <rect x="19" y="4" width="9" height="6" rx="1" fill="#33C481"/>
+    <rect x="19" y="10" width="9" height="6" fill="#21A366"/>
+    <rect x="19" y="16" width="9" height="6" fill="#107C41"/>
+    <rect x="19" y="22" width="9" height="6" rx="1" fill="#185C37"/>
+    <path d="M10 10h9v12h-9z" fill="#185C37"/>
+    <rect x="3" y="8" width="16" height="16" rx="3" fill="#0F6B37" stroke="#E2F8EC" stroke-width="1.2"/>
+    <path d="M8.1 12.2l2.9 3.8-3 3.9h2.2l1.9-2.6 1.9 2.6h2.2l-3-3.9 2.9-3.8h-2.1l-1.9 2.5-1.8-2.5H8.1z" fill="#FFFFFF"/>
+  </svg>
+</a>
+
+    </h2>
+    <div class="scroll"><table class="grid">
+      <tr><th>Дата / время</th><th>Источник</th><th>Площадка / касса</th><th>Документ / номенклатура</th><th>Сумма, ₽</th><th>Z-Score</th><th>Триггер проверки</th></tr>
+      
+      <tr>
+        <td>2026-11-13</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>185 834 ₽</b></td>
+        <td class="num">15.51</td>
+        <td><span class="pill high">Выброс суммы (Z=15.5)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-12-01</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>176 784 ₽</b></td>
+        <td class="num">14.69</td>
+        <td><span class="pill high">Выброс суммы (Z=14.7)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-09-04</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>165 736 ₽</b></td>
+        <td class="num">13.68</td>
+        <td><span class="pill high">Выброс суммы (Z=13.7)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-09-18</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>163 231 ₽</b></td>
+        <td class="num">13.45</td>
+        <td><span class="pill high">Выброс суммы (Z=13.5)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-09-13</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>161 282 ₽</b></td>
+        <td class="num">13.28</td>
+        <td><span class="pill high">Выброс суммы (Z=13.3)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-10-28</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>154 806 ₽</b></td>
+        <td class="num">12.69</td>
+        <td><span class="pill high">Выброс суммы (Z=12.7)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-11-29</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>153 717 ₽</b></td>
+        <td class="num">12.59</td>
+        <td><span class="pill high">Выброс суммы (Z=12.6)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-03-15</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>151 769 ₽</b></td>
+        <td class="num">12.41</td>
+        <td><span class="pill high">Выброс суммы (Z=12.4)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-10-09</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>144 534 ₽</b></td>
+        <td class="num">11.75</td>
+        <td><span class="pill high">Выброс суммы (Z=11.8)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-08-30</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>143 307 ₽</b></td>
+        <td class="num">11.64</td>
+        <td><span class="pill high">Выброс суммы (Z=11.6)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-10-01</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>141 379 ₽</b></td>
+        <td class="num">11.47</td>
+        <td><span class="pill high">Выброс суммы (Z=11.5)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-10-22</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>140 727 ₽</b></td>
+        <td class="num">11.41</td>
+        <td><span class="pill high">Выброс суммы (Z=11.4)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-08-07</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ДЛТ · Б. Конюшенная, 21 (Флагман)</td>
+        <td><a href="p/olap_8b3f62e048.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>137 965 ₽</b></td>
+        <td class="num">11.16</td>
+        <td><span class="pill high">Выброс суммы (Z=11.2)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-10-30</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ДЛТ · Б. Конюшенная, 21 (Флагман)</td>
+        <td><a href="p/olap_8b3f62e048.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>135 950 ₽</b></td>
+        <td class="num">10.97</td>
+        <td><span class="pill high">Выброс суммы (Z=11.0)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-09-06</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>134 629 ₽</b></td>
+        <td class="num">10.85</td>
+        <td><span class="pill high">Выброс суммы (Z=10.9)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-10-20</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>132 360 ₽</b></td>
+        <td class="num">10.65</td>
+        <td><span class="pill high">Выброс суммы (Z=10.6)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-08-23</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>131 573 ₽</b></td>
+        <td class="num">10.57</td>
+        <td><span class="pill high">Выброс суммы (Z=10.6)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-05-24</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>130 058 ₽</b></td>
+        <td class="num">10.44</td>
+        <td><span class="pill high">Выброс суммы (Z=10.4)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-11-19</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>128 680 ₽</b></td>
+        <td class="num">10.31</td>
+        <td><span class="pill high">Выброс суммы (Z=10.3)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-03-20</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>128 119 ₽</b></td>
+        <td class="num">10.26</td>
+        <td><span class="pill high">Выброс суммы (Z=10.3)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2025-12-19</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>127 727 ₽</b></td>
+        <td class="num">10.23</td>
+        <td><span class="pill high">Выброс суммы (Z=10.2)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-10-31</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ДЛТ · Б. Конюшенная, 21 (Флагман)</td>
+        <td><a href="p/olap_8b3f62e048.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>126 966 ₽</b></td>
+        <td class="num">10.16</td>
+        <td><span class="pill high">Выброс суммы (Z=10.2)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-10-24</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ДЛТ · Б. Конюшенная, 21 (Флагман)</td>
+        <td><a href="p/olap_8b3f62e048.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>126 214 ₽</b></td>
+        <td class="num">10.09</td>
+        <td><span class="pill high">Выброс суммы (Z=10.1)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-11-30</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ДЛТ · Б. Конюшенная, 21 (Флагман)</td>
+        <td><a href="p/olap_8b3f62e048.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>125 546 ₽</b></td>
+        <td class="num">10.03</td>
+        <td><span class="pill high">Выброс суммы (Z=10.0)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-08-30</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>«Пассаж» · Невский пр., 48</td>
+        <td><a href="p/olap_e08ece4b01.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>124 419 ₽</b></td>
+        <td class="num">9.92</td>
+        <td><span class="pill high">Выброс суммы (Z=9.9)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-09-27</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>123 856 ₽</b></td>
+        <td class="num">9.87</td>
+        <td><span class="pill high">Выброс суммы (Z=9.9)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-11-16</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>123 723 ₽</b></td>
+        <td class="num">9.86</td>
+        <td><span class="pill high">Выброс суммы (Z=9.9)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-07-08</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>123 674 ₽</b></td>
+        <td class="num">9.86</td>
+        <td><span class="pill high">Выброс суммы (Z=9.9)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-04-05</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>123 603 ₽</b></td>
+        <td class="num">9.85</td>
+        <td><span class="pill high">Выброс суммы (Z=9.9)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-11-21</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>«Севкабель Порт» · Васильевский о-в</td>
+        <td><a href="p/olap_b92a2f8112.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>123 409 ₽</b></td>
+        <td class="num">9.83</td>
+        <td><span class="pill high">Выброс суммы (Z=9.8)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-11-02</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ДЛТ · Б. Конюшенная, 21 (Флагман)</td>
+        <td><a href="p/olap_8b3f62e048.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>122 787 ₽</b></td>
+        <td class="num">9.78</td>
+        <td><span class="pill high">Выброс суммы (Z=9.8)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-03-21</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ДЛТ · Б. Конюшенная, 21 (Флагман)</td>
+        <td><a href="p/olap_8b3f62e048.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>122 414 ₽</b></td>
+        <td class="num">9.74</td>
+        <td><span class="pill high">Выброс суммы (Z=9.7)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-06-20</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>122 325 ₽</b></td>
+        <td class="num">9.73</td>
+        <td><span class="pill high">Выброс суммы (Z=9.7)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-08-30</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ДЛТ · Б. Конюшенная, 21 (Флагман)</td>
+        <td><a href="p/olap_8b3f62e048.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>122 149 ₽</b></td>
+        <td class="num">9.72</td>
+        <td><span class="pill high">Выброс суммы (Z=9.7)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-08-28</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ДЛТ · Б. Конюшенная, 21 (Флагман)</td>
+        <td><a href="p/olap_8b3f62e048.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>121 388 ₽</b></td>
+        <td class="num">9.65</td>
+        <td><span class="pill high">Выброс суммы (Z=9.6)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-07-12</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ДЛТ · Б. Конюшенная, 21 (Флагман)</td>
+        <td><a href="p/olap_8b3f62e048.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>121 331 ₽</b></td>
+        <td class="num">9.64</td>
+        <td><span class="pill high">Выброс суммы (Z=9.6)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-03-08</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>120 798 ₽</b></td>
+        <td class="num">9.6</td>
+        <td><span class="pill high">Выброс суммы (Z=9.6)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-11-01</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>120 656 ₽</b></td>
+        <td class="num">9.58</td>
+        <td><span class="pill high">Выброс суммы (Z=9.6)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-01-11</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ТРЦ «Галерея» · Лиговский пр., 30</td>
+        <td><a href="p/olap_fd454e8d9b.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>120 465 ₽</b></td>
+        <td class="num">9.56</td>
+        <td><span class="pill high">Выброс суммы (Z=9.6)</span></td>
+      </tr>
+      
+      <tr>
+        <td>2026-10-03</td>
+        <td>Продажи 1С/СБИС</td>
+        <td>ДЛТ · Б. Конюшенная, 21 (Флагман)</td>
+        <td><a href="p/olap_8b3f62e048.html">Часы «Ракета · Петродворец»</a></td>
+        <td class="num"><b>119 654 ₽</b></td>
+        <td class="num">9.49</td>
+        <td><span class="pill high">Выброс суммы (Z=9.5)</span></td>
+      </tr>
+      
+    </table></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var c = document.getElementById('benford-chart');
+  if (c && window.Chart) {
+    new Chart(c.getContext('2d'), {
+      type: 'bar',
+      data: {"datasets": [{"backgroundColor": "#7c3aed", "borderRadius": 6, "data": [35.61, 16.85, 10.85, 5.32, 6.52, 7.18, 5.18, 6.06, 6.44], "label": "\u0424\u0430\u043a\u0442 \u043f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u044b, %"}, {"backgroundColor": "#10b981", "borderColor": "#10b981", "borderWidth": 3, "data": [30.1, 17.61, 12.49, 9.69, 7.92, 6.69, 5.8, 5.12, 4.58], "label": "\u042d\u0442\u0430\u043b\u043e\u043d \u0411\u0435\u043d\u0444\u043e\u0440\u0434\u0430, %", "tension": 0.3, "type": "line"}], "labels": ["1", "2", "3", "4", "5", "6", "7", "8", "9"]},
+      options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+    });
+  }
+  if (window.Gauge4K) {
+    window.Gauge4K.scan(document);
+    window.Gauge4K.resizeAll();
+  }
+  document.querySelectorAll('a.ar-jump[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      var id = a.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if (!el) return;
+      ev.preventDefault();
+      var y = el.getBoundingClientRect().top + window.scrollY - 74;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      el.classList.remove('ar-pulse');
+      void el.offsetWidth;
+      el.classList.add('ar-pulse');
+      setTimeout(function () { el.classList.remove('ar-pulse'); }, 1700);
+    });
+  });
+})();
+</script>
+
+</main>
+<script src="./static/theme.js"></script>
+<script>window.__DEMO_BASE="./";</script>
+<script src="./static/demo-runtime.js?v=1"></script>
+</body>
+</html>

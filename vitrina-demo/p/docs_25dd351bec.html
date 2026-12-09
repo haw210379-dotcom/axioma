@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru" data-scheme="cobalt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Журнал документов — Платформа</title>
+<link rel="manifest" href="../static/manifest.json">
+<meta name="theme-color" content="#1d63b8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Витрина">
+<link rel="icon" type="image/png" sizes="192x192" href="../static/icon-192.png?v=5">
+<link rel="icon" type="image/svg+xml" href="../static/favicon.svg?v=5">
+<link rel="shortcut icon" href="../static/vitrina.ico?v=5">
+<link rel="apple-touch-icon" href="../static/apple-touch-icon.png?v=5">
+<link rel="stylesheet" href="../static/style.css?v=5">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../reports.html"><img class="brand-ico" src="../static/icon-192.png?v=5" alt="" width="26" height="26"> ГК «Нева-Индустрия» · СПб · Витрина</a>
+  <nav>
+    <a href="../index.html">Руководителю</a>
+    <a href="../reports.html">Отчёты</a>
+    <a href="../sales.html">Продажи</a>
+    <a href="../osv.html">Бухгалтерия</a>
+    <a href="../docs.html" class="active">Документы</a>
+    
+    <a href="../director-brief.html" class="nav-cubes">📋 Досье</a>
+    <a href="../audit-economist.html" class="nav-cubes">🛡 Аудит</a>
+    <a href="../olap-excel.html" class="nav-cubes">🧊 Кубы Excel</a>
+    
+    
+    
+    
+    
+    
+  </nav>
+  <span class="right">
+    <button id="theme-btn" type="button" title="Тёмная тема">🌙</button>
+    <span class="who" title="Публичная демо-витрина"><i class="who-dot"></i>Демо-витрина · Обзор</span> 
+  </span>
+</header>
+<main>
+
+
+<h1>Журнал документов</h1>
+
+<form class="filters" method="get" action="/docs">
+  <label>С даты <input type="date" name="d1" value="2026-07-01"></label>
+  <label>По дату <input type="date" name="d2" value="2026-07-31"></label>
+  <button type="submit">Показать</button>
+  <a class="preset" href="docs_1dc2c64120.html">Этот месяц</a><a class="preset" href="docs_9887b3bf57.html">Прошлый месяц</a><a class="preset" href="docs_fa4b52d4d2.html">С начала года</a><a class="preset" href="docs_2049ed7888.html">Прошлый год</a>
+</form>
+
+Нажмите на номер документа — откроется карточка первичного документа и проводки.
+
+  <h2>Документы</h2>
+  
+  
+  <p class="muted">Строк: 5.
+    <a href="../docs.html">Скачать в Excel</a></p>
+  <div class="scroll"><table class="grid">
+  <tr><th>Номер</th><th>Вид</th><th>Дата</th><th>Сумма, ₽</th></tr>
+  <tr><td><a href="doc_f77c0687cc.html">ПР-00040</a></td><td>Поступление эквайринга</td><td>2026-07-30</td><td class="num">10 953 885</td></tr><tr><td><a href="../docs.html">ПР-00039</a></td><td>Оплата поставщикам</td><td>2026-07-29</td><td class="num">6 983 084</td></tr><tr><td><a href="doc_96de28d272.html">ПР-00036</a></td><td>Реализация (розница)</td><td>2026-07-28</td><td class="num">14 043 443</td></tr><tr><td><a href="../docs.html">ПР-00038</a></td><td>Поступление товаров</td><td>2026-07-28</td><td class="num">8 320 270</td></tr><tr><td><a href="../docs.html">ПР-00037</a></td><td>Списание себестоимости</td><td>2026-07-27</td><td class="num">7 428 813</td></tr>
+  <tr class="total"><td>Итого</td><td></td><td></td><td class="num">47 729 495</td></tr>
+  </table></div>
+  
+
+
+</main>
+<script src="../static/theme.js"></script>
+<script>window.__DEMO_BASE="../";</script>
+<script src="../static/demo-runtime.js?v=1"></script>
+</body>
+</html>

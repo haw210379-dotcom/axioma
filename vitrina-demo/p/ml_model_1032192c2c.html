@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru" data-scheme="cobalt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прогнозный центр · точность, горизонт и история показателей — Платформа</title>
+<link rel="manifest" href="../static/manifest.json">
+<meta name="theme-color" content="#1d63b8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Витрина">
+<link rel="icon" type="image/png" sizes="192x192" href="../static/icon-192.png?v=5">
+<link rel="icon" type="image/svg+xml" href="../static/favicon.svg?v=5">
+<link rel="shortcut icon" href="../static/vitrina.ico?v=5">
+<link rel="apple-touch-icon" href="../static/apple-touch-icon.png?v=5">
+<link rel="stylesheet" href="../static/style.css?v=5">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../reports.html"><img class="brand-ico" src="../static/icon-192.png?v=5" alt="" width="26" height="26"> ГК «Нева-Индустрия» · СПб · Витрина</a>
+  <nav>
+    <a href="../index.html">Руководителю</a>
+    <a href="../reports.html">Отчёты</a>
+    <a href="../sales.html">Продажи</a>
+    <a href="../osv.html">Бухгалтерия</a>
+    <a href="../docs.html">Документы</a>
+    
+    <a href="../director-brief.html" class="nav-cubes">📋 Досье</a>
+    <a href="../audit-economist.html" class="nav-cubes">🛡 Аудит</a>
+    <a href="../olap-excel.html" class="nav-cubes">🧊 Кубы Excel</a>
+    
+    
+    
+    
+    
+    
+  </nav>
+  <span class="right">
+    <button id="theme-btn" type="button" title="Тёмная тема">🌙</button>
+    <span class="who" title="Публичная демо-витрина"><i class="who-dot"></i>Демо-витрина · Обзор</span> 
+  </span>
+</header>
+<main>
+
+<p><a href="../index.html">← На экран руководителя</a></p>
+<h1>Прогнозный центр · точность, горизонт и история показателей</h1>
+
+Динамический расчёт обновляет горизонт прогнозов и историю ключевых показателей в реальном времени по мере поступления продаж и кассовых чеков.
+
+  <h2>Расчётные модули и точность прогноза</h2>
+  
+  
+  <p class="muted">Строк: 4.
+    <a href="ml_model_1032192c2c.html">Скачать в Excel</a></p>
+  <div class="scroll"><table class="grid">
+  <tr><th>Модуль расчёта</th><th>Обновление</th><th>Периодов расчёта</th><th>R²</th><th>Погрешность</th><th>Среднее откл.</th><th>Обновлено</th></tr>
+  <tr><td>Прибыль EBIT</td><td>Расчёт #10</td><td class="num">12</td><td>0,871</td><td>5,5%</td><td class="num">197 024</td><td>2026-12-02 21:43:08</td></tr><tr><td>Кассовый поток дня</td><td>Расчёт #11</td><td class="num">8</td><td>0,910</td><td>4,5%</td><td class="num">0</td><td>2026-12-02 21:43:08</td></tr><tr><td>Выручка сети</td><td>Расчёт #11</td><td class="num">12</td><td>0,690</td><td>8,9%</td><td class="num">1 402 682</td><td>2026-12-02 21:43:08</td></tr><tr><td>Торговые точки СПб</td><td>Расчёт #10</td><td class="num">6</td><td>0,890</td><td>6,8%</td><td class="num">0</td><td>2026-12-02 21:43:08</td></tr>
+  
+  </table></div>
+  
+
+  <h2>Прогнозы (горизонт +3 мес. и точки)</h2>
+  
+  
+  <p class="muted">Строк: 10.
+    <a href="ml_model_1032192c2c.html">Скачать в Excel</a></p>
+  <div class="scroll"><table class="grid">
+  <tr><th>Раздел</th><th>Горизонт</th><th>Объект / период</th><th>Прогноз</th><th>Нижняя 95%</th><th>Верхняя 95%</th><th>Надёжность</th></tr>
+  <tr><td>Прибыль EBIT</td><td>+1 мес.</td><td>EBIT (дек 26)</td><td class="num">4 773 168</td><td class="num">4 290 198</td><td class="num">5 256 137</td><td>94,5%</td></tr><tr><td>Выручка сети</td><td>+1 мес.</td><td>дек 26</td><td class="num">21 293 176</td><td class="num">17 849 578</td><td class="num">24 736 774</td><td>91,1%</td></tr><tr><td>Выручка сети</td><td>+2 мес.</td><td>янв 27</td><td class="num">21 420 464</td><td class="num">16 550 481</td><td class="num">26 290 447</td><td>89,5%</td></tr><tr><td>Выручка сети</td><td>+3 мес.</td><td>фев 27</td><td class="num">21 269 993</td><td class="num">15 305 507</td><td class="num">27 234 480</td><td>87,9%</td></tr><tr><td>Торговые точки СПб</td><td>+1 мес.</td><td>ТРЦ «Галерея» · Лиговский пр., 30</td><td class="num">4 529 374</td><td class="num">4 076 436</td><td class="num">4 982 311</td><td>86,0%</td></tr><tr><td>Торговые точки СПб</td><td>+1 мес.</td><td>ДЛТ · Б. Конюшенная, 21 (Флагман)</td><td class="num">3 779 578</td><td class="num">3 401 620</td><td class="num">4 157 535</td><td>86,0%</td></tr><tr><td>Торговые точки СПб</td><td>+1 мес.</td><td>«Пассаж» · Невский пр., 48</td><td class="num">3 478 986</td><td class="num">3 131 087</td><td class="num">3 826 884</td><td>86,0%</td></tr><tr><td>Торговые точки СПб</td><td>+1 мес.</td><td>«Севкабель Порт» · Васильевский о-в</td><td class="num">2 945 087</td><td class="num">2 650 579</td><td class="num">3 239 596</td><td>86,0%</td></tr><tr><td>Торговые точки СПб</td><td>+1 мес.</td><td>«Большой Гостиный Двор» · Невский, 35</td><td class="num">2 702 278</td><td class="num">2 432 050</td><td class="num">2 972 506</td><td>86,0%</td></tr><tr><td>Торговые точки СПб</td><td>+1 мес.</td><td>«Охта Молл» · Брантовская дор., 3</td><td class="num">2 373 446</td><td class="num">2 136 101</td><td class="num">2 610 790</td><td>86,0%</td></tr>
+  
+  </table></div>
+  
+
+  <h2>История показателей по периодам</h2>
+  
+  
+  <p class="muted">Строк: 97.
+    <a href="ml_model_1032192c2c.html">Скачать в Excel</a></p>
+  <div class="scroll"><table class="grid">
+  <tr><th>Время фиксации</th><th>Период</th><th>Параметр</th><th>Факт</th><th>Расчётный ориентир</th><th>Отклонение</th></tr>
+  <tr><td>2026-12-02 21:43:23</td><td>2026-03</td><td>Средний чек</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-02</td><td>Средний чек</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-01</td><td>Средний чек</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-03</td><td>Точка безубыточности</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-02</td><td>Точка безубыточности</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-01</td><td>Точка безубыточности</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-03</td><td>Рентабельность ROS, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-02</td><td>Рентабельность ROS, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-01</td><td>Рентабельность ROS, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-03</td><td>Прогноз выручки +1 мес.</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-02</td><td>Прогноз выручки +1 мес.</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-01</td><td>Прогноз выручки +1 мес.</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-03</td><td>Валовая маржа, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-02</td><td>Валовая маржа, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-01</td><td>Валовая маржа, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-03</td><td>Индекс здоровья</td><td class="num">84</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-02</td><td>Индекс здоровья</td><td class="num">72</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-01</td><td>Индекс здоровья</td><td class="num">77</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-03</td><td>Выручка периода</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-02</td><td>Выручка периода</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-01</td><td>Выручка периода</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-03</td><td>Запас прочности, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-02</td><td>Запас прочности, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:23</td><td>2026-01</td><td>Запас прочности, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-07</td><td>Средний чек</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-06</td><td>Средний чек</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-05</td><td>Средний чек</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-04</td><td>Средний чек</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-07</td><td>Точка безубыточности</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-06</td><td>Точка безубыточности</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-05</td><td>Точка безубыточности</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-04</td><td>Точка безубыточности</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-07</td><td>Рентабельность ROS, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-06</td><td>Рентабельность ROS, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-05</td><td>Рентабельность ROS, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-04</td><td>Рентабельность ROS, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-07</td><td>Прогноз выручки +1 мес.</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-06</td><td>Прогноз выручки +1 мес.</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-05</td><td>Прогноз выручки +1 мес.</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-04</td><td>Прогноз выручки +1 мес.</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-07</td><td>Валовая маржа, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-06</td><td>Валовая маржа, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-05</td><td>Валовая маржа, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-04</td><td>Валовая маржа, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-07</td><td>Индекс здоровья</td><td class="num">81</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-06</td><td>Индекс здоровья</td><td class="num">70</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-05</td><td>Индекс здоровья</td><td class="num">84</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-04</td><td>Индекс здоровья</td><td class="num">70</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-07</td><td>Выручка периода</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-06</td><td>Выручка периода</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-05</td><td>Выручка периода</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-04</td><td>Выручка периода</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-07</td><td>Запас прочности, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-06</td><td>Запас прочности, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-05</td><td>Запас прочности, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:22</td><td>2026-04</td><td>Запас прочности, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-11</td><td>Средний чек</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-10</td><td>Средний чек</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-09</td><td>Средний чек</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-08</td><td>Средний чек</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-11</td><td>Точка безубыточности</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-10</td><td>Точка безубыточности</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-09</td><td>Точка безубыточности</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-08</td><td>Точка безубыточности</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-11</td><td>Рентабельность ROS, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-10</td><td>Рентабельность ROS, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-09</td><td>Рентабельность ROS, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-08</td><td>Рентабельность ROS, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-11</td><td>Прогноз выручки +1 мес.</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-10</td><td>Прогноз выручки +1 мес.</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-09</td><td>Прогноз выручки +1 мес.</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-08</td><td>Прогноз выручки +1 мес.</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-11</td><td>Валовая маржа, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-10</td><td>Валовая маржа, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-09</td><td>Валовая маржа, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-08</td><td>Валовая маржа, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-11</td><td>Индекс здоровья</td><td class="num">78</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-10</td><td>Индекс здоровья</td><td class="num">83</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-09</td><td>Индекс здоровья</td><td class="num">75</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-08</td><td>Индекс здоровья</td><td class="num">83</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-11</td><td>Выручка периода</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-10</td><td>Выручка периода</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-09</td><td>Выручка периода</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-08</td><td>Выручка периода</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-11</td><td>Запас прочности, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-10</td><td>Запас прочности, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-09</td><td>Запас прочности, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:21</td><td>2026-08</td><td>Запас прочности, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:20</td><td>2026-12</td><td>Средний чек</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:20</td><td>2026-12</td><td>Точка безубыточности</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:20</td><td>2026-12</td><td>Рентабельность ROS, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:20</td><td>2026-12</td><td>Прогноз выручки +1 мес.</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:20</td><td>2026-12</td><td>Валовая маржа, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:20</td><td>2026-12</td><td>Индекс здоровья</td><td class="num">70</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:20</td><td>2026-12</td><td>Выручка периода</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:20</td><td>2026-12</td><td>Запас прочности, %</td><td class="num">0</td><td class="num"></td><td>—</td></tr><tr><td>2026-12-02 21:43:08</td><td>2026-11</td><td>Сверка прогноза выручки</td><td class="num">21 518 487</td><td class="num">20 774 015</td><td>3,46%</td></tr>
+  
+  </table></div>
+  
+
+
+</main>
+<script src="../static/theme.js"></script>
+<script>window.__DEMO_BASE="../";</script>
+<script src="../static/demo-runtime.js?v=1"></script>
+</body>
+</html>

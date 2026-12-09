@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru" data-scheme="cobalt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Продажи по точкам и номенклатуре — Платформа</title>
+<link rel="manifest" href="./static/manifest.json">
+<meta name="theme-color" content="#1d63b8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Витрина">
+<link rel="icon" type="image/png" sizes="192x192" href="./static/icon-192.png?v=5">
+<link rel="icon" type="image/svg+xml" href="./static/favicon.svg?v=5">
+<link rel="shortcut icon" href="./static/vitrina.ico?v=5">
+<link rel="apple-touch-icon" href="./static/apple-touch-icon.png?v=5">
+<link rel="stylesheet" href="./static/style.css?v=5">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="reports.html"><img class="brand-ico" src="./static/icon-192.png?v=5" alt="" width="26" height="26"> ГК «Нева-Индустрия» · СПб · Витрина</a>
+  <nav>
+    <a href="index.html">Руководителю</a>
+    <a href="reports.html">Отчёты</a>
+    <a href="sales.html" class="active">Продажи</a>
+    <a href="osv.html">Бухгалтерия</a>
+    <a href="docs.html">Документы</a>
+    
+    <a href="director-brief.html" class="nav-cubes">📋 Досье</a>
+    <a href="audit-economist.html" class="nav-cubes">🛡 Аудит</a>
+    <a href="olap-excel.html" class="nav-cubes">🧊 Кубы Excel</a>
+    
+    
+    
+    
+    
+    
+  </nav>
+  <span class="right">
+    <button id="theme-btn" type="button" title="Тёмная тема">🌙</button>
+    <span class="who" title="Публичная демо-витрина"><i class="who-dot"></i>Демо-витрина · Обзор</span> 
+  </span>
+</header>
+<main>
+
+
+<h1>Продажи по точкам и номенклатуре</h1>
+
+<form class="filters" method="get" action="/sales">
+  <label>С даты <input type="date" name="d1" value="2026-12-01"></label>
+  <label>По дату <input type="date" name="d2" value="2026-12-02"></label>
+  <button type="submit">Показать</button>
+  <a class="preset" href="p/sales_56d56b41ae.html">Этот месяц</a><a class="preset" href="p/sales_f30c18e312.html">Прошлый месяц</a><a class="preset" href="p/sales_76b8596c78.html">С начала года</a><a class="preset" href="p/sales_670d6f1e1c.html">Прошлый год</a>
+</form>
+
+Нажмите на точку, товар, дату или номер документа — раскладка доходит до первичного документа 1С/СБИС.
+
+  <h2>Продажи по точкам СПб</h2>
+  
+  
+  <p class="muted">Строк: 6.
+    <a href="downloads/sales_57500819e2.xlsx">Скачать в Excel</a></p>
+  <div class="scroll"><table class="grid">
+  <tr><th>Точка</th><th>SKU</th><th>Количество</th><th>Выручка, ₽</th><th>Себестоимость, ₽</th><th>Валовая прибыль, ₽</th><th>Маржа</th><th>Доля</th></tr>
+  <tr><td><a href="p/sales_shop_shop1_89f53862dd.html">ТРЦ «Галерея» · Лиговский пр., 30</a></td><td class="num">13</td><td class="num">92</td><td class="num">531 910</td><td class="num">280 459</td><td class="num">251 451</td><td>47,3%</td><td>24,0%</td></tr><tr><td><a href="p/sales_shop_shop2_fe954f0e29.html">ДЛТ · Б. Конюшенная, 21 (Флагман)</a></td><td class="num">13</td><td class="num">86</td><td class="num">470 219</td><td class="num">248 330</td><td class="num">221 888</td><td>47,2%</td><td>21,2%</td></tr><tr><td><a href="p/sales_shop_shop4_d5985edada.html">«Севкабель Порт» · Васильевский о-в</a></td><td class="num">12</td><td class="num">74</td><td class="num">376 535</td><td class="num">199 523</td><td class="num">177 012</td><td>47,0%</td><td>17,0%</td></tr><tr><td><a href="p/sales_shop_shop3_5f750681b5.html">«Пассаж» · Невский пр., 48</a></td><td class="num">11</td><td class="num">84</td><td class="num">332 434</td><td class="num">171 236</td><td class="num">161 198</td><td>48,5%</td><td>15,0%</td></tr><tr><td><a href="p/sales_shop_shop5_88f22b7d79.html">«Большой Гостиный Двор» · Невский, 35</a></td><td class="num">11</td><td class="num">61</td><td class="num">257 591</td><td class="num">133 421</td><td class="num">124 170</td><td>48,2%</td><td>11,6%</td></tr><tr><td><a href="p/sales_shop_shop6_8e48eacf02.html">«Охта Молл» · Брантовская дор., 3</a></td><td class="num">13</td><td class="num">51</td><td class="num">251 080</td><td class="num">131 456</td><td class="num">119 624</td><td>47,6%</td><td>11,3%</td></tr>
+  <tr class="total"><td>Итого</td><td class="num"></td><td class="num">448</td><td class="num">2 219 769</td><td class="num">1 164 426</td><td class="num">1 055 343</td><td></td><td></td></tr>
+  </table></div>
+  
+
+  <h2>Продажи по номенклатуре (ТОП товаров)</h2>
+  
+  
+  <p class="muted">Строк: 26.
+    <a href="downloads/sales_c87682bb35.xlsx">Скачать в Excel</a></p>
+  <div class="scroll"><table class="grid">
+  <tr><th>Номенклатура</th><th>Точек</th><th>Количество</th><th>Ср. цена, ₽</th><th>Выручка, ₽</th><th>Себестоимость, ₽</th><th>Прибыль, ₽</th><th>Маржа</th><th>Доля</th></tr>
+  <tr><td><a href="p/sales_nom_6f97efad12.html">Часы «Ракета · Петродворец»</a></td><td class="num">5</td><td class="num">36</td><td class="num">13 804</td><td class="num">496 948</td><td class="num">275 812</td><td class="num">221 136</td><td>44,5%</td><td>22,4%</td></tr><tr><td><a href="p/sales_nom_b2d5ccc05f.html">Плед «Ладога Меринос» Premium</a></td><td class="num">5</td><td class="num">50</td><td class="num">5 239</td><td class="num">261 927</td><td class="num">139 174</td><td class="num">122 753</td><td>46,9%</td><td>11,8%</td></tr><tr><td><a href="p/sales_nom_3f2967e0be.html">Фарфор ИФЗ «Кобальтовая сетка»</a></td><td class="num">4</td><td class="num">31</td><td class="num">6 890</td><td class="num">213 601</td><td class="num">109 075</td><td class="num">104 526</td><td>48,9%</td><td>9,6%</td></tr><tr><td><a href="p/sales_nom_017187c051.html">Свитер «Балтийский бриз» Кашемир</a></td><td class="num">4</td><td class="num">26</td><td class="num">5 855</td><td class="num">152 228</td><td class="num">83 087</td><td class="num">69 141</td><td>45,4%</td><td>6,9%</td></tr><tr><td><a href="p/sales_nom_c17262419a.html">Пальто «Невская мануфактура»</a></td><td class="num">3</td><td class="num">15</td><td class="num">9 710</td><td class="num">145 650</td><td class="num">82 013</td><td class="num">63 636</td><td>43,7%</td><td>6,6%</td></tr><tr><td><a href="p/sales_nom_87a632e007.html">Кардиган «Василеостровский» Шерсть</a></td><td class="num">3</td><td class="num">26</td><td class="num">4 993</td><td class="num">129 820</td><td class="num">68 954</td><td class="num">60 867</td><td>46,9%</td><td>5,8%</td></tr><tr><td><a href="p/sales_nom_3575e7b5f6.html">Худи «Севкабель» Лимитированная серия</a></td><td class="num">3</td><td class="num">22</td><td class="num">4 120</td><td class="num">90 650</td><td class="num">46 910</td><td class="num">43 741</td><td>48,3%</td><td>4,1%</td></tr><tr><td><a href="p/sales_nom_088d4ed9d0.html">Шоколад «Фабрика Крупской · Особый» (набор)</a></td><td class="num">5</td><td class="num">44</td><td class="num">2 023</td><td class="num">89 022</td><td class="num">42 331</td><td class="num">46 692</td><td>52,4%</td><td>4,0%</td></tr><tr><td><a href="p/sales_nom_236f4d0c8b.html">Подарочный бокс «Белые ночи СПб»</a></td><td class="num">4</td><td class="num">19</td><td class="num">4 533</td><td class="num">86 126</td><td class="num">42 608</td><td class="num">43 518</td><td>50,5%</td><td>3,9%</td></tr><tr><td><a href="p/sales_nom_49316b35e6.html">Шарф «Мариинский» Кашемир-модал</a></td><td class="num">5</td><td class="num">27</td><td class="num">2 676</td><td class="num">72 257</td><td class="num">34 692</td><td class="num">37 565</td><td>52,0%</td><td>3,3%</td></tr><tr><td><a href="p/sales_nom_784d9d03cf.html">Кофеобжарка «Северная Венеция» (1 кг)</a></td><td class="num">4</td><td class="num">32</td><td class="num">2 146</td><td class="num">68 662</td><td class="num">31 946</td><td class="num">36 716</td><td>53,5%</td><td>3,1%</td></tr><tr><td><a href="p/sales_nom_37347a7974.html">Зонт-трость «Невский проспект»</a></td><td class="num">3</td><td class="num">21</td><td class="num">3 228</td><td class="num">67 795</td><td class="num">32 650</td><td class="num">35 145</td><td>51,8%</td><td>3,1%</td></tr><tr><td><a href="p/sales_nom_9dce9778d3.html">Набор «Невская Косметика · Жемчуг»</a></td><td class="num">4</td><td class="num">37</td><td class="num">1 781</td><td class="num">65 884</td><td class="num">29 724</td><td class="num">36 160</td><td>54,9%</td><td>3,0%</td></tr><tr><td><a href="p/sales_nom_bd76a32361.html">Платок «Эрмитаж» Натуральный шёлк</a></td><td class="num">2</td><td class="num">9</td><td class="num">5 592</td><td class="num">50 324</td><td class="num">25 336</td><td class="num">24 989</td><td>49,7%</td><td>2,3%</td></tr><tr><td><a href="p/sales_nom_b9af8db50d.html">Термокомплект «Финский залив»</a></td><td class="num">2</td><td class="num">13</td><td class="num">3 528</td><td class="num">45 863</td><td class="num">23 503</td><td class="num">22 360</td><td>48,8%</td><td>2,1%</td></tr><tr><td><a href="p/sales_nom_adbd19fa0f.html">Сервиз ИФЗ «Императорский сад»</a></td><td class="num">2</td><td class="num">4</td><td class="num">10 161</td><td class="num">40 644</td><td class="num">22 959</td><td class="num">17 684</td><td>43,5%</td><td>1,8%</td></tr><tr><td><a href="p/sales_nom_bcaaf0e24c.html">Ремень «Адмиралтейский» Премиум кожа</a></td><td class="num">3</td><td class="num">9</td><td class="num">3 741</td><td class="num">33 672</td><td class="num">17 608</td><td class="num">16 064</td><td>47,7%</td><td>1,5%</td></tr><tr><td><a href="p/sales_nom_b999beac67.html">Часы «Ракета · Петродворец» (СБИС ОФД)</a></td><td class="num">1</td><td class="num">2</td><td class="num">12 900</td><td class="num">25 800</td><td class="num">13 674</td><td class="num">12 126</td><td>47,0%</td><td>1,2%</td></tr><tr><td><a href="p/sales_nom_ea161d31c1.html">Свеча интерьерная «Летний сад»</a></td><td class="num">4</td><td class="num">12</td><td class="num">1 600</td><td class="num">19 196</td><td class="num">8 611</td><td class="num">10 585</td><td>55,1%</td><td>0,9%</td></tr><tr><td><a href="p/sales_nom_746f6d4a4f.html">Фарфор ИФЗ «Кобальтовая сетка» (СБИС ОФД)</a></td><td class="num">1</td><td class="num">2</td><td class="num">6 490</td><td class="num">12 980</td><td class="num">6 879</td><td class="num">6 101</td><td>47,0%</td><td>0,6%</td></tr><tr><td><a href="p/sales_nom_d901b62a4a.html">Платок «Эрмитаж» Натуральный шёлк (СБИС ОФД)</a></td><td class="num">1</td><td class="num">2</td><td class="num">5 290</td><td class="num">10 580</td><td class="num">5 607</td><td class="num">4 973</td><td>47,0%</td><td>0,5%</td></tr><tr><td><a href="p/sales_nom_4bba5c3a12.html">Сервиз ИФЗ «Императорский сад» (СБИС ОФД)</a></td><td class="num">1</td><td class="num">1</td><td class="num">9 400</td><td class="num">9 400</td><td class="num">4 982</td><td class="num">4 418</td><td>47,0%</td><td>0,4%</td></tr><tr><td><a href="p/sales_nom_bf6d6b082d.html">Пальто «Невская мануфактура» (СБИС ОФД)</a></td><td class="num">1</td><td class="num">1</td><td class="num">8 990</td><td class="num">8 990</td><td class="num">4 765</td><td class="num">4 225</td><td>47,0%</td><td>0,4%</td></tr><tr><td><a href="p/sales_nom_999cbf277a.html">Подарочный бокс «Белые ночи СПб» (СБИС ОФД)</a></td><td class="num">1</td><td class="num">2</td><td class="num">4 250</td><td class="num">8 500</td><td class="num">4 505</td><td class="num">3 995</td><td>47,0%</td><td>0,4%</td></tr><tr><td><a href="p/sales_nom_5d9259aac5.html">Худи «Севкабель» Лимитированная серия (СБИС ОФД)</a></td><td class="num">1</td><td class="num">2</td><td class="num">3 790</td><td class="num">7 580</td><td class="num">4 017</td><td class="num">3 563</td><td>47,0%</td><td>0,3%</td></tr><tr><td><a href="p/sales_nom_4df8a842e2.html">Шоколад «Фабрика Крупской · Особый» (набор) (СБИС ОФД)</a></td><td class="num">1</td><td class="num">3</td><td class="num">1 890</td><td class="num">5 670</td><td class="num">3 005</td><td class="num">2 665</td><td>47,0%</td><td>0,3%</td></tr>
+  <tr class="total"><td>Итого</td><td class="num"></td><td class="num">448</td><td class="num"></td><td class="num">2 219 769</td><td class="num">1 164 426</td><td class="num">1 055 343</td><td></td><td></td></tr>
+  </table></div>
+  
+
+  <h2>Динамика продаж по дням</h2>
+  
+  
+  <p class="muted">Строк: 2.
+    <a href="downloads/sales_c263263169.xlsx">Скачать в Excel</a></p>
+  <div class="scroll"><table class="grid">
+  <tr><th>Дата</th><th>SKU</th><th>Количество</th><th>Выручка, ₽</th><th>Валовая прибыль, ₽</th></tr>
+  <tr><td><a href="p/sales_day_2026_12_02_9b24d76f04.html">2026-12-02</a></td><td class="num">24</td><td class="num">235</td><td class="num">1 034 260</td><td class="num">501 024</td></tr><tr><td><a href="p/sales_day_2026_12_01_72f88a0cb7.html">2026-12-01</a></td><td class="num">18</td><td class="num">213</td><td class="num">1 185 509</td><td class="num">554 319</td></tr>
+  <tr class="total"><td>Итого</td><td class="num"></td><td class="num">448</td><td class="num">2 219 769</td><td class="num">1 055 343</td></tr>
+  </table></div>
+  
+
+  <h2>Первичные документы реализации периода (1С / СБИС)</h2>
+  
+  
+  <p class="muted">Строк: 8.
+    <a href="downloads/sales_0a407eed8e.xlsx">Скачать в Excel</a></p>
+  <div class="scroll"><table class="grid">
+  <tr><th>Номер</th><th>Вид операции</th><th>Дата</th><th>Сумма, ₽</th></tr>
+  <tr><td><a href="p/doc_e26a6d7f4e.html">СПБ-00067</a></td><td>Поступление эквайринга (кассы СПб)</td><td>2026-12-02</td><td class="num">1 576 399</td></tr><tr><td><a href="p/doc_ba938a368b.html">СПБ-00065</a></td><td>Списание себестоимости продаж (СПб)</td><td>2026-12-02</td><td class="num">1 116 991</td></tr><tr><td><a href="p/doc_ba99a9e49a.html">СПБ-00063</a></td><td>Реализация · «Пассаж» и «Севкабель Порт»</td><td>2026-12-02</td><td class="num">692 399</td></tr><tr><td><a href="p/doc_493cd74f3d.html">СПБ-00061</a></td><td>Реализация (розница) · ТРЦ «Галерея»</td><td>2026-12-02</td><td class="num">513 260</td></tr><tr><td><a href="p/doc_9f87e6b170.html">СПБ-00064</a></td><td>Реализация · Гостиный Двор и «Охта Молл»</td><td>2026-12-02</td><td class="num">489 591</td></tr><tr><td><a href="p/doc_7c1a71472f.html">СПБ-00062</a></td><td>Реализация (VIP) · ДЛТ Б. Конюшенная</td><td>2026-12-02</td><td class="num">435 019</td></tr><tr><td><a href="p/doc_a31f4a8233.html">СБИС-ПП-0946</a></td><td>СБИС ЭДО · Выписка эквайринга (СПб)</td><td>2026-12-02</td><td class="num">241 900</td></tr><tr><td><a href="p/doc_3e006658a4.html">СБИС-УПД-0944</a></td><td>СБИС ЭДО · Реализация (ДЛТ / Пассаж СПб)</td><td>2026-12-02</td><td class="num">168 400</td></tr>
+  <tr class="total"><td>Итого</td><td></td><td></td><td class="num">5 233 959</td></tr>
+  </table></div>
+  
+
+
+</main>
+<script src="./static/theme.js"></script>
+<script>window.__DEMO_BASE="./";</script>
+<script src="./static/demo-runtime.js?v=1"></script>
+</body>
+</html>

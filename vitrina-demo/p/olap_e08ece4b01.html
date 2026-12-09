@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="ru" data-scheme="cobalt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OLAP-анализ — Продажи и Геоаналитика СПб — Платформа</title>
+<link rel="manifest" href="../static/manifest.json">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Витрина">
+<link rel="icon" type="image/png" sizes="192x192" href="../static/icon-192.png?v=5">
+<link rel="icon" type="image/svg+xml" href="../static/favicon.svg?v=5">
+<link rel="shortcut icon" href="../static/vitrina.ico?v=5">
+<link rel="apple-touch-icon" href="../static/apple-touch-icon.png?v=5">
+<link rel="stylesheet" href="../static/style.css?v=5">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../reports.html"><img class="brand-ico" src="../static/icon-192.png?v=5" alt="" width="26" height="26"> ГК «Нева-Индустрия» · СПб · Витрина</a>
+  <nav>
+    <a href="../index.html">Руководителю</a>
+    <a href="../reports.html">Отчёты</a>
+    <a href="../sales.html">Продажи</a>
+    <a href="../osv.html">Бухгалтерия</a>
+    <a href="../docs.html">Документы</a>
+    
+    <a href="../director-brief.html" class="nav-cubes">📋 Досье</a>
+    <a href="../audit-economist.html" class="nav-cubes">🛡 Аудит</a>
+    <a href="../olap-excel.html" class="nav-cubes active">🧊 Кубы Excel</a>
+    
+    
+    
+    
+    
+    
+  </nav>
+  <span class="right">
+    <button id="theme-btn" type="button" title="Тёмная тема">🌙</button>
+    <span class="who" title="Публичная демо-витрина"><i class="who-dot"></i>Демо-витрина · Обзор</span> 
+  </span>
+</header>
+<main>
+
+<script src="../static/chart.umd.js"></script>
+<style>
+.owrap { margin:-16px -20px 0; padding:16px 22px 28px; min-height:78vh; background:radial-gradient(1100px 420px at 12% 0%, var(--page-rad1,rgba(59,130,246,.14)), transparent 60%), var(--page-bg,#eaf0fa); }
+.ohead { background:var(--hero-grad); color:#fff; border-radius:18px; padding:18px 22px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; box-shadow:0 16px 34px -16px rgba(15,23,42,.45); }
+.ohead h1 { margin:0; color:#fff; font-size:21px; font-weight:900; }
+.ohead p { margin:4px 0 0; opacity:.92; font-size:13px; }
+.oactions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.o-xls { display:inline-flex; align-items:center; gap:6px; padding:9px 15px; border-radius:10px; background:linear-gradient(135deg,#10b981,#059669); color:#fff !important; font-weight:800; font-size:13.5px; text-decoration:none; box-shadow:0 8px 20px -10px #059669; border:1px solid rgba(255,255,255,.3); }
+.o-xls:hover { filter:brightness(1.08); }
+.o-btnw { padding:8px 13px; border-radius:10px; background:#fff; color:var(--head-deep,#1e3a6e) !important; font-weight:800; font-size:13px; text-decoration:none; }
+.o-btng { padding:8px 13px; border-radius:10px; background:rgba(255,255,255,.18); color:#fff !important; border:1px solid rgba(255,255,255,.3); font-weight:700; font-size:13px; text-decoration:none; }
+
+.olin { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; padding:10px 14px; border-radius:14px; background:#fff; border:1px solid var(--soft-line,#dbe3ef); box-shadow:0 6px 16px -12px rgba(15,23,42,.2); }
+.olin-tag { font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; background:var(--soft-bg,#eff6ff); color:var(--head-deep,#1e3a6e); border:1px solid var(--soft-line,#cbd5e1); }
+.olin-tag b { color:var(--head,#1d4ed8); }
+
+.otabs { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:10px; }
+.opill { display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:999px; border:1px solid var(--soft-line,#cbd5e1); background:#fff; color:var(--head-deep,#1e3a6e); text-decoration:none; font-size:13px; font-weight:700; cursor:pointer; transition:.15s; }
+.opill:hover { border-color:var(--head); transform:translateY(-1px); }
+.opill.on { background:var(--head); color:#fff; border-color:var(--head); box-shadow:0 8px 18px -10px var(--head); }
+.opill small { opacity:.82; font-size:11.5px; }
+
+.opresets { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+.opreset { padding:4px 11px; border-radius:999px; border:1px dashed var(--head,#3b82f6); background:rgba(255,255,255,.8); color:var(--head-deep,#1e3a6e); font-size:12px; font-weight:700; cursor:pointer; }
+.opreset:hover { background:var(--head); color:#fff; }
+
+.octrl { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; background:#fff; border:1px solid var(--soft-line,#dbe3ef); border-radius:16px; padding:12px 14px; margin-bottom:12px; box-shadow:0 10px 24px -18px rgba(15,23,42,.3); }
+.octrl label { display:flex; flex-direction:column; gap:4px; font-size:11.5px; font-weight:800; color:var(--muted,#64748b); text-transform:uppercase; }
+.octrl select, .octrl input { padding:6px 8px; border-radius:8px; border:1px solid #cbd5e1; font-size:13px; background:#fff; color:var(--ink,#1f2937); }
+.oswap { align-self:end; padding:7px 12px; border-radius:8px; background:var(--soft-bg,#eff6ff); border:1px solid var(--soft-line,#cbd5e1); color:var(--head-deep); font-weight:800; cursor:pointer; font-size:13px; }
+.oswap:hover { background:var(--head); color:#fff; }
+
+.oslicers { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
+.osel-slic { padding:5px 9px; border-radius:999px; border:1px solid var(--soft-line,#cbd5e1); background:#fff; font-size:12.5px; font-weight:700; color:var(--head-deep); }
+.ocrumb { display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; background:var(--head); color:#fff; font-size:12px; font-weight:700; cursor:pointer; border:0; }
+
+.okpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:10px; margin-bottom:14px; }
+.okpi { background:#fff; border:1px solid var(--soft-line,#dbe3ef); border-left:4px solid var(--head); border-radius:14px; padding:11px 14px; box-shadow:0 8px 20px -15px rgba(15,23,42,.3); }
+.okpi span { display:block; font-size:11px; text-transform:uppercase; color:var(--muted); font-weight:800; }
+.okpi b { display:block; font-size:19px; font-weight:900; color:var(--head-deep); margin-top:2px; }
+
+.ocard { background:#fff; border:1px solid var(--soft-line,#dbe3ef); border-radius:16px; padding:14px 16px; margin-bottom:14px; box-shadow:0 12px 28px -18px rgba(15,23,42,.35); }
+.ochartbox { height:240px; position:relative; }
+
+.omatrix-wrap { overflow:auto; max-height:66vh; border-radius:12px; border:1px solid var(--line,#e5e7eb); }
+table.omat { border-collapse:collapse; width:100%; font-size:13.5px; }
+table.omat th { position:sticky; top:0; z-index:4; background:var(--head); color:#fff; padding:9px 10px; text-align:right; border:1px solid rgba(255,255,255,.18); white-space:nowrap; }
+table.omat th:first-child { text-align:left; left:0; z-index:6; }
+table.omat td { padding:7px 10px; border:1px solid var(--line,#e5e7eb); text-align:right; white-space:nowrap; }
+table.omat td:first-child { position:sticky; left:0; background:#fff; z-index:2; text-align:left; font-weight:700; color:var(--head-deep); }
+table.omat tr.r1:hover td { filter:brightness(.97); }
+table.omat tr.r2 td:first-child { padding-left:28px; font-weight:600; color:#475569; background:#f8fafc; }
+table.omat tr.r2[hidden] { display:none; }
+table.omat td.cell-clk { cursor:pointer; transition:outline .1s; }
+table.omat td.cell-clk:hover { outline:2px solid var(--head); outline-offset:-2px; font-weight:800; }
+table.omat tr.gtot td { background:var(--soft-bg,#eff6ff); font-weight:900; color:var(--head-deep); position:sticky; bottom:0; z-index:5; }
+.exp-btn { border:0; background:var(--soft-bg); color:var(--head); border-radius:6px; width:22px; height:22px; cursor:pointer; font-weight:900; margin-right:6px; }
+.obadge-sh { display:inline-block; width:56px; height:7px; border-radius:999px; background:#e2e8f0; vertical-align:middle; overflow:hidden; margin-right:5px; }
+.obadge-sh i { display:block; height:100%; background:var(--head); }
+
+.omodal { position:fixed; inset:0; z-index:90; background:rgba(15,23,42,.52); display:flex; align-items:center; justify-content:center; padding:16px; }
+.omodal[hidden] { display:none; }
+.ombox { background:#fff; border-radius:18px; width:94vw; max-width:1180px; max-height:88vh; display:flex; flex-direction:column; padding:18px 20px; box-shadow:0 24px 60px rgba(15,23,42,.45); }
+.omhead { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+.omhead h3 { margin:0; color:var(--head-deep); font-size:17px; }
+.omscroll { overflow:auto; flex:1; border:1px solid var(--line); border-radius:10px; }
+
+html.dark .owrap { background:#0b1220; }
+html.dark .olin, html.dark .octrl, html.dark .okpi, html.dark .ocard, html.dark .ombox, html.dark table.omat td:first-child { background:#16233b; border-color:#2b3a55; color:#e2e8f0; }
+html.dark table.omat tr.r2 td:first-child { background:#111c30; color:#cbd5e1; }
+html.dark .octrl select, html.dark .octrl input, html.dark .osel-slic { background:#0f172a; border-color:#3b4a63; color:#e2e8f0; }
+html.dark .opill { background:#16233b; border-color:#2b3a55; color:#e2e8f0; }
+html.dark .opill.on { background:var(--head); color:#fff; }
+</style>
+
+<div class="owrap">
+  <div class="ohead">
+    <div>
+      <h1>🧊 OLAP-анализ · <span id="o-cube-title">Продажи и Геоаналитика СПб</span></h1>
+      <p id="o-cube-desc">Вся реализация по торговым площадкам Санкт-Петербурга, номенклатуре, марже и динамике</p>
+    </div>
+    <div class="oactions">
+      <a class="o-btng" href="../index.html">← На экран руководителя</a>
+      <a class="o-btnw" id="o-csv-btn" href="../downloads/olap_4cefb837c6.csv">⬇ CSV</a>
+      <a class="o-xls" id="o-xlsx-btn" href="../downloads/olap-sales.xlsx">📊 Отчёт в Excel (.xlsx)</a>
+      <a class="o-btng" href="../olap-excel.html">🧊 Кубы Excel →</a>
+    </div>
+  </div>
+
+  <div class="olin" id="o-lineage">
+    <span style="font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase">Поток данных в OLAP:</span>
+    <span class="olin-tag">🛒 Продажи: <b id="st-sales">9432</b></span>
+    <span class="olin-tag">🧾 Кассы ОФД: <b id="st-pos">8</b></span>
+    <span class="olin-tag">💸 Расходы: <b id="st-exp">78</b></span>
+    <span class="olin-tag">📒 Проводки ОСВ: <b id="st-post">75</b></span>
+    <span class="olin-tag">⚖️ Закупки: <b id="st-auc">6</b></span>
+    <span class="olin-tag" style="background:var(--head);color:#fff">Итого в OLAP: <b id="st-all" style="color:#fde047">9599</b></span>
+  </div>
+
+  <div class="otabs" id="o-cube-tabs">
+    
+    <button type="button" class="opill" data-cube="all">🌐 Все данные <small>(9599)</small></button>
+    
+    <button type="button" class="opill" data-cube="pnl">💎 P&amp;L и EBITDA <small>(78)</small></button>
+    
+    <button type="button" class="opill" data-cube="abc">🧩 ABC/XYZ SKU <small>(26)</small></button>
+    
+    <button type="button" class="opill on" data-cube="sales">🛒 Продажи СПб <small>(9432)</small></button>
+    
+    <button type="button" class="opill" data-cube="pos">🧾 Кассы ОФД <small>(8)</small></button>
+    
+    <button type="button" class="opill" data-cube="osv">📒 Расходы и ОСВ <small>(153)</small></button>
+    
+    <button type="button" class="opill" data-cube="factor">📐 Факторы Δ и HHI <small>(21)</small></button>
+    
+    <button type="button" class="opill" data-cube="auctions">⚖️ Закупки 44-ФЗ <small>(6)</small></button>
+    
+  </div>
+
+  <div class="opresets">
+    <span style="font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase">Быстрые кубы:</span>
+    
+    <button type="button" class="opreset" data-cube="all" data-row1="stream" data-row2="shop" data-col="month" data-measure="amount">Потоки × Месяцы</button>
+    
+    <button type="button" class="opreset" data-cube="pnl" data-row1="entity" data-row2="" data-col="month" data-measure="amount">P&amp;L и EBITDA</button>
+    
+    <button type="button" class="opreset" data-cube="abc" data-row1="category" data-row2="entity" data-col="status_label" data-measure="profit">ABC/XYZ SKU</button>
+    
+    <button type="button" class="opreset" data-cube="sales" data-row1="shop" data-row2="entity" data-col="month" data-measure="revenue">Точки СПб × Месяцы</button>
+    
+    <button type="button" class="opreset" data-cube="pos" data-row1="shop" data-row2="kassa" data-col="pay_label" data-measure="amount">Кассы ОФД × Оплата</button>
+    
+    <button type="button" class="opreset" data-cube="factor" data-row1="shop" data-row2="entity" data-col="" data-measure="amount">Факторы ΔВыручки</button>
+    
+  </div>
+
+  <div class="octrl">
+    <label>Строки (уровень 1)
+      <select id="o-row1">
+        <option value="stream">Поток данных</option><option value="source">Источник</option><option value="shop">Точка (СПб)</option><option value="entity" selected>Номенклатура / Статья / SKU</option><option value="category">Категория / Класс / Вид</option><option value="pay_label">Способ оплаты / Тип</option><option value="kassa">Касса / Корреспонденция</option><option value="status_label">Статус / Признак</option><option value="month">Месяц</option><option value="quarter">Квартал</option><option value="year">Год</option><option value="weekday">День недели</option><option value="day">Дата</option><option value="hour">Час</option><option value="account">Счёт ОСВ</option><option value="doc_type">Вид документа</option>
+      </select>
+    </label>
+    <label>Подстроки (уровень 2)
+      <select id="o-row2">
+        <option value="__none__">— Без вложения —</option>
+        <option value="stream">Поток данных</option><option value="source">Источник</option><option value="shop">Точка (СПб)</option><option value="entity">Номенклатура / Статья / SKU</option><option value="category">Категория / Класс / Вид</option><option value="pay_label">Способ оплаты / Тип</option><option value="kassa">Касса / Корреспонденция</option><option value="status_label">Статус / Признак</option><option value="month">Месяц</option><option value="quarter">Квартал</option><option value="year">Год</option><option value="weekday">День недели</option><option value="day">Дата</option><option value="hour">Час</option><option value="account">Счёт ОСВ</option><option value="doc_type">Вид документа</option>
+      </select>
+    </label>
+    <label>Колонки (кросс-таблица)
+      <select id="o-col">
+        <option value="__none__">— Многопоказательная таблица —</option>
+        <option value="stream">Поток данных</option><option value="source">Источник</option><option value="shop">Точка (СПб)</option><option value="entity">Номенклатура / Статья / SKU</option><option value="category">Категория / Класс / Вид</option><option value="pay_label">Способ оплаты / Тип</option><option value="kassa">Касса / Корреспонденция</option><option value="status_label">Статус / Признак</option><option value="month" selected>Месяц</option><option value="quarter">Квартал</option><option value="year">Год</option><option value="weekday">День недели</option><option value="day">Дата</option><option value="hour">Час</option><option value="account">Счёт ОСВ</option><option value="doc_type">Вид документа</option>
+      </select>
+    </label>
+    <label>Показатель (мера)
+      <select id="o-measure">
+        <option value="amount" selected>Сумма / Оборот, ₽</option><option value="revenue">Выручка, ₽</option><option value="profit">Прибыль / Экономия / EBITDA, ₽</option><option value="cost">Себестоимость, ₽</option><option value="expense">Расходы, ₽</option><option value="margin_pct">Маржинальность, %</option><option value="qty">Количество / Позиций</option><option value="cnt">Операций / Чеков</option><option value="avg_val">Среднее значение, ₽</option>
+      </select>
+    </label>
+    <label>Агрегация
+      <select id="o-agg">
+        <option value="sum" selected>Сумма</option>
+        <option value="avg">Среднее</option>
+        <option value="count">Количество</option>
+        <option value="max">Максимум</option>
+        <option value="min">Минимум</option>
+      </select>
+    </label>
+    <label>С даты<input type="date" id="o-d1" value=""></label>
+    <label>По дату<input type="date" id="o-d2" value=""></label>
+    <label>Поиск в кубе<input type="text" id="o-q" placeholder="точка, товар, касса..." value=""></label>
+    <button type="button" class="oswap" id="o-swap" title="Поменять строки и колонки местами">⇄ Поменять оси</button>
+  </div>
+
+  <div class="oslicers" id="o-slicers">
+    <select class="osel-slic" data-slicer="stream"><option value="">Все потоки</option></select>
+    <select class="osel-slic" data-slicer="source"><option value="">Все источники</option></select>
+    <select class="osel-slic" data-slicer="shop"><option value="">Все точки СПб</option></select>
+    <select class="osel-slic" data-slicer="month"><option value="">Все месяцы</option></select>
+    <select class="osel-slic" data-slicer="pay_label"><option value="">Все виды оплаты</option></select>
+    <span id="o-crumbs"></span>
+  </div>
+
+  <div class="okpis" id="o-kpis"></div>
+
+  <div class="ocard">
+    <div class="ochartbox"><canvas id="olap-chart"></canvas></div>
+  </div>
+
+  <div class="ocard">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+      <b id="o-mat-caption" style="color:var(--head-deep)">Двумерная OLAP-матрица (нажмите на любую цифру или строку для проваливания до первичных документов и чеков)</b>
+      <span class="muted" id="o-status" style="font-size:12.5px">Готово</span>
+    </div>
+    <div class="omatrix-wrap" id="o-matrix"></div>
+  </div>
+</div>
+
+<div class="omodal" id="olap-drill-modal" hidden>
+  <div class="ombox">
+    <div class="omhead">
+      <h3 id="od-title">Проваливание OLAP</h3>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <select id="od-ps" style="padding:5px 8px;border-radius:8px;border:1px solid #cbd5e1">
+          <option value="100">100 строк</option>
+          <option value="500">500 строк</option>
+          <option value="all">Показать все</option>
+        </select>
+        <a class="o-xls" id="od-xlsx" href="../downloads/olap-sales.xlsx">📊 Срез в Excel (.xlsx)</a>
+        <button type="button" class="btn" id="od-close" style="background:#475569">Закрыть ×</button>
+      </div>
+    </div>
+    <div id="od-meta" class="muted" style="font-size:13px;margin-bottom:8px"></div>
+    <div class="omscroll" id="od-body"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var STATE = {"agg": "sum", "auto_drill": false, "col": "month", "cube": "sales", "filters": {"account": "", "category": "", "d1": "", "d2": "", "entity": "", "expense": "", "hour": "", "kassa": "", "month": "", "nom": "", "pay_label": "", "pay_type": "", "q": "", "shop": "shop3", "source": "", "stream": "", "today": ""}, "measure": "amount", "pivot": {"agg": "sum", "chart": {"datasets": [{"backgroundColor": "#1d4ed8", "borderRadius": 6, "data": [988144.21, 266513.48, 237267.57, 255998.26, 181500.97, 18513.9, 91635.57, 81055.59, 122244.48, 48572.72, 51183.58, 54735.39], "label": "2026-07"}, {"backgroundColor": "#059669", "borderRadius": 6, "data": [1040419.19, 472303.74, 330924.68, 220264.12, 207983.15, 180152.47, 177439.61, 131526.07, 155321.23, 133605.08, 97376.81, 98991.03], "label": "2026-08"}, {"backgroundColor": "#7c3aed", "borderRadius": 6, "data": [753775.07, 396027.62, 493500.29, 26320.2, 167867.57, 328663.13, 182643.81, 228465.87, 124106.49, 152484.63, 128233.55, 65755.49], "label": "2026-09"}, {"backgroundColor": "#d97706", "borderRadius": 6, "data": [541145.4, 287416.5, 284791.45, 268389.71, 338809.08, 315272.78, 259499.73, 214054.2, 159283.71, 109012.28, 154690.48, 81820.26], "label": "2026-10"}, {"backgroundColor": "#0891b2", "borderRadius": 6, "data": [758790.47, 425712.58, 431535.25, 410242.24, 148895.44, 232358.44, 190234.84, 177975.88, 85262.12, 117808.55, 170553.39, 120016.7], "label": "2026-11"}, {"backgroundColor": "#e11d48", "borderRadius": 6, "data": [0.0, 54995.68, 47662.96, 31885.92, 75393.4, 0.0, 0.0, 22221.12, 31915.98, 0.0, 0.0, 25094.3], "label": "2026-12"}], "labels": ["\u0427\u0430\u0441\u044b \u00ab\u0420\u0430\u043a\u0435\u0442\u0430 \u00b7 \u041f\u0435\u0442\u0440\u043e\u0434\u0432\u043e\u0440\u0435\u0446\u00bb", "\u0424\u0430\u0440\u0444\u043e\u0440 \u0418\u0424\u0417 \u00ab\u041a\u043e\u0431\u0430\u043b\u044c\u0442\u043e\u0432\u0430\u044f \u0441\u0435\u0442\u043a", "\u0421\u0432\u0438\u0442\u0435\u0440 \u00ab\u0411\u0430\u043b\u0442\u0438\u0439\u0441\u043a\u0438\u0439 \u0431\u0440\u0438\u0437\u00bb \u041a\u0430\u0448", "\u041f\u043b\u0435\u0434 \u00ab\u041b\u0430\u0434\u043e\u0433\u0430 \u041c\u0435\u0440\u0438\u043d\u043e\u0441\u00bb Premiu", "\u041a\u0430\u0440\u0434\u0438\u0433\u0430\u043d \u00ab\u0412\u0430\u0441\u0438\u043b\u0435\u043e\u0441\u0442\u0440\u043e\u0432\u0441\u043a\u0438\u0439\u00bb ", "\u041f\u0430\u043b\u044c\u0442\u043e \u00ab\u041d\u0435\u0432\u0441\u043a\u0430\u044f \u043c\u0430\u043d\u0443\u0444\u0430\u043a\u0442\u0443\u0440\u0430\u00bb", "\u0425\u0443\u0434\u0438 \u00ab\u0421\u0435\u0432\u043a\u0430\u0431\u0435\u043b\u044c\u00bb \u041b\u0438\u043c\u0438\u0442\u0438\u0440\u043e\u0432\u0430\u043d", "\u041f\u043b\u0430\u0442\u043e\u043a \u00ab\u042d\u0440\u043c\u0438\u0442\u0430\u0436\u00bb \u041d\u0430\u0442\u0443\u0440\u0430\u043b\u044c\u043d\u044b\u0439", "\u041a\u043e\u0444\u0435\u043e\u0431\u0436\u0430\u0440\u043a\u0430 \u00ab\u0421\u0435\u0432\u0435\u0440\u043d\u0430\u044f \u0412\u0435\u043d\u0435\u0446\u0438", "\u041f\u043e\u0434\u0430\u0440\u043e\u0447\u043d\u044b\u0439 \u0431\u043e\u043a\u0441 \u00ab\u0411\u0435\u043b\u044b\u0435 \u043d\u043e\u0447\u0438 ", "\u0422\u0435\u0440\u043c\u043e\u043a\u043e\u043c\u043f\u043b\u0435\u043a\u0442 \u00ab\u0424\u0438\u043d\u0441\u043a\u0438\u0439 \u0437\u0430\u043b\u0438\u0432", "\u041d\u0430\u0431\u043e\u0440 \u00ab\u041d\u0435\u0432\u0441\u043a\u0430\u044f \u041a\u043e\u0441\u043c\u0435\u0442\u0438\u043a\u0430 \u00b7 \u0416"]}, "col": "month", "col_label": "\u041c\u0435\u0441\u044f\u0446", "columns": [{"key": "2025-12", "label": "2025-12", "total": 2312951.78, "total_fmt": "2 312 952 \u20bd"}, {"key": "2026-01", "label": "2026-01", "total": 2361657.17, "total_fmt": "2 361 657 \u20bd"}, {"key": "2026-02", "label": "2026-02", "total": 2131059.09, "total_fmt": "2 131 059 \u20bd"}, {"key": "2026-03", "label": "2026-03", "total": 2647659.22, "total_fmt": "2 647 659 \u20bd"}, {"key": "2026-04", "label": "2026-04", "total": 2457607.51, "total_fmt": "2 457 608 \u20bd"}, {"key": "2026-05", "label": "2026-05", "total": 3026938.79, "total_fmt": "3 026 939 \u20bd"}, {"key": "2026-06", "label": "2026-06", "total": 2162598.67, "total_fmt": "2 162 599 \u20bd"}, {"key": "2026-07", "label": "2026-07", "total": 2661978.67, "total_fmt": "2 661 979 \u20bd"}, {"key": "2026-08", "label": "2026-08", "total": 3522615.69, "total_fmt": "3 522 616 \u20bd"}, {"key": "2026-09", "label": "2026-09", "total": 3327908.55, "total_fmt": "3 327 909 \u20bd"}, {"key": "2026-10", "label": "2026-10", "total": 3408561.42, "total_fmt": "3 408 561 \u20bd"}, {"key": "2026-11", "label": "2026-11", "total": 3600240.33, "total_fmt": "3 600 240 \u20bd"}, {"key": "2026-12", "label": "2026-12", "total": 332434.08, "total_fmt": "332 434 \u20bd"}], "grand_total": 33954210.97, "grand_total_fmt": "33 954 211 \u20bd", "groups": [{"amount_fmt": "7 203 643", "avg_fmt": "74 264", "bar_pct": 100.0, "cells": [{"cnt": 3, "col": "2025-12", "fmt": "183 335 \u20bd", "heat": 18, "val": 183335.18}, {"cnt": 7, "col": "2026-01", "fmt": "450 436 \u20bd", "heat": 43, "val": 450435.76}, {"cnt": 6, "col": "2026-02", "fmt": "324 703 \u20bd", "heat": 31, "val": 324702.69}, {"cnt": 4, "col": "2026-03", "fmt": "354 776 \u20bd", "heat": 34, "val": 354776.02}, {"cnt": 5, "col": "2026-04", "fmt": "378 072 \u20bd", "heat": 36, "val": 378072.3}, {"cnt": 11, "col": "2026-05", "fmt": "783 350 \u20bd", "heat": 75, "val": 783350.11}, {"cnt": 10, "col": "2026-06", "fmt": "646 697 \u20bd", "heat": 62, "val": 646696.96}, {"cnt": 13, "col": "2026-07", "fmt": "988 144 \u20bd", "heat": 95, "val": 988144.21}, {"cnt": 12, "col": "2026-08", "fmt": "1 040 419 \u20bd", "heat": 100, "val": 1040419.19}, {"cnt": 10, "col": "2026-09", "fmt": "753 775 \u20bd", "heat": 72, "val": 753775.07}, {"cnt": 7, "col": "2026-10", "fmt": "541 145 \u20bd", "heat": 52, "val": 541145.4}, {"cnt": 9, "col": "2026-11", "fmt": "758 790 \u20bd", "heat": 73, "val": 758790.47}, {"cnt": 0, "col": "2026-12", "fmt": "\u2014", "heat": 0, "val": 0.0}], "children": [], "cnt": 97, "key": "\u0427\u0430\u0441\u044b \u00ab\u0420\u0430\u043a\u0435\u0442\u0430 \u00b7 \u041f\u0435\u0442\u0440\u043e\u0434\u0432\u043e\u0440\u0435\u0446\u00bb", "label": "\u0427\u0430\u0441\u044b \u00ab\u0420\u0430\u043a\u0435\u0442\u0430 \u00b7 \u041f\u0435\u0442\u0440\u043e\u0434\u0432\u043e\u0440\u0435\u0446\u00bb", "margin_pct": 44.3, "profit_fmt": "3 189 066", "qty_fmt": "536", "revenue_fmt": "7 203 643", "share_pct": 21.2, "total": 7203643.36, "total_fmt": "7 203 643 \u20bd"}, {"amount_fmt": "3 659 222", "avg_fmt": "37 724", "bar_pct": 50.8, "cells": [{"cnt": 7, "col": "2025-12", "fmt": "245 554 \u20bd", "heat": 24, "val": 245554.08}, {"cnt": 7, "col": "2026-01", "fmt": "197 553 \u20bd", "heat": 19, "val": 197552.88}, {"cnt": 6, "col": "2026-02", "fmt": "190 272 \u20bd", "heat": 18, "val": 190272.49}, {"cnt": 10, "col": "2026-03", "fmt": "382 805 \u20bd", "heat": 37, "val": 382805.35}, {"cnt": 7, "col": "2026-04", "fmt": "232 530 \u20bd", "heat": 22, "val": 232530.47}, {"cnt": 10, "col": "2026-05", "fmt": "320 049 \u20bd", "heat": 31, "val": 320049.05}, {"cnt": 5, "col": "2026-06", "fmt": "187 488 \u20bd", "heat": 18, "val": 187488.14}, {"cnt": 7, "col": "2026-07", "fmt": "266 513 \u20bd", "heat": 26, "val": 266513.48}, {"cnt": 12, "col": "2026-08", "fmt": "472 304 \u20bd", "heat": 45, "val": 472303.74}, {"cnt": 10, "col": "2026-09", "fmt": "396 028 \u20bd", "heat": 38, "val": 396027.62}, {"cnt": 7, "col": "2026-10", "fmt": "287 416 \u20bd", "heat": 28, "val": 287416.5}, {"cnt": 8, "col": "2026-11", "fmt": "425 713 \u20bd", "heat": 41, "val": 425712.58}, {"cnt": 1, "col": "2026-12", "fmt": "54 996 \u20bd", "heat": 5, "val": 54995.68}], "children": [], "cnt": 97, "key": "\u0424\u0430\u0440\u0444\u043e\u0440 \u0418\u0424\u0417 \u00ab\u041a\u043e\u0431\u0430\u043b\u044c\u0442\u043e\u0432\u0430\u044f \u0441\u0435\u0442\u043a\u0430\u00bb", "label": "\u0424\u0430\u0440\u0444\u043e\u0440 \u0418\u0424\u0417 \u00ab\u041a\u043e\u0431\u0430\u043b\u044c\u0442\u043e\u0432\u0430\u044f \u0441\u0435\u0442\u043a\u0430\u00bb", "margin_pct": 48.1, "profit_fmt": "1 759 546", "qty_fmt": "544", "revenue_fmt": "3 659 222", "share_pct": 10.8, "total": 3659222.06, "total_fmt": "3 659 222 \u20bd"}, {"amount_fmt": "3 500 785", "avg_fmt": "33 026", "bar_pct": 48.6, "cells": [{"cnt": 9, "col": "2025-12", "fmt": "278 154 \u20bd", "heat": 27, "val": 278153.64}, {"cnt": 6, "col": "2026-01", "fmt": "175 786 \u20bd", "heat": 17, "val": 175786.21}, {"cnt": 9, "col": "2026-02", "fmt": "239 343 \u20bd", "heat": 23, "val": 239342.59}, {"cnt": 6, "col": "2026-03", "fmt": "180 782 \u20bd", "heat": 17, "val": 180782.0}, {"cnt": 13, "col": "2026-04", "fmt": "416 960 \u20bd", "heat": 40, "val": 416960.11}, {"cnt": 6, "col": "2026-05", "fmt": "157 454 \u20bd", "heat": 15, "val": 157454.44}, {"cnt": 7, "col": "2026-06", "fmt": "226 623 \u20bd", "heat": 22, "val": 226623.32}, {"cnt": 7, "col": "2026-07", "fmt": "237 268 \u20bd", "heat": 23, "val": 237267.57}, {"cnt": 9, "col": "2026-08", "fmt": "330 925 \u20bd", "heat": 32, "val": 330924.68}, {"cnt": 15, "col": "2026-09", "fmt": "493 500 \u20bd", "heat": 47, "val": 493500.29}, {"cnt": 7, "col": "2026-10", "fmt": "284 791 \u20bd", "heat": 27, "val": 284791.45}, {"cnt": 11, "col": "2026-11", "fmt": "431 535 \u20bd", "heat": 41, "val": 431535.25}, {"cnt": 1, "col": "2026-12", "fmt": "47 663 \u20bd", "heat": 5, "val": 47662.96}], "children": [], "cnt": 106, "key": "\u0421\u0432\u0438\u0442\u0435\u0440 \u00ab\u0411\u0430\u043b\u0442\u0438\u0439\u0441\u043a\u0438\u0439 \u0431\u0440\u0438\u0437\u00bb \u041a\u0430\u0448\u0435\u043c\u0438\u0440", "label": "\u0421\u0432\u0438\u0442\u0435\u0440 \u00ab\u0411\u0430\u043b\u0442\u0438\u0439\u0441\u043a\u0438\u0439 \u0431\u0440\u0438\u0437\u00bb \u041a\u0430\u0448\u0435\u043c\u0438\u0440", "margin_pct": 45.1, "profit_fmt": "1 579 866", "qty_fmt": "615", "revenue_fmt": "3 500 785", "share_pct": 10.3, "total": 3500784.51, "total_fmt": "3 500 785 \u20bd"}, {"amount_fmt": "2 677 540", "avg_fmt": "28 185", "bar_pct": 37.2, "cells": [{"cnt": 7, "col": "2025-12", "fmt": "185 941 \u20bd", "heat": 18, "val": 185940.64}, {"cnt": 6, "col": "2026-01", "fmt": "125 406 \u20bd", "heat": 12, "val": 125406.12}, {"cnt": 6, "col": "2026-02", "fmt": "148 377 \u20bd", "heat": 14, "val": 148376.6}, {"cnt": 6, "col": "2026-03", "fmt": "181 863 \u20bd", "heat": 17, "val": 181863.12}, {"cnt": 7, "col": "2026-04", "fmt": "205 292 \u20bd", "heat": 20, "val": 205292.21}, {"cnt": 14, "col": "2026-05", "fmt": "348 565 \u20bd", "heat": 34, "val": 348565.07}, {"cnt": 11, "col": "2026-06", "fmt": "268 996 \u20bd", "heat": 26, "val": 268996.13}, {"cnt": 10, "col": "2026-07", "fmt": "255 998 \u20bd", "heat": 25, "val": 255998.26}, {"cnt": 7, "col": "2026-08", "fmt": "220 264 \u20bd", "heat": 21, "val": 220264.12}, {"cnt": 1, "col": "2026-09", "fmt": "26 320 \u20bd", "heat": 3, "val": 26320.2}, {"cnt": 8, "col": "2026-10", "fmt": "268 390 \u20bd", "heat": 26, "val": 268389.71}, {"cnt": 11, "col": "2026-11", "fmt": "410 242 \u20bd", "heat": 39, "val": 410242.24}, {"cnt": 1, "col": "2026-12", "fmt": "31 886 \u20bd", "heat": 3, "val": 31885.92}], "children": [], "cnt": 95, "key": "\u041f\u043b\u0435\u0434 \u00ab\u041b\u0430\u0434\u043e\u0433\u0430 \u041c\u0435\u0440\u0438\u043d\u043e\u0441\u00bb Premium", "label": "\u041f\u043b\u0435\u0434 \u00ab\u041b\u0430\u0434\u043e\u0433\u0430 \u041c\u0435\u0440\u0438\u043d\u043e\u0441\u00bb Premium", "margin_pct": 47.3, "profit_fmt": "1 265 727", "qty_fmt": "526", "revenue_fmt": "2 677 540", "share_pct": 7.9, "total": 2677540.34, "total_fmt": "2 677 540 \u20bd"}, {"amount_fmt": "2 655 286", "avg_fmt": "26 032", "bar_pct": 36.9, "cells": [{"cnt": 15, "col": "2025-12", "fmt": "329 423 \u20bd", "heat": 32, "val": 329423.29}, {"cnt": 10, "col": "2026-01", "fmt": "240 849 \u20bd", "heat": 23, "val": 240849.0}, {"cnt": 7, "col": "2026-02", "fmt": "152 914 \u20bd", "heat": 15, "val": 152913.57}, {"cnt": 7, "col": "2026-03", "fmt": "179 256 \u20bd", "heat": 17, "val": 179255.61}, {"cnt": 6, "col": "2026-04", "fmt": "150 983 \u20bd", "heat": 15, "val": 150983.31}, {"cnt": 12, "col": "2026-05", "fmt": "256 925 \u20bd", "heat": 25, "val": 256925.43}, {"cnt": 9, "col": "2026-06", "fmt": "224 486 \u20bd", "heat": 22, "val": 224486.28}, {"cnt": 8, "col": "2026-07", "fmt": "181 501 \u20bd", "heat": 17, "val": 181500.97}, {"cnt": 6, "col": "2026-08", "fmt": "207 983 \u20bd", "heat": 20, "val": 207983.15}, {"cnt": 6, "col": "2026-09", "fmt": "167 868 \u20bd", "heat": 16, "val": 167867.57}, {"cnt": 9, "col": "2026-10", "fmt": "338 809 \u20bd", "heat": 33, "val": 338809.08}, {"cnt": 5, "col": "2026-11", "fmt": "148 895 \u20bd", "heat": 14, "val": 148895.44}, {"cnt": 2, "col": "2026-12", "fmt": "75 393 \u20bd", "heat": 7, "val": 75393.4}], "children": [], "cnt": 102, "key": "\u041a\u0430\u0440\u0434\u0438\u0433\u0430\u043d \u00ab\u0412\u0430\u0441\u0438\u043b\u0435\u043e\u0441\u0442\u0440\u043e\u0432\u0441\u043a\u0438\u0439\u00bb \u0428\u0435\u0440\u0441\u0442\u044c", "label": "\u041a\u0430\u0440\u0434\u0438\u0433\u0430\u043d \u00ab\u0412\u0430\u0441\u0438\u043b\u0435\u043e\u0441\u0442\u0440\u043e\u0432\u0441\u043a\u0438\u0439\u00bb \u0428\u0435\u0440\u0441\u0442\u044c", "margin_pct": 46.5, "profit_fmt": "1 234 258", "qty_fmt": "547", "revenue_fmt": "2 655 286", "share_pct": 7.8, "total": 2655286.1, "total_fmt": "2 655 286 \u20bd"}, {"amount_fmt": "2 571 014", "avg_fmt": "28 888", "bar_pct": 35.7, "cells": [{"cnt": 8, "col": "2025-12", "fmt": "207 605 \u20bd", "heat": 20, "val": 207605.19}, {"cnt": 14, "col": "2026-01", "fmt": "342 940 \u20bd", "heat": 33, "val": 342939.65}, {"cnt": 9, "col": "2026-02", "fmt": "219 444 \u20bd", "heat": 21, "val": 219443.96}, {"cnt": 9, "col": "2026-03", "fmt": "255 427 \u20bd", "heat": 25, "val": 255427.09}, {"cnt": 7, "col": "2026-04", "fmt": "183 885 \u20bd", "heat": 18, "val": 183885.1}, {"cnt": 8, "col": "2026-05", "fmt": "232 496 \u20bd", "heat": 22, "val": 232496.36}, {"cnt": 2, "col": "2026-06", "fmt": "54 256 \u20bd", "heat": 5, "val": 54255.78}, {"cnt": 1, "col": "2026-07", "fmt": "18 514 \u20bd", "heat": 2, "val": 18513.9}, {"cnt": 6, "col": "2026-08", "fmt": "180 152 \u20bd", "heat": 17, "val": 180152.47}, {"cnt": 10, "col": "2026-09", "fmt": "328 663 \u20bd", "heat": 32, "val": 328663.13}, {"cnt": 9, "col": "2026-10", "fmt": "315 273 \u20bd", "heat": 30, "val": 315272.78}, {"cnt": 6, "col": "2026-11", "fmt": "232 358 \u20bd", "heat": 22, "val": 232358.44}, {"cnt": 0, "col": "2026-12", "fmt": "\u2014", "heat": 0, "val": 0.0}], "children": [], "cnt": 89, "key": "\u041f\u0430\u043b\u044c\u0442\u043e \u00ab\u041d\u0435\u0432\u0441\u043a\u0430\u044f \u043c\u0430\u043d\u0443\u0444\u0430\u043a\u0442\u0443\u0440\u0430\u00bb", "label": "\u041f\u0430\u043b\u044c\u0442\u043e \u00ab\u041d\u0435\u0432\u0441\u043a\u0430\u044f \u043c\u0430\u043d\u0443\u0444\u0430\u043a\u0442\u0443\u0440\u0430\u00bb", "margin_pct": 43.5, "profit_fmt": "1 118 772", "qty_fmt": "277", "revenue_fmt": "2 571 014", "share_pct": 7.6, "total": 2571013.85, "total_fmt": "2 571 014 \u20bd"}, {"amount_fmt": "1 876 285", "avg_fmt": "21 082", "bar_pct": 26.0, "cells": [{"cnt": 8, "col": "2025-12", "fmt": "144 462 \u20bd", "heat": 14, "val": 144461.63}, {"cnt": 7, "col": "2026-01", "fmt": "132 271 \u20bd", "heat": 13, "val": 132270.74}, {"cnt": 9, "col": "2026-02", "fmt": "151 074 \u20bd", "heat": 15, "val": 151073.72}, {"cnt": 10, "col": "2026-03", "fmt": "209 431 \u20bd", "heat": 20, "val": 209431.14}, {"cnt": 4, "col": "2026-04", "fmt": "73 962 \u20bd", "heat": 7, "val": 73962.47}, {"cnt": 7, "col": "2026-05", "fmt": "148 480 \u20bd", "heat": 14, "val": 148480.11}, {"cnt": 6, "col": "2026-06", "fmt": "115 152 \u20bd", "heat": 11, "val": 115152.07}, {"cnt": 5, "col": "2026-07", "fmt": "91 636 \u20bd", "heat": 9, "val": 91635.57}, {"cnt": 8, "col": "2026-08", "fmt": "177 440 \u20bd", "heat": 17, "val": 177439.61}, {"cnt": 8, "col": "2026-09", "fmt": "182 644 \u20bd", "heat": 18, "val": 182643.81}, {"cnt": 9, "col": "2026-10", "fmt": "259 500 \u20bd", "heat": 25, "val": 259499.73}, {"cnt": 8, "col": "2026-11", "fmt": "190 235 \u20bd", "heat": 18, "val": 190234.84}, {"cnt": 0, "col": "2026-12", "fmt": "\u2014", "heat": 0, "val": 0.0}], "children": [], "cnt": 89, "key": "\u0425\u0443\u0434\u0438 \u00ab\u0421\u0435\u0432\u043a\u0430\u0431\u0435\u043b\u044c\u00bb \u041b\u0438\u043c\u0438\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u0430\u044f \u0441\u0435\u0440\u0438\u044f", "label": "\u0425\u0443\u0434\u0438 \u00ab\u0421\u0435\u0432\u043a\u0430\u0431\u0435\u043b\u044c\u00bb \u041b\u0438\u043c\u0438\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u0430\u044f \u0441\u0435\u0440\u0438\u044f", "margin_pct": 48.2, "profit_fmt": "904 760", "qty_fmt": "479", "revenue_fmt": "1 876 285", "share_pct": 5.5, "total": 1876285.44, "total_fmt": "1 876 285 \u20bd"}, {"amount_fmt": "1 619 829", "avg_fmt": "17 232", "bar_pct": 22.5, "cells": [{"cnt": 11, "col": "2025-12", "fmt": "151 549 \u20bd", "heat": 15, "val": 151548.7}, {"cnt": 8, "col": "2026-01", "fmt": "117 601 \u20bd", "heat": 11, "val": 117601.28}, {"cnt": 7, "col": "2026-02", "fmt": "112 231 \u20bd", "heat": 11, "val": 112231.48}, {"cnt": 9, "col": "2026-03", "fmt": "156 744 \u20bd", "heat": 15, "val": 156744.11}, {"cnt": 7, "col": "2026-04", "fmt": "91 420 \u20bd", "heat": 9, "val": 91420.19}, {"cnt": 5, "col": "2026-05", "fmt": "86 944 \u20bd", "heat": 8, "val": 86944.01}, {"cnt": 3, "col": "2026-06", "fmt": "48 040 \u20bd", "heat": 5, "val": 48040.35}, {"cnt": 5, "col": "2026-07", "fmt": "81 056 \u20bd", "heat": 8, "val": 81055.59}, {"cnt": 8, "col": "2026-08", "fmt": "131 526 \u20bd", "heat": 13, "val": 131526.07}, {"cnt": 13, "col": "2026-09", "fmt": "228 466 \u20bd", "heat": 22, "val": 228465.87}, {"cnt": 9, "col": "2026-10", "fmt": "214 054 \u20bd", "heat": 21, "val": 214054.2}, {"cnt": 8, "col": "2026-11", "fmt": "177 976 \u20bd", "heat": 17, "val": 177975.88}, {"cnt": 1, "col": "2026-12", "fmt": "22 221 \u20bd", "heat": 2, "val": 22221.12}], "children": [], "cnt": 94, "key": "\u041f\u043b\u0430\u0442\u043e\u043a \u00ab\u042d\u0440\u043c\u0438\u0442\u0430\u0436\u00bb \u041d\u0430\u0442\u0443\u0440\u0430\u043b\u044c\u043d\u044b\u0439 \u0448\u0451\u043b\u043a", "label": "\u041f\u043b\u0430\u0442\u043e\u043a \u00ab\u042d\u0440\u043c\u0438\u0442\u0430\u0436\u00bb \u041d\u0430\u0442\u0443\u0440\u0430\u043b\u044c\u043d\u044b\u0439 \u0448\u0451\u043b\u043a", "margin_pct": 49.2, "profit_fmt": "796 766", "qty_fmt": "296", "revenue_fmt": "1 619 829", "share_pct": 4.8, "total": 1619828.85, "total_fmt": "1 619 829 \u20bd"}, {"amount_fmt": "1 251 744", "avg_fmt": "11 379", "bar_pct": 17.4, "cells": [{"cnt": 7, "col": "2025-12", "fmt": "70 357 \u20bd", "heat": 7, "val": 70357.37}, {"cnt": 8, "col": "2026-01", "fmt": "76 329 \u20bd", "heat": 7, "val": 76328.93}, {"cnt": 10, "col": "2026-02", "fmt": "98 811 \u20bd", "heat": 9, "val": 98811.14}, {"cnt": 9, "col": "2026-03", "fmt": "96 475 \u20bd", "heat": 9, "val": 96475.03}, {"cnt": 11, "col": "2026-04", "fmt": "108 917 \u20bd", "heat": 10, "val": 108917.13}, {"cnt": 8, "col": "2026-05", "fmt": "85 499 \u20bd", "heat": 8, "val": 85499.2}, {"cnt": 4, "col": "2026-06", "fmt": "37 221 \u20bd", "heat": 4, "val": 37221.3}, {"cnt": 12, "col": "2026-07", "fmt": "122 244 \u20bd", "heat": 12, "val": 122244.48}, {"cnt": 13, "col": "2026-08", "fmt": "155 321 \u20bd", "heat": 15, "val": 155321.23}, {"cnt": 10, "col": "2026-09", "fmt": "124 106 \u20bd", "heat": 12, "val": 124106.49}, {"cnt": 10, "col": "2026-10", "fmt": "159 284 \u20bd", "heat": 15, "val": 159283.71}, {"cnt": 6, "col": "2026-11", "fmt": "85 262 \u20bd", "heat": 8, "val": 85262.12}, {"cnt": 2, "col": "2026-12", "fmt": "31 916 \u20bd", "heat": 3, "val": 31915.98}], "children": [], "cnt": 110, "key": "\u041a\u043e\u0444\u0435\u043e\u0431\u0436\u0430\u0440\u043a\u0430 \u00ab\u0421\u0435\u0432\u0435\u0440\u043d\u0430\u044f \u0412\u0435\u043d\u0435\u0446\u0438\u044f\u00bb (1 \u043a\u0433)", "label": "\u041a\u043e\u0444\u0435\u043e\u0431\u0436\u0430\u0440\u043a\u0430 \u00ab\u0421\u0435\u0432\u0435\u0440\u043d\u0430\u044f \u0412\u0435\u043d\u0435\u0446\u0438\u044f\u00bb (1 \u043a\u0433)", "margin_pct": 53.3, "profit_fmt": "666 911", "qty_fmt": "606", "revenue_fmt": "1 251 744", "share_pct": 3.7, "total": 1251744.11, "total_fmt": "1 251 744 \u20bd"}, {"amount_fmt": "1 220 354", "avg_fmt": "13 868", "bar_pct": 16.9, "cells": [{"cnt": 10, "col": "2025-12", "fmt": "123 633 \u20bd", "heat": 12, "val": 123632.9}, {"cnt": 8, "col": "2026-01", "fmt": "97 664 \u20bd", "heat": 9, "val": 97663.71}, {"cnt": 7, "col": "2026-02", "fmt": "85 217 \u20bd", "heat": 8, "val": 85216.84}, {"cnt": 12, "col": "2026-03", "fmt": "169 431 \u20bd", "heat": 16, "val": 169430.84}, {"cnt": 5, "col": "2026-04", "fmt": "64 500 \u20bd", "heat": 6, "val": 64500.26}, {"cnt": 7, "col": "2026-05", "fmt": "82 829 \u20bd", "heat": 8, "val": 82828.67}, {"cnt": 3, "col": "2026-06", "fmt": "35 598 \u20bd", "heat": 3, "val": 35597.54}, {"cnt": 4, "col": "2026-07", "fmt": "48 573 \u20bd", "heat": 5, "val": 48572.72}, {"cnt": 9, "col": "2026-08", "fmt": "133 605 \u20bd", "heat": 13, "val": 133605.08}, {"cnt": 9, "col": "2026-09", "fmt": "152 485 \u20bd", "heat": 15, "val": 152484.63}, {"cnt": 6, "col": "2026-10", "fmt": "109 012 \u20bd", "heat": 10, "val": 109012.28}, {"cnt": 8, "col": "2026-11", "fmt": "117 809 \u20bd", "heat": 11, "val": 117808.55}, {"cnt": 0, "col": "2026-12", "fmt": "\u2014", "heat": 0, "val": 0.0}], "children": [], "cnt": 88, "key": "\u041f\u043e\u0434\u0430\u0440\u043e\u0447\u043d\u044b\u0439 \u0431\u043e\u043a\u0441 \u00ab\u0411\u0435\u043b\u044b\u0435 \u043d\u043e\u0447\u0438 \u0421\u041f\u0431\u00bb", "label": "\u041f\u043e\u0434\u0430\u0440\u043e\u0447\u043d\u044b\u0439 \u0431\u043e\u043a\u0441 \u00ab\u0411\u0435\u043b\u044b\u0435 \u043d\u043e\u0447\u0438 \u0421\u041f\u0431\u00bb", "margin_pct": 50.3, "profit_fmt": "614 404", "qty_fmt": "278", "revenue_fmt": "1 220 354", "share_pct": 3.6, "total": 1220354.02, "total_fmt": "1 220 354 \u20bd"}, {"amount_fmt": "1 105 554", "avg_fmt": "11 056", "bar_pct": 15.3, "cells": [{"cnt": 6, "col": "2025-12", "fmt": "52 508 \u20bd", "heat": 5, "val": 52508.2}, {"cnt": 9, "col": "2026-01", "fmt": "91 388 \u20bd", "heat": 9, "val": 91388.25}, {"cnt": 8, "col": "2026-02", "fmt": "62 816 \u20bd", "heat": 6, "val": 62815.75}, {"cnt": 6, "col": "2026-03", "fmt": "59 990 \u20bd", "heat": 6, "val": 59989.9}, {"cnt": 13, "col": "2026-04", "fmt": "130 947 \u20bd", "heat": 13, "val": 130946.92}, {"cnt": 7, "col": "2026-05", "fmt": "64 563 \u20bd", "heat": 6, "val": 64562.58}, {"cnt": 4, "col": "2026-06", "fmt": "41 305 \u20bd", "heat": 4, "val": 41304.91}, {"cnt": 5, "col": "2026-07", "fmt": "51 184 \u20bd", "heat": 5, "val": 51183.58}, {"cnt": 8, "col": "2026-08", "fmt": "97 377 \u20bd", "heat": 9, "val": 97376.81}, {"cnt": 10, "col": "2026-09", "fmt": "128 234 \u20bd", "heat": 12, "val": 128233.55}, {"cnt": 13, "col": "2026-10", "fmt": "154 690 \u20bd", "heat": 15, "val": 154690.48}, {"cnt": 11, "col": "2026-11", "fmt": "170 553 \u20bd", "heat": 16, "val": 170553.39}, {"cnt": 0, "col": "2026-12", "fmt": "\u2014", "heat": 0, "val": 0.0}], "children": [], "cnt": 100, "key": "\u0422\u0435\u0440\u043c\u043e\u043a\u043e\u043c\u043f\u043b\u0435\u043a\u0442 \u00ab\u0424\u0438\u043d\u0441\u043a\u0438\u0439 \u0437\u0430\u043b\u0438\u0432\u00bb", "label": "\u0422\u0435\u0440\u043c\u043e\u043a\u043e\u043c\u043f\u043b\u0435\u043a\u0442 \u00ab\u0424\u0438\u043d\u0441\u043a\u0438\u0439 \u0437\u0430\u043b\u0438\u0432\u00bb", "margin_pct": 49.1, "profit_fmt": "542 505", "qty_fmt": "323", "revenue_fmt": "1 105 554", "share_pct": 3.3, "total": 1105554.32, "total_fmt": "1 105 554 \u20bd"}, {"amount_fmt": "1 038 976", "avg_fmt": "9 445", "bar_pct": 14.4, "cells": [{"cnt": 10, "col": "2025-12", "fmt": "81 156 \u20bd", "heat": 8, "val": 81155.7}, {"cnt": 12, "col": "2026-01", "fmt": "92 004 \u20bd", "heat": 9, "val": 92004.06}, {"cnt": 10, "col": "2026-02", "fmt": "76 185 \u20bd", "heat": 7, "val": 76185.43}, {"cnt": 7, "col": "2026-03", "fmt": "76 925 \u20bd", "heat": 7, "val": 76925.34}, {"cnt": 9, "col": "2026-04", "fmt": "68 821 \u20bd", "heat": 7, "val": 68821.33}, {"cnt": 11, "col": "2026-05", "fmt": "109 424 \u20bd", "heat": 11, "val": 109424.25}, {"cnt": 9, "col": "2026-06", "fmt": "88 047 \u20bd", "heat": 8, "val": 88047.08}, {"cnt": 6, "col": "2026-07", "fmt": "54 735 \u20bd", "heat": 5, "val": 54735.39}, {"cnt": 10, "col": "2026-08", "fmt": "98 991 \u20bd", "heat": 10, "val": 98991.03}, {"cnt": 7, "col": "2026-09", "fmt": "65 755 \u20bd", "heat": 6, "val": 65755.49}, {"cnt": 7, "col": "2026-10", "fmt": "81 820 \u20bd", "heat": 8, "val": 81820.26}, {"cnt": 10, "col": "2026-11", "fmt": "120 017 \u20bd", "heat": 12, "val": 120016.7}, {"cnt": 2, "col": "2026-12", "fmt": "25 094 \u20bd", "heat": 2, "val": 25094.3}], "children": [], "cnt": 110, "key": "\u041d\u0430\u0431\u043e\u0440 \u00ab\u041d\u0435\u0432\u0441\u043a\u0430\u044f \u041a\u043e\u0441\u043c\u0435\u0442\u0438\u043a\u0430 \u00b7 \u0416\u0435\u043c\u0447\u0443\u0433\u00bb", "label": "\u041d\u0430\u0431\u043e\u0440 \u00ab\u041d\u0435\u0432\u0441\u043a\u0430\u044f \u041a\u043e\u0441\u043c\u0435\u0442\u0438\u043a\u0430 \u00b7 \u0416\u0435\u043c\u0447\u0443\u0433\u00bb", "margin_pct": 54.1, "profit_fmt": "562 409", "qty_fmt": "610", "revenue_fmt": "1 038 976", "share_pct": 3.1, "total": 1038976.36, "total_fmt": "1 038 976 \u20bd"}, {"amount_fmt": "1 030 383", "avg_fmt": "10 514", "bar_pct": 14.3, "cells": [{"cnt": 8, "col": "2025-12", "fmt": "66 947 \u20bd", "heat": 6, "val": 66947.06}, {"cnt": 6, "col": "2026-01", "fmt": "43 958 \u20bd", "heat": 4, "val": 43957.75}, {"cnt": 13, "col": "2026-02", "fmt": "115 530 \u20bd", "heat": 11, "val": 115530.34}, {"cnt": 10, "col": "2026-03", "fmt": "105 267 \u20bd", "heat": 10, "val": 105267.3}, {"cnt": 9, "col": "2026-04", "fmt": "88 924 \u20bd", "heat": 9, "val": 88923.69}, {"cnt": 9, "col": "2026-05", "fmt": "91 335 \u20bd", "heat": 9, "val": 91334.9}, {"cnt": 9, "col": "2026-06", "fmt": "90 701 \u20bd", "heat": 9, "val": 90701.44}, {"cnt": 7, "col": "2026-07", "fmt": "84 200 \u20bd", "heat": 8, "val": 84200.46}, {"cnt": 8, "col": "2026-08", "fmt": "82 401 \u20bd", "heat": 8, "val": 82401.22}, {"cnt": 3, "col": "2026-09", "fmt": "35 988 \u20bd", "heat": 3, "val": 35988.2}, {"cnt": 9, "col": "2026-10", "fmt": "115 190 \u20bd", "heat": 11, "val": 115189.56}, {"cnt": 6, "col": "2026-11", "fmt": "97 947 \u20bd", "heat": 9, "val": 97947.1}, {"cnt": 1, "col": "2026-12", "fmt": "11 994 \u20bd", "heat": 1, "val": 11993.58}], "children": [], "cnt": 98, "key": "\u0428\u043e\u043a\u043e\u043b\u0430\u0434 \u00ab\u0424\u0430\u0431\u0440\u0438\u043a\u0430 \u041a\u0440\u0443\u043f\u0441\u043a\u043e\u0439 \u00b7 \u041e\u0441\u043e\u0431\u044b\u0439\u00bb (\u043d\u0430\u0431\u043e\u0440)", "label": "\u0428\u043e\u043a\u043e\u043b\u0430\u0434 \u00ab\u0424\u0430\u0431\u0440\u0438\u043a\u0430 \u041a\u0440\u0443\u043f\u0441\u043a\u043e\u0439 \u00b7 \u041e\u0441\u043e\u0431\u044b\u0439\u00bb (\u043d\u0430\u0431\u043e\u0440)", "margin_pct": 52.2, "profit_fmt": "537 346", "qty_fmt": "530", "revenue_fmt": "1 030 383", "share_pct": 3.0, "total": 1030382.6, "total_fmt": "1 030 383 \u20bd"}, {"amount_fmt": "851 151", "avg_fmt": "10 014", "bar_pct": 11.8, "cells": [{"cnt": 10, "col": "2025-12", "fmt": "81 213 \u20bd", "heat": 8, "val": 81213.22}, {"cnt": 5, "col": "2026-01", "fmt": "35 476 \u20bd", "heat": 3, "val": 35476.28}, {"cnt": 5, "col": "2026-02", "fmt": "51 132 \u20bd", "heat": 5, "val": 51132.37}, {"cnt": 12, "col": "2026-03", "fmt": "133 773 \u20bd", "heat": 13, "val": 133772.59}, {"cnt": 8, "col": "2026-04", "fmt": "67 557 \u20bd", "heat": 6, "val": 67556.9}, {"cnt": 8, "col": "2026-05", "fmt": "85 508 \u20bd", "heat": 8, "val": 85507.89}, {"cnt": 2, "col": "2026-06", "fmt": "18 310 \u20bd", "heat": 2, "val": 18309.51}, {"cnt": 3, "col": "2026-07", "fmt": "24 793 \u20bd", "heat": 2, "val": 24793.04}, {"cnt": 5, "col": "2026-08", "fmt": "43 522 \u20bd", "heat": 4, "val": 43522.49}, {"cnt": 9, "col": "2026-09", "fmt": "97 897 \u20bd", "heat": 9, "val": 97897.45}, {"cnt": 6, "col": "2026-10", "fmt": "77 146 \u20bd", "heat": 7, "val": 77145.63}, {"cnt": 12, "col": "2026-11", "fmt": "134 824 \u20bd", "heat": 13, "val": 134824.11}, {"cnt": 0, "col": "2026-12", "fmt": "\u2014", "heat": 0, "val": 0.0}], "children": [], "cnt": 85, "key": "\u0417\u043e\u043d\u0442-\u0442\u0440\u043e\u0441\u0442\u044c \u00ab\u041d\u0435\u0432\u0441\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442\u00bb", "label": "\u0417\u043e\u043d\u0442-\u0442\u0440\u043e\u0441\u0442\u044c \u00ab\u041d\u0435\u0432\u0441\u043a\u0438\u0439 \u043f\u0440\u043e\u0441\u043f\u0435\u043a\u0442\u00bb", "margin_pct": 51.4, "profit_fmt": "437 193", "qty_fmt": "275", "revenue_fmt": "851 151", "share_pct": 2.5, "total": 851151.48, "total_fmt": "851 151 \u20bd"}, {"amount_fmt": "788 937", "avg_fmt": "8 393", "bar_pct": 11.0, "cells": [{"cnt": 9, "col": "2025-12", "fmt": "59 534 \u20bd", "heat": 6, "val": 59533.68}, {"cnt": 11, "col": "2026-01", "fmt": "76 540 \u20bd", "heat": 7, "val": 76540.16}, {"cnt": 5, "col": "2026-02", "fmt": "40 526 \u20bd", "heat": 4, "val": 40525.97}, {"cnt": 7, "col": "2026-03", "fmt": "50 371 \u20bd", "heat": 5, "val": 50370.85}, {"cnt": 8, "col": "2026-04", "fmt": "66 088 \u20bd", "heat": 6, "val": 66087.83}, {"cnt": 11, "col": "2026-05", "fmt": "87 037 \u20bd", "heat": 8, "val": 87037.31}, {"cnt": 5, "col": "2026-06", "fmt": "34 141 \u20bd", "heat": 3, "val": 34141.33}, {"cnt": 1, "col": "2026-07", "fmt": "10 309 \u20bd", "heat": 1, "val": 10308.6}, {"cnt": 9, "col": "2026-08", "fmt": "85 718 \u20bd", "heat": 8, "val": 85717.69}, {"cnt": 8, "col": "2026-09", "fmt": "73 089 \u20bd", "heat": 7, "val": 73089.21}, {"cnt": 12, "col": "2026-10", "fmt": "118 913 \u20bd", "heat": 11, "val": 118913.21}, {"cnt": 7, "col": "2026-11", "fmt": "75 731 \u20bd", "heat": 7, "val": 75731.16}, {"cnt": 1, "col": "2026-12", "fmt": "10 940 \u20bd", "heat": 1, "val": 10940.24}], "children": [], "cnt": 94, "key": "\u0428\u0430\u0440\u0444 \u00ab\u041c\u0430\u0440\u0438\u0438\u043d\u0441\u043a\u0438\u0439\u00bb \u041a\u0430\u0448\u0435\u043c\u0438\u0440-\u043c\u043e\u0434\u0430\u043b", "label": "\u0428\u0430\u0440\u0444 \u00ab\u041c\u0430\u0440\u0438\u0438\u043d\u0441\u043a\u0438\u0439\u00bb \u041a\u0430\u0448\u0435\u043c\u0438\u0440-\u043c\u043e\u0434\u0430\u043b", "margin_pct": 52.1, "profit_fmt": "411 395", "qty_fmt": "307", "revenue_fmt": "788 937", "share_pct": 2.3, "total": 788937.24, "total_fmt": "788 937 \u20bd"}, {"amount_fmt": "515 269", "avg_fmt": "17 176", "bar_pct": 7.2, "cells": [{"cnt": 1, "col": "2025-12", "fmt": "19 029 \u20bd", "heat": 2, "val": 19029.24}, {"cnt": 3, "col": "2026-01", "fmt": "37 225 \u20bd", "heat": 4, "val": 37225.05}, {"cnt": 3, "col": "2026-02", "fmt": "47 553 \u20bd", "heat": 5, "val": 47552.86}, {"cnt": 2, "col": "2026-03", "fmt": "38 212 \u20bd", "heat": 4, "val": 38212.22}, {"cnt": 5, "col": "2026-04", "fmt": "86 865 \u20bd", "heat": 8, "val": 86864.88}, {"cnt": 3, "col": "2026-05", "fmt": "58 643 \u20bd", "heat": 6, "val": 58642.58}, {"cnt": 1, "col": "2026-06", "fmt": "9 550 \u20bd", "heat": 1, "val": 9550.18}, {"cnt": 6, "col": "2026-07", "fmt": "108 169 \u20bd", "heat": 10, "val": 108168.67}, {"cnt": 1, "col": "2026-08", "fmt": "20 355 \u20bd", "heat": 2, "val": 20355.26}, {"cnt": 2, "col": "2026-09", "fmt": "39 310 \u20bd", "heat": 4, "val": 39310.26}, {"cnt": 3, "col": "2026-10", "fmt": "50 358 \u20bd", "heat": 5, "val": 50358.25}, {"cnt": 0, "col": "2026-11", "fmt": "\u2014", "heat": 0, "val": 0.0}, {"cnt": 0, "col": "2026-12", "fmt": "\u2014", "heat": 0, "val": 0.0}], "children": [], "cnt": 30, "key": "\u0421\u0435\u0440\u0432\u0438\u0437 \u0418\u0424\u0417 \u00ab\u0418\u043c\u043f\u0435\u0440\u0430\u0442\u043e\u0440\u0441\u043a\u0438\u0439 \u0441\u0430\u0434\u00bb", "label": "\u0421\u0435\u0440\u0432\u0438\u0437 \u0418\u0424\u0417 \u00ab\u0418\u043c\u043f\u0435\u0440\u0430\u0442\u043e\u0440\u0441\u043a\u0438\u0439 \u0441\u0430\u0434\u00bb", "margin_pct": 42.5, "profit_fmt": "218 861", "qty_fmt": "53", "revenue_fmt": "515 269", "share_pct": 1.5, "total": 515269.45, "total_fmt": "515 269 \u20bd"}, {"amount_fmt": "296 197", "avg_fmt": "6 045", "bar_pct": 4.1, "cells": [{"cnt": 4, "col": "2025-12", "fmt": "20 769 \u20bd", "heat": 2, "val": 20768.76}, {"cnt": 4, "col": "2026-01", "fmt": "20 755 \u20bd", "heat": 2, "val": 20755.09}, {"cnt": 2, "col": "2026-02", "fmt": "10 406 \u20bd", "heat": 1, "val": 10405.51}, {"cnt": 2, "col": "2026-03", "fmt": "7 006 \u20bd", "heat": 1, "val": 7005.55}, {"cnt": 7, "col": "2026-04", "fmt": "38 845 \u20bd", "heat": 4, "val": 38844.79}, {"cnt": 4, "col": "2026-05", "fmt": "21 529 \u20bd", "heat": 2, "val": 21529.43}, {"cnt": 5, "col": "2026-06", "fmt": "28 459 \u20bd", "heat": 3, "val": 28458.84}, {"cnt": 5, "col": "2026-07", "fmt": "32 362 \u20bd", "heat": 3, "val": 32362.45}, {"cnt": 6, "col": "2026-08", "fmt": "39 631 \u20bd", "heat": 4, "val": 39630.87}, {"cnt": 4, "col": "2026-09", "fmt": "32 202 \u20bd", "heat": 3, "val": 32201.5}, {"cnt": 3, "col": "2026-10", "fmt": "21 815 \u20bd", "heat": 2, "val": 21814.8}, {"cnt": 2, "col": "2026-11", "fmt": "11 078 \u20bd", "heat": 1, "val": 11078.32}, {"cnt": 1, "col": "2026-12", "fmt": "11 341 \u20bd", "heat": 1, "val": 11340.9}], "children": [], "cnt": 49, "key": "\u0420\u0435\u043c\u0435\u043d\u044c \u00ab\u0410\u0434\u043c\u0438\u0440\u0430\u043b\u0442\u0435\u0439\u0441\u043a\u0438\u0439\u00bb \u041f\u0440\u0435\u043c\u0438\u0443\u043c \u043a\u043e\u0436\u0430", "label": "\u0420\u0435\u043c\u0435\u043d\u044c \u00ab\u0410\u0434\u043c\u0438\u0440\u0430\u043b\u0442\u0435\u0439\u0441\u043a\u0438\u0439\u00bb \u041f\u0440\u0435\u043c\u0438\u0443\u043c \u043a\u043e\u0436\u0430", "margin_pct": 46.6, "profit_fmt": "137 944", "qty_fmt": "83", "revenue_fmt": "296 197", "share_pct": 0.9, "total": 296196.81, "total_fmt": "296 197 \u20bd"}, {"amount_fmt": "83 050", "avg_fmt": "2 679", "bar_pct": 1.2, "cells": [{"cnt": 5, "col": "2025-12", "fmt": "11 783 \u20bd", "heat": 1, "val": 11783.3}, {"cnt": 4, "col": "2026-01", "fmt": "7 476 \u20bd", "heat": 1, "val": 7476.25}, {"cnt": 2, "col": "2026-02", "fmt": "4 526 \u20bd", "heat": 0, "val": 4525.78}, {"cnt": 3, "col": "2026-03", "fmt": "9 125 \u20bd", "heat": 1, "val": 9125.16}, {"cnt": 1, "col": "2026-04", "fmt": "3 038 \u20bd", "heat": 0, "val": 3037.62}, {"cnt": 2, "col": "2026-05", "fmt": "6 307 \u20bd", "heat": 1, "val": 6307.4}, {"cnt": 3, "col": "2026-06", "fmt": "7 528 \u20bd", "heat": 1, "val": 7527.51}, {"cnt": 2, "col": "2026-07", "fmt": "4 780 \u20bd", "heat": 0, "val": 4779.73}, {"cnt": 2, "col": "2026-08", "fmt": "4 681 \u20bd", "heat": 0, "val": 4680.98}, {"cnt": 1, "col": "2026-09", "fmt": "1 578 \u20bd", "heat": 0, "val": 1578.21}, {"cnt": 3, "col": "2026-10", "fmt": "10 954 \u20bd", "heat": 1, "val": 10954.39}, {"cnt": 3, "col": "2026-11", "fmt": "11 274 \u20bd", "heat": 1, "val": 11273.74}, {"cnt": 0, "col": "2026-12", "fmt": "\u2014", "heat": 0, "val": 0.0}], "children": [], "cnt": 31, "key": "\u0421\u0432\u0435\u0447\u0430 \u0438\u043d\u0442\u0435\u0440\u044c\u0435\u0440\u043d\u0430\u044f \u00ab\u041b\u0435\u0442\u043d\u0438\u0439 \u0441\u0430\u0434\u00bb", "label": "\u0421\u0432\u0435\u0447\u0430 \u0438\u043d\u0442\u0435\u0440\u044c\u0435\u0440\u043d\u0430\u044f \u00ab\u041b\u0435\u0442\u043d\u0438\u0439 \u0441\u0430\u0434\u00bb", "margin_pct": 55.4, "profit_fmt": "45 997", "qty_fmt": "54", "revenue_fmt": "83 050", "share_pct": 0.2, "total": 83050.07, "total_fmt": "83 050 \u20bd"}, {"amount_fmt": "8 990", "avg_fmt": "8 990", "bar_pct": 0.1, "cells": [{"cnt": 0, "col": "2025-12", "fmt": "\u2014", "heat": 0, "val": 0.0}, {"cnt": 0, "col": "2026-01", "fmt": "\u2014", "heat": 0, "val": 0.0}, {"cnt": 0, "col": "2026-02", "fmt": "\u2014", "heat": 0, "val": 0.0}, {"cnt": 0, "col": "2026-03", "fmt": "\u2014", "heat": 0, "val": 0.0}, {"cnt": 0, "col": "2026-04", "fmt": "\u2014", "heat": 0, "val": 0.0}, {"cnt": 0, "col": "2026-05", "fmt": "\u2014", "heat": 0, "val": 0.0}, {"cnt": 0, "col": "2026-06", "fmt": "\u2014", "heat": 0, "val": 0.0}, {"cnt": 0, "col": "2026-07", "fmt": "\u2014", "heat": 0, "val": 0.0}, {"cnt": 0, "col": "2026-08", "fmt": "\u2014", "heat": 0, "val": 0.0}, {"cnt": 0, "col": "2026-09", "fmt": "\u2014", "heat": 0, "val": 0.0}, {"cnt": 0, "col": "2026-10", "fmt": "\u2014", "heat": 0, "val": 0.0}, {"cnt": 0, "col": "2026-11", "fmt": "\u2014", "heat": 0, "val": 0.0}, {"cnt": 1, "col": "2026-12", "fmt": "8 990 \u20bd", "heat": 1, "val": 8990.0}], "children": [], "cnt": 1, "key": "\u041f\u0430\u043b\u044c\u0442\u043e \u00ab\u041d\u0435\u0432\u0441\u043a\u0430\u044f \u043c\u0430\u043d\u0443\u0444\u0430\u043a\u0442\u0443\u0440\u0430\u00bb (\u0421\u0411\u0418\u0421 \u041e\u0424\u0414)", "label": "\u041f\u0430\u043b\u044c\u0442\u043e \u00ab\u041d\u0435\u0432\u0441\u043a\u0430\u044f \u043c\u0430\u043d\u0443\u0444\u0430\u043a\u0442\u0443\u0440\u0430\u00bb (\u0421\u0411\u0418\u0421 \u041e\u0424\u0414)", "margin_pct": 47.0, "profit_fmt": "4 225", "qty_fmt": "1", "revenue_fmt": "8 990", "share_pct": 0.0, "total": 8990.0, "total_fmt": "8 990 \u20bd"}], "kpis": {"amount_fmt": "33 954 211", "avg_fmt": "21 696", "cnt": 1565, "cost_fmt": "17 926 260", "expense_fmt": "0", "margin_pct": 47.2, "profit_fmt": "16 027 951", "qty_fmt": "6 940", "revenue_fmt": "33 954 211"}, "measure": "amount", "measure_label": "\u0421\u0443\u043c\u043c\u0430 / \u041e\u0431\u043e\u0440\u043e\u0442, \u20bd", "row1": "entity", "row1_label": "\u041d\u043e\u043c\u0435\u043d\u043a\u043b\u0430\u0442\u0443\u0440\u0430 / \u0421\u0442\u0430\u0442\u044c\u044f / SKU", "row2": "", "row2_label": "", "slicers": {"month": [{"cnt": 14, "val": "2026-12"}, {"cnt": 131, "val": "2026-11"}, {"cnt": 137, "val": "2026-10"}, {"cnt": 136, "val": "2026-09"}, {"cnt": 139, "val": "2026-08"}, {"cnt": 107, "val": "2026-07"}, {"cnt": 98, "val": "2026-06"}, {"cnt": 143, "val": "2026-05"}, {"cnt": 132, "val": "2026-04"}, {"cnt": 131, "val": "2026-03"}, {"cnt": 124, "val": "2026-02"}, {"cnt": 135, "val": "2026-01"}, {"cnt": 138, "val": "2025-12"}], "pay_label": [{"cnt": 1565, "val": "\u0420\u0435\u0430\u043b\u0438\u0437\u0430\u0446\u0438\u044f"}], "shop": [{"cnt": 1565, "val": "\u00ab\u041f\u0430\u0441\u0441\u0430\u0436\u00bb \u00b7 \u041d\u0435\u0432\u0441\u043a\u0438\u0439 \u043f\u0440., 48"}], "source": [{"cnt": 1565, "val": "1\u0421:\u041f\u0440\u0435\u0434\u043f\u0440\u0438\u044f\u0442\u0438\u0435"}], "stream": [{"cnt": 1565, "val": "\u041f\u0440\u043e\u0434\u0430\u0436\u0438 1\u0421/\u0421\u0411\u0418\u0421"}]}}, "row1": "entity", "row2": "", "stats": {"abc": 26, "all": 9599, "auctions": 6, "expenses": 78, "factor": 21, "osv": 153, "pnl": 78, "pos": 8, "postings": 75, "sales": 9432}};
+  var CUBES_META = {
+    all: { title: 'Единый корпоративный OLAP-куб · Все данные', desc: 'Единое хранилище без обрезки: продажи, чеки ОФД, СБИС, расходы, проводки ОСВ и закупки' },
+    pnl: { title: 'P&L, EBITDA и Маржинальность', desc: 'Управленческий отчёт о прибылях и убытках по месяцам: выручка, маржа, расходы 44.01, EBITDA и BEP' },
+    abc: { title: 'ABC/XYZ-матрица и Юнит-экономика SKU', desc: 'Классификация всего ассортимента по вкладу (ABC) и стабильности спроса (XYZ), маржа и прибыль SKU' },
+    sales: { title: 'Продажи и Геоаналитика СПб', desc: 'Вся реализация по торговым площадкам Санкт-Петербурга, номенклатуре, марже и динамике' },
+    pos: { title: 'Кассы ОФД, Чеки и Эквайринг', desc: 'Все пробитые чеки касс и терминалов: точки СПб, средний чек, карта vs наличные и почасовой поток' },
+    osv: { title: 'Cash Flow, Расходы и ОСВ', desc: 'Все статьи затрат 44.01, ФОТ, первичные документы 1С/СБИС и корреспонденция счетов ОСВ' },
+    factor: { title: 'Факторный анализ ΔВыручки и HHI', desc: 'Декомпозиция прироста выручки месяц-к-месяцу: влияние объёма, цены и концентрации по точкам СПб' },
+    auctions: { title: 'Закупки 44-ФЗ и Экономия НМЦК', desc: 'Все государственные и коммерческие тендеры: НМЦК, цена контракта и достигнутая экономия' }
+  };
+  var chartInst = null;
+  var lastDrillParams = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function buildQS(extra) {
+    var p = [];
+    p.push('cube=' + encodeURIComponent(STATE.cube));
+    p.push('row1=' + encodeURIComponent(STATE.row1));
+    p.push('row2=' + encodeURIComponent(STATE.row2 || '__none__'));
+    p.push('col=' + encodeURIComponent(STATE.col || '__none__'));
+    p.push('measure=' + encodeURIComponent(STATE.measure));
+    p.push('agg=' + encodeURIComponent(STATE.agg));
+    Object.keys(STATE.filters || {}).forEach(function (k) {
+      if (STATE.filters[k]) p.push(encodeURIComponent(k) + '=' + encodeURIComponent(STATE.filters[k]));
+    });
+    if (extra) {
+      Object.keys(extra).forEach(function (k) {
+        if (extra[k] != null && extra[k] !== '') p.push(encodeURIComponent(k) + '=' + encodeURIComponent(extra[k]));
+      });
+    }
+    return p.join('&');
+  }
+
+  function renderAll() {
+    var p = STATE.pivot;
+    var cm = CUBES_META[STATE.cube] || CUBES_META.all;
+    document.getElementById('o-cube-title').textContent = cm.title;
+    document.getElementById('o-cube-desc').textContent = cm.desc;
+    document.querySelectorAll('#o-cube-tabs .opill').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-cube') === STATE.cube);
+    });
+    document.getElementById('o-row1').value = STATE.row1;
+    document.getElementById('o-row2').value = STATE.row2 || '__none__';
+    document.getElementById('o-col').value = STATE.col || '__none__';
+    document.getElementById('o-measure').value = STATE.measure;
+    document.getElementById('o-agg').value = STATE.agg;
+
+    var qs = buildQS();
+    document.getElementById('o-csv-btn').href='../olap.html' + qs + '&export=csv';
+    document.getElementById('o-xlsx-btn').href='../downloads/olap-all.xlsx' + qs;
+
+    if (STATE.stats) {
+      document.getElementById('st-sales').textContent = STATE.stats.sales;
+      document.getElementById('st-pos').textContent = STATE.stats.pos;
+      document.getElementById('st-exp').textContent = STATE.stats.expenses;
+      document.getElementById('st-post').textContent = STATE.stats.postings;
+      document.getElementById('st-auc').textContent = STATE.stats.auctions;
+      document.getElementById('st-all').textContent = STATE.stats.all;
+    }
+
+    var kp = p.kpis || {};
+    document.getElementById('o-kpis').innerHTML =
+      '<div class="okpi"><span>Оборот / сумма среза</span><b>' + esc(kp.amount_fmt || '0') + ' ₽</b></div>' +
+      '<div class="okpi"><span>Выручка</span><b>' + esc(kp.revenue_fmt || '0') + ' ₽</b></div>' +
+      '<div class="okpi"><span>Прибыль / баланс</span><b>' + esc(kp.profit_fmt || '0') + ' ₽</b></div>' +
+      '<div class="okpi"><span>Маржинальность</span><b>' + esc(String(kp.margin_pct || 0).replace('.', ',')) + '%</b></div>' +
+      '<div class="okpi"><span>Операций в срезе</span><b>' + esc(kp.cnt || 0) + '</b></div>' +
+      '<div class="okpi"><span>Среднее</span><b>' + esc(kp.avg_fmt || '0') + ' ₽</b></div>';
+
+    var slLabels = { stream: 'Все потоки', source: 'Все источники', shop: 'Все точки СПб', month: 'Все месяцы', pay_label: 'Все виды оплаты' };
+    document.querySelectorAll('#o-slicers select[data-slicer]').forEach(function (sel) {
+      var k = sel.getAttribute('data-slicer');
+      var cur = (STATE.filters || {})[k] || '';
+      var arr = (p.slicers || {})[k] || [];
+      sel.innerHTML = '<option value="">' + slLabels[k] + '</option>' +
+        arr.map(function (it) {
+          return '<option value="' + esc(it.val) + '"' + (it.val === cur ? ' selected' : '') + '>' + esc(it.val) + ' (' + it.cnt + ')</option>';
+        }).join('');
+    });
+    var cr = [];
+    Object.keys(STATE.filters || {}).forEach(function (fk) {
+      if (STATE.filters[fk]) {
+        cr.push('<button type="button" class="ocrumb" data-clr="' + esc(fk) + '">' + esc(fk) + ': ' + esc(STATE.filters[fk]) + ' ×</button>');
+      }
+    });
+    document.getElementById('o-crumbs').innerHTML = cr.join(' ');
+
+    var cols = p.columns || [];
+    var grps = p.groups || [];
+    var html = '<table class="omat"><thead><tr><th>' + esc(p.row1_label) + (p.row2_label ? (' → ' + esc(p.row2_label)) : '') + '</th>';
+    if (cols.length) {
+      cols.forEach(function (c) { html += '<th>' + esc(c.label) + '</th>'; });
+      html += '<th>Итого</th><th>Доля</th>';
+    } else {
+      html += '<th>Операций</th><th>Кол-во</th><th>Выручка, ₽</th><th>Прибыль, ₽</th><th>Маржа</th><th>Оборот, ₽</th><th>Доля</th>';
+    }
+    html += '</tr></thead><tbody>';
+    grps.forEach(function (g, gi) {
+      var expBtn = g.children && g.children.length ? '<button type="button" class="exp-btn" data-gi="' + gi + '">▸</button>' : '';
+      html += '<tr class="r1"><td>' + expBtn + '<a href="javascript:void(0)" class="drill-r1" data-r1v="' + esc(g.key) + '">' + esc(g.label) + '</a></td>';
+      if (cols.length) {
+        g.cells.forEach(function (c) {
+          var bg = c.heat ? ('background:rgba(37,99,235,' + (0.04 + c.heat * 0.0022).toFixed(3) + ')') : '';
+          html += '<td class="cell-clk" style="' + bg + '" data-r1v="' + esc(g.key) + '" data-cv="' + esc(c.col) + '">' + esc(c.fmt) + '</td>';
+        });
+        html += '<td class="cell-clk" data-r1v="' + esc(g.key) + '"><b>' + esc(g.total_fmt) + '</b></td>' +
+          '<td><span class="obadge-sh"><i style="width:' + Math.min(100, g.bar_pct) + '%"></i></span>' + g.share_pct + '%</td>';
+      } else {
+        html += '<td class="cell-clk" data-r1v="' + esc(g.key) + '">' + g.cnt + '</td>' +
+          '<td class="cell-clk" data-r1v="' + esc(g.key) + '">' + esc(g.qty_fmt) + '</td>' +
+          '<td class="cell-clk" data-r1v="' + esc(g.key) + '">' + esc(g.revenue_fmt) + ' ₽</td>' +
+          '<td class="cell-clk" data-r1v="' + esc(g.key) + '">' + esc(g.profit_fmt) + ' ₽</td>' +
+          '<td>' + g.margin_pct + '%</td>' +
+          '<td class="cell-clk" data-r1v="' + esc(g.key) + '"><b>' + esc(g.amount_fmt) + ' ₽</b></td>' +
+          '<td><span class="obadge-sh"><i style="width:' + Math.min(100, g.bar_pct) + '%"></i></span>' + g.share_pct + '%</td>';
+      }
+      html += '</tr>';
+      (g.children || []).forEach(function (ch) {
+        html += '<tr class="r2" data-parent="' + gi + '" hidden><td>└ ' + esc(ch.label) + '</td>';
+        if (cols.length) {
+          ch.cells.forEach(function (c) {
+            html += '<td class="cell-clk" data-r1v="' + esc(g.key) + '" data-r2v="' + esc(ch.key) + '" data-cv="' + esc(c.col) + '">' + esc(c.fmt) + '</td>';
+          });
+          html += '<td class="cell-clk" data-r1v="' + esc(g.key) + '" data-r2v="' + esc(ch.key) + '"><b>' + esc(ch.total_fmt) + '</b></td><td>' + ch.share_pct + '%</td>';
+        } else {
+          html += '<td class="cell-clk" data-r1v="' + esc(g.key) + '" data-r2v="' + esc(ch.key) + '">' + ch.cnt + '</td>' +
+            '<td class="cell-clk" data-r1v="' + esc(g.key) + '" data-r2v="' + esc(ch.key) + '">' + esc(ch.qty_fmt) + '</td>' +
+            '<td class="cell-clk" data-r1v="' + esc(g.key) + '" data-r2v="' + esc(ch.key) + '">' + esc(ch.revenue_fmt) + ' ₽</td>' +
+            '<td class="cell-clk" data-r1v="' + esc(g.key) + '" data-r2v="' + esc(ch.key) + '">' + esc(ch.profit_fmt) + ' ₽</td>' +
+            '<td>' + ch.margin_pct + '%</td>' +
+            '<td class="cell-clk" data-r1v="' + esc(g.key) + '" data-r2v="' + esc(ch.key) + '"><b>' + esc(ch.amount_fmt) + ' ₽</b></td>' +
+            '<td>' + ch.share_pct + '%</td>';
+        }
+        html += '</tr>';
+      });
+    });
+    if (!grps.length) {
+      html += '<tr><td colspan="10" style="text-align:center;padding:24px">Нет записей по выбранным фильтрам</td></tr>';
+    } else {
+      html += '<tr class="gtot"><td>ИТОГО ПО СРЕЗУ (' + kp.cnt + ' записей)</td>';
+      if (cols.length) {
+        cols.forEach(function (c) { html += '<td>' + esc(c.total_fmt) + '</td>'; });
+        html += '<td>' + esc(p.grand_total_fmt) + '</td><td>100%</td>';
+      } else {
+        html += '<td>' + kp.cnt + '</td><td>' + esc(kp.qty_fmt) + '</td><td>' + esc(kp.revenue_fmt) + ' ₽</td><td>' + esc(kp.profit_fmt) + ' ₽</td><td>' + kp.margin_pct + '%</td><td>' + esc(kp.amount_fmt) + ' ₽</td><td>100%</td>';
+      }
+      html += '</tr>';
+    }
+    html += '</tbody></table>';
+    document.getElementById('o-matrix').innerHTML = html;
+
+    var can = document.getElementById('olap-chart');
+    if (can && window.Chart && p.chart) {
+      if (chartInst) { chartInst.destroy(); }
+      chartInst = new Chart(can.getContext('2d'), {
+        type: 'bar',
+        data: p.chart,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'top' } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    }
+  }
+
+  function reloadPivot() {
+    document.getElementById('o-status').textContent = 'Пересчёт OLAP…';
+    fetch('/api/olap/pivot?' + buildQS(), { credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        STATE.pivot = d.pivot;
+        STATE.stats = d.stats;
+        document.getElementById('o-status').textContent = 'Обновлено (' + (d.pivot.kpis.cnt || 0) + ' записей)';
+        renderAll();
+      });
+  }
+
+  function openDrill(params) {
+    lastDrillParams = params || {};
+    var ps = document.getElementById('od-ps').value || '100';
+    var qObj = Object.assign({
+      row1: STATE.row1, row1_val: lastDrillParams.r1v || '',
+      row2: STATE.row2, row2_val: lastDrillParams.r2v || '',
+      col: STATE.col, col_val: lastDrillParams.cv || '',
+      page_size: ps
+    });
+    var qs = buildQS(qObj);
+    document.getElementById('od-xlsx').href='../downloads/olap-all.xlsx' + qs;
+    var titleParts = [CUBES_META[STATE.cube] ? CUBES_META[STATE.cube].title : STATE.cube];
+    if (qObj.row1_val) titleParts.push(qObj.row1_val);
+    if (qObj.row2_val) titleParts.push(qObj.row2_val);
+    if (qObj.col_val) titleParts.push(qObj.col_val);
+    document.getElementById('od-title').textContent = 'Детализация OLAP · ' + titleParts.join(' → ');
+    document.getElementById('od-body').innerHTML = '<div style="padding:20px">Загрузка первичных записей…</div>';
+    document.getElementById('olap-drill-modal').hidden = false;
+
+    fetch('/api/olap/drill?' + qs, { credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        document.getElementById('od-meta').textContent = 'Найдено записей: ' + d.total + ' · Сумма: ' + d.sum_fmt + ' ₽ (показано ' + d.rows.length + ')';
+        var th = '<tr><th>Дата</th><th>Поток</th><th>Источник</th><th>Точка</th><th>Объект / Номенклатура</th><th>Касса / Счёт</th><th>Документ</th><th>Кол-во</th><th>Сумма, ₽</th></tr>';
+        var tb = d.rows.map(function (r) {
+          var docCell = r.doc_ref ? ('<a href="/doc?doc=' + encodeURIComponent(r.doc_ref) + '">' + esc(r.doc_number || r.doc_ref) + '</a>') : esc(r.doc_number || '—');
+          return '<tr><td>' + esc(r.day) + '</td><td>' + esc(r.stream) + '</td><td>' + esc(r.source) + '</td><td>' + esc(r.shop) + '</td><td>' + esc(r.entity) + '</td><td>' + esc(r.kassa) + '</td><td>' + docCell + '</td><td class="num">' + r.qty + '</td><td class="num"><b>' + Number(r.amount || 0).toFixed(2) + '</b></td></tr>';
+        }).join('');
+        document.getElementById('od-body').innerHTML = '<table class="grid">' + th + tb + '</table>';
+      });
+  }
+
+  document.addEventListener('click', function (e) {
+    var tab = e.target.closest('#o-cube-tabs .opill');
+    if (tab) {
+      STATE.cube = tab.getAttribute('data-cube');
+      var defs = {
+        all: ['stream', 'shop', 'month'],
+        pnl: ['month', 'entity', 'category'],
+        abc: ['category', 'entity', 'status_label'],
+        sales: ['shop', 'entity', 'month'],
+        pos: ['shop', 'kassa', 'pay_label'],
+        osv: ['stream', 'entity', 'month'],
+        factor: ['shop', 'category', ''],
+        auctions: ['entity', '', 'month']
+      }[STATE.cube] || ['stream', '', 'month'];
+      STATE.row1 = defs[0]; STATE.row2 = defs[1]; STATE.col = defs[2];
+      reloadPivot(); return;
+    }
+    var pre = e.target.closest('.opreset');
+    if (pre) {
+      STATE.cube = pre.getAttribute('data-cube');
+      STATE.row1 = pre.getAttribute('data-row1');
+      STATE.row2 = pre.getAttribute('data-row2');
+      STATE.col = pre.getAttribute('data-col');
+      STATE.measure = pre.getAttribute('data-measure');
+      reloadPivot(); return;
+    }
+    var exp = e.target.closest('.exp-btn');
+    if (exp) {
+      var gi = exp.getAttribute('data-gi');
+      var open = exp.textContent === '▸';
+      exp.textContent = open ? '▾' : '▸';
+      document.querySelectorAll('tr.r2[data-parent="' + gi + '"]').forEach(function (tr) { tr.hidden = !open; });
+      return;
+    }
+    var clk = e.target.closest('.cell-clk, .drill-r1');
+    if (clk) {
+      openDrill({
+        r1v: clk.getAttribute('data-r1v') || '',
+        r2v: clk.getAttribute('data-r2v') || '',
+        cv: clk.getAttribute('data-cv') || ''
+      });
+      return;
+    }
+    var clr = e.target.closest('.ocrumb');
+    if (clr) {
+      delete STATE.filters[clr.getAttribute('data-clr')];
+      reloadPivot(); return;
+    }
+  });
+
+  ['o-row1', 'o-row2', 'o-col', 'o-measure', 'o-agg', 'o-d1', 'o-d2'].forEach(function (id) {
+    document.getElementById(id).addEventListener('change', function () {
+      STATE.row1 = document.getElementById('o-row1').value;
+      var r2 = document.getElementById('o-row2').value;
+      STATE.row2 = r2 === '__none__' ? '' : r2;
+      var cl = document.getElementById('o-col').value;
+      STATE.col = cl === '__none__' ? '' : cl;
+      STATE.measure = document.getElementById('o-measure').value;
+      STATE.agg = document.getElementById('o-agg').value;
+      STATE.filters.d1 = document.getElementById('o-d1').value;
+      STATE.filters.d2 = document.getElementById('o-d2').value;
+      reloadPivot();
+    });
+  });
+  var qTmr = null;
+  document.getElementById('o-q').addEventListener('input', function () {
+    clearTimeout(qTmr);
+    var v = this.value;
+    qTmr = setTimeout(function () { STATE.filters.q = v; reloadPivot(); }, 250);
+  });
+  document.getElementById('o-swap').addEventListener('click', function () {
+    var oldR1 = STATE.row1;
+    STATE.row1 = STATE.col || 'month';
+    STATE.col = oldR1;
+    if (STATE.row2 === STATE.row1) STATE.row2 = '';
+    reloadPivot();
+  });
+  document.querySelectorAll('#o-slicers select[data-slicer]').forEach(function (sel) {
+    sel.addEventListener('change', function () {
+      var k = sel.getAttribute('data-slicer');
+      if (sel.value) STATE.filters[k] = sel.value;
+      else delete STATE.filters[k];
+      reloadPivot();
+    });
+  });
+  document.getElementById('od-close').addEventListener('click', function () {
+    document.getElementById('olap-drill-modal').hidden = true;
+  });
+  document.getElementById('od-ps').addEventListener('change', function () {
+    if (lastDrillParams) openDrill(lastDrillParams);
+  });
+
+  renderAll();
+  if (STATE.auto_drill) {
+    openDrill({});
+  }
+})();
+</script>
+
+</main>
+<script src="../static/theme.js"></script>
+<script>window.__DEMO_BASE="../";</script>
+<script src="../static/demo-runtime.js?v=1"></script>
+</body>
+</html>

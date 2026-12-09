@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="ru" data-scheme="cobalt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel и современные OLAP-кубы экономиста — Платформа</title>
+<link rel="manifest" href="./static/manifest.json">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Витрина">
+<link rel="icon" type="image/png" sizes="192x192" href="./static/icon-192.png?v=5">
+<link rel="icon" type="image/svg+xml" href="./static/favicon.svg?v=5">
+<link rel="shortcut icon" href="./static/vitrina.ico?v=5">
+<link rel="apple-touch-icon" href="./static/apple-touch-icon.png?v=5">
+<link rel="stylesheet" href="./static/style.css?v=5">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="reports.html"><img class="brand-ico" src="./static/icon-192.png?v=5" alt="" width="26" height="26"> ГК «Нева-Индустрия» · СПб · Витрина</a>
+  <nav>
+    <a href="index.html">Руководителю</a>
+    <a href="reports.html">Отчёты</a>
+    <a href="sales.html">Продажи</a>
+    <a href="osv.html">Бухгалтерия</a>
+    <a href="docs.html">Документы</a>
+    
+    <a href="director-brief.html" class="nav-cubes">📋 Досье</a>
+    <a href="audit-economist.html" class="nav-cubes">🛡 Аудит</a>
+    <a href="olap-excel.html" class="nav-cubes active">🧊 Кубы Excel</a>
+    
+    
+    
+    
+    
+    
+  </nav>
+  <span class="right">
+    <button id="theme-btn" type="button" title="Тёмная тема">🌙</button>
+    <span class="who" title="Публичная демо-витрина"><i class="who-dot"></i>Демо-витрина · Обзор</span> 
+  </span>
+</header>
+<main>
+
+<script src="./static/chart.umd.js"></script>
+<style>
+.ex-wrap { margin:-16px -20px 0; padding:18px 22px 32px; min-height:78vh; background:radial-gradient(1000px 420px at 10% 0%, var(--page-rad1,rgba(124,58,237,.16)), transparent 60%), radial-gradient(900px 380px at 90% 10%, var(--page-rad2,rgba(16,185,129,.13)), transparent 55%), var(--page-bg,#f3effe); }
+.ex-master { position:relative; overflow:hidden; border-radius:24px; padding:24px 26px; color:#fff; background:linear-gradient(135deg,#0f172a 0%,#2e1065 46%,#1d4ed8 100%); box-shadow:0 24px 50px -18px rgba(15,23,42,.62), inset 0 1px 0 rgba(255,255,255,.28); margin-bottom:20px; border:1px solid rgba(255,255,255,.18); }
+.ex-master::before { content:''; position:absolute; top:-40%; right:-8%; width:420px; height:420px; border-radius:50%; background:radial-gradient(circle, rgba(56,189,248,.22) 0%, transparent 65%); pointer-events:none; }
+.ex-mtop { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px; position:relative; z-index:2; }
+.ex-mtitle { display:flex; align-items:center; gap:14px; }
+.ex-cube-ico { width:52px; height:52px; border-radius:16px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.30); box-shadow:0 10px 20px -10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.4); flex-shrink:0; }
+.ex-mtop h1 { margin:0; color:#fff; font-size:23px; font-weight:900; }
+.ex-mtop p { margin:4px 0 0; color:rgba(255,255,255,.88); font-size:13.5px; max-width:820px; }
+.ex-lineage { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; position:relative; z-index:2; }
+.ex-lin { display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:999px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); font-size:12px; font-weight:700; color:#f8fafc; backdrop-filter:blur(6px); }
+.ex-lin b { color:#fde047; font-size:13px; }
+.ex-mkpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:10px; margin-bottom:16px; position:relative; z-index:2; }
+.ex-mkpi { background:rgba(255,255,255,.11); border:1px solid rgba(255,255,255,.22); border-radius:14px; padding:12px 14px; backdrop-filter:blur(8px); }
+.ex-mkpi span { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.4px; color:rgba(255,255,255,.78); font-weight:700; }
+.ex-mkpi b { display:block; font-size:22px; font-weight:900; color:#fff; margin-top:3px; }
+
+.ex-charts { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:14px; margin-bottom:16px; position:relative; z-index:2; }
+@media (max-width:980px) { .ex-charts { grid-template-columns:1fr; } }
+.ex-cbox { min-width:0; overflow:hidden; background:rgba(15,23,42,.44); border:1px solid rgba(255,255,255,.16); border-radius:16px; padding:12px 14px; height:228px; position:relative; display:flex; flex-direction:column; }
+.ex-cbox h4 { margin:0 0 6px; font-size:12px; text-transform:uppercase; letter-spacing:.4px; color:rgba(255,255,255,.85); }
+.ex-cbox .cwrap { flex:1; min-height:0; min-width:0; position:relative; }
+
+.ex-macts { display:flex; flex-wrap:wrap; gap:9px; align-items:center; position:relative; z-index:2; margin-bottom:10px; }
+.ex-cta { display:inline-flex; align-items:center; gap:7px; padding:10px 16px; border-radius:12px; background:linear-gradient(135deg,#10b981,#059669); color:#fff !important; font-weight:800; font-size:13.5px; text-decoration:none; box-shadow:0 10px 22px -10px #10b981; border:1px solid rgba(255,255,255,.32); transition:.18s; }
+.ex-cta:hover { filter:brightness(1.08); transform:translateY(-1px); }
+.ex-btn-w { display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:11px; background:#fff; color:#1e293b !important; font-weight:800; font-size:13px; text-decoration:none; transition:.18s; }
+.ex-btn-w:hover { transform:translateY(-1px); box-shadow:0 8px 18px -8px rgba(255,255,255,.6); }
+.ex-btn-g { display:inline-flex; align-items:center; gap:6px; padding:9px 13px; border-radius:11px; background:rgba(255,255,255,.16); color:#fff !important; border:1px solid rgba(255,255,255,.28); font-weight:700; font-size:13px; text-decoration:none; }
+.ex-btn-g:hover { background:rgba(255,255,255,.26); }
+
+.ex-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(390px,1fr)); gap:16px; }
+@media (max-width:560px) { .ex-grid { grid-template-columns:1fr; } }
+.ecube { position:relative; overflow:hidden; border-radius:20px; padding:18px 20px; color:#fff; display:flex; flex-direction:column; gap:12px; border:1px solid rgba(255,255,255,.24); box-shadow:0 18px 36px -16px rgba(15,23,42,.48), inset 0 1px 0 rgba(255,255,255,.34); transition:transform .22s cubic-bezier(.22,1,.36,1), box-shadow .22s ease; }
+.ecube:hover { transform:translateY(-4px); box-shadow:0 26px 46px -16px rgba(15,23,42,.56); }
+.ecube.t-emerald { background:linear-gradient(135deg,#064e3b 0%,#047857 52%,#10b981 100%); }
+.ecube.t-indigo  { background:linear-gradient(135deg,#1e1b4b 0%,#4338ca 52%,#6366f1 100%); }
+.ecube.t-ocean   { background:linear-gradient(135deg,#164e63 0%,#0e7490 52%,#06b6d4 100%); }
+.ecube.t-cobalt  { background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 52%,#3b82f6 100%); }
+.ecube.t-violet  { background:linear-gradient(135deg,#4c1d95 0%,#6d28d9 52%,#a855f7 100%); }
+.ecube.t-crimson { background:linear-gradient(135deg,#881337 0%,#be123c 52%,#f43f5e 100%); }
+.ecube.t-amber   { background:linear-gradient(135deg,#78350f 0%,#b45309 52%,#f59e0b 100%); }
+.ecube::before { content:''; position:absolute; top:-42%; right:-18%; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle, rgba(255,255,255,.22) 0%, transparent 68%); pointer-events:none; }
+.ecube::after { content:''; position:absolute; top:0; left:-110%; width:55%; height:100%; background:linear-gradient(105deg, transparent 20%, rgba(255,255,255,.14) 50%, transparent 80%); transform:skewX(-18deg); transition:left .55s ease; pointer-events:none; }
+.ecube:hover::after { left:140%; }
+.ecube-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; position:relative; z-index:2; }
+.ecube-title { display:flex; align-items:center; gap:10px; }
+.ecube-badge { width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.30); flex-shrink:0; }
+.ecube-head h2 { margin:0; color:#fff; font-size:17.5px; font-weight:800; line-height:1.2; }
+.ecube-cnt { padding:4px 11px; border-radius:999px; background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.32); font-size:12px; font-weight:800; white-space:nowrap; }
+.ecube-desc { margin:0; font-size:12.5px; color:rgba(255,255,255,.88); position:relative; z-index:2; }
+.ecube-kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; position:relative; z-index:2; }
+.ecube-kpi { background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.24); border-radius:12px; padding:8px 10px; backdrop-filter:blur(6px); }
+.ecube-kpi span { display:block; font-size:10.5px; text-transform:uppercase; color:rgba(255,255,255,.82); font-weight:700; }
+.ecube-kpi b { display:block; font-size:15px; font-weight:900; color:#fff; margin-top:2px; }
+.ecube-bars { background:rgba(15,23,42,.26); border:1px solid rgba(255,255,255,.16); border-radius:14px; padding:10px 12px; position:relative; z-index:2; }
+.ecube-btitle { font-size:11px; text-transform:uppercase; letter-spacing:.4px; color:rgba(255,255,255,.82); font-weight:800; margin-bottom:7px; }
+.ecube-brow { margin-bottom:6px; }
+.ecube-brow:last-child { margin-bottom:0; }
+.ecube-bline { display:flex; justify-content:space-between; gap:8px; font-size:12px; margin-bottom:3px; }
+.ecube-bline span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ex-track { height:6px; border-radius:999px; background:rgba(255,255,255,.20); overflow:hidden; }
+.ex-track i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,rgba(255,255,255,.78),#fde047); }
+.ecube-acts { display:flex; flex-wrap:wrap; gap:7px; position:relative; z-index:2; }
+.ecube-acts a { padding:7px 11px; border-radius:9px; font-size:12.5px; font-weight:800; text-decoration:none; }
+.ecube-url { display:flex; gap:6px; align-items:center; position:relative; z-index:2; }
+.ecube-url input { flex:1; padding:6px 9px; font-size:11.5px; border-radius:8px; border:1px solid rgba(255,255,255,.28); background:rgba(15,23,42,.40); color:#f8fafc; }
+.ecube-url button { padding:6px 10px; border-radius:8px; border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.18); color:#fff; font-weight:700; font-size:12px; cursor:pointer; }
+.ecube-sub { font-size:11.5px; color:rgba(255,255,255,.86); position:relative; z-index:2; }
+.ecube-sub a { color:#fde047; font-weight:700; }
+html.dark .ex-wrap { background:#0b1220; }
+</style>
+
+<div class="ex-wrap">
+  <div class="ex-master">
+    <div class="ex-mtop">
+      <div class="ex-mtitle">
+        <div class="ex-cube-ico">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <div>
+          <h1>📊 Единый корпоративный OLAP-куб · Все данные</h1>
+          <p>Все данные компании без обрезки + <b>9 раскрашенных листов в Excel</b> («Сводная_OLAP» с формулами SUMIFS и диаграммой, P&L/EBITDA, ABC/XYZ SKU, Продажи, Кассы ОФД, ОСВ и Закупки).</p>
+        </div>
+      </div>
+      <span class="ecube-cnt" style="font-size:13px;padding:6px 14px">9599 записей в хранилище</span>
+    </div>
+
+    <div class="ex-lineage">
+      <span class="ex-lin">🛒 Продажи 1С/СБИС: <b>9432</b></span>
+      <span class="ex-lin">🧾 Кассы ОФД: <b>8</b></span>
+      <span class="ex-lin">💸 Расходы 44.01: <b>78</b></span>
+      <span class="ex-lin">📒 Проводки ОСВ: <b>75</b></span>
+      <span class="ex-lin">⚖️ Закупки 44-ФЗ: <b>6</b></span>
+      <span class="ex-lin">🧩 Уникальных SKU: <b>26</b></span>
+    </div>
+
+    <div class="ex-mkpis">
+      
+      <div class="ex-mkpi"><span>Совокупный оборот</span><b>932 663 356 ₽</b></div>
+      
+      <div class="ex-mkpi"><span>Выручка 1С/СБИС</span><b>199 676 433 ₽</b></div>
+      
+      <div class="ex-mkpi"><span>EBITDA сети</span><b>45 136 040 ₽</b></div>
+      
+      <div class="ex-mkpi"><span>Чистая рентаб. ROS</span><b>22,6%</b></div>
+      
+    </div>
+
+    <div class="ex-charts">
+      <div class="ex-cbox">
+        <h4>Динамика выручки и EBITDA по месяцам, ₽</h4>
+        <div class="cwrap"><canvas id="ex-ch-mon"></canvas></div>
+      </div>
+      <div class="ex-cbox">
+        <h4>Структура потоков данных OLAP</h4>
+        <div class="cwrap"><canvas id="ex-ch-str"></canvas></div>
+      </div>
+    </div>
+
+    <div class="ex-macts">
+      <a class="ex-cta" href="downloads/olap_excel_workbook_xlsx_94f799324f.xlsx">🚀 Открыть сразу в Excel (Live)</a>
+      <a class="ex-btn-w" href="downloads/olap_excel_workbook_xlsx_94f799324f.xlsx">⬇ Полный отчёт Excel (9 листов, .xlsx)</a>
+      
+      
+      <a class="ex-btn-g" href="p/olap_01b7517ba6.html">🧊 2D OLAP-конструктор →</a>
+    </div>
+
+    <div class="ecube-sub" style="opacity:.82">💡 Потоки Power Query (.iqy / .odc / HTML / CSV / JSON) работают в серверной установке; здесь скачиваются готовые .xlsx-книги с формулами SUMIFS.</div>
+    <div class="ecube-sub" style="margin-top:6px">
+      Живые потоки данных: <a href="http://demo.vitrina.local/api/olap/feed?cube=all&amp;format=html&amp;token=b2xhcHxkZW1vfGFkbWlufGFkbWlufDE3OTg4Mjg5ODk%3D.21c8a8851286e94289530b9f3162195967adc112d408038d433e229e88cc6693" target="_blank">HTML</a> · <a href="http://demo.vitrina.local/api/olap/feed?cube=all&amp;format=csv&amp;token=b2xhcHxkZW1vfGFkbWlufGFkbWlufDE3OTg4Mjg5ODk%3D.21c8a8851286e94289530b9f3162195967adc112d408038d433e229e88cc6693">CSV</a> · <a href="http://demo.vitrina.local/api/olap/feed?cube=all&amp;format=json&amp;token=b2xhcHxkZW1vfGFkbWlufGFkbWlufDE3OTg4Mjg5ODk%3D.21c8a8851286e94289530b9f3162195967adc112d408038d433e229e88cc6693">JSON</a>
+    </div>
+  </div>
+
+  <div class="ex-grid">
+    
+    <div class="ecube t-emerald">
+      <div class="ecube-head">
+        <div class="ecube-title">
+          <div class="ecube-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <h2>P&amp;L, EBITDA и Маржинальность</h2>
+        </div>
+        <span class="ecube-cnt">78 строк</span>
+      </div>
+      <p class="ecube-desc">Управленческий отчёт о прибылях и убытках по месяцам: выручка, маржа, расходы 44.01, EBITDA и BEP</p>
+
+      <div class="ecube-kpis">
+        
+        <div class="ecube-kpi"><span>Выручка P&amp;L</span><b>199 676 433 ₽</b></div>
+        
+        <div class="ecube-kpi"><span>EBITDA</span><b>45 136 040 ₽</b></div>
+        
+        <div class="ecube-kpi"><span>OPEX / ROS</span><b>22,6% ROS</b></div>
+        
+      </div>
+
+      <div class="ecube-bars">
+        <div class="ecube-btitle">EBITDA по месяцам</div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>2026-11</span><b>4 897 706 ₽ · 10.9%</b></div>
+          <div class="ex-track"><i style="width:100.0%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>2026-10</span><b>4 696 484 ₽ · 10.4%</b></div>
+          <div class="ex-track"><i style="width:95.9%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>2026-08</span><b>4 185 278 ₽ · 9.3%</b></div>
+          <div class="ex-track"><i style="width:85.5%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>2026-09</span><b>4 033 284 ₽ · 8.9%</b></div>
+          <div class="ex-track"><i style="width:82.4%"></i></div>
+        </div>
+        
+      </div>
+
+      <div class="ecube-acts">
+        <a class="ex-cta" style="padding:7px 12px;font-size:12.5px" href="downloads/olap_excel_workbook_xlsx_f7bca2b50c.xlsx">🚀 В Excel</a>
+        <a class="ex-btn-w" href="downloads/olap_excel_workbook_xlsx_f7bca2b50c.xlsx">⬇ .xlsx</a>
+        
+        
+        <a class="ex-btn-g" href="p/olap_1f1a608803.html">🧊 2D-куб</a>
+      </div>
+
+      <div class="ecube-sub" style="opacity:.82">💡 Потоки Power Query (.iqy / .odc / HTML / CSV / JSON) работают в серверной установке; здесь скачиваются готовые .xlsx-книги с формулами SUMIFS.</div>
+      
+    </div>
+    
+    <div class="ecube t-indigo">
+      <div class="ecube-head">
+        <div class="ecube-title">
+          <div class="ecube-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <h2>ABC/XYZ-матрица и Юнит-экономика SKU</h2>
+        </div>
+        <span class="ecube-cnt">26 строк</span>
+      </div>
+      <p class="ecube-desc">Классификация всего ассортимента по вкладу (ABC) и стабильности спроса (XYZ), маржа и прибыль SKU</p>
+
+      <div class="ecube-kpis">
+        
+        <div class="ecube-kpi"><span>Позиций SKU</span><b>26</b></div>
+        
+        <div class="ecube-kpi"><span>Группа A (локомотивы)</span><b>9 SKU · 80%</b></div>
+        
+        <div class="ecube-kpi"><span>Валовая прибыль SKU</span><b>94 234 826 ₽</b></div>
+        
+      </div>
+
+      <div class="ecube-bars">
+        <div class="ecube-btitle">Топ SKU по валовой прибыли</div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>Часы «Ракета · Петродворец»</span><b>19 370 667 ₽ · 20.6%</b></div>
+          <div class="ex-track"><i style="width:100.0%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>Фарфор ИФЗ «Кобальтовая сетка»</span><b>10 613 102 ₽ · 11.3%</b></div>
+          <div class="ex-track"><i style="width:54.8%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>Свитер «Балтийский бриз» Кашемир</span><b>8 209 470 ₽ · 8.7%</b></div>
+          <div class="ex-track"><i style="width:42.4%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>Плед «Ладога Меринос» Premium</span><b>7 684 759 ₽ · 8.2%</b></div>
+          <div class="ex-track"><i style="width:39.7%"></i></div>
+        </div>
+        
+      </div>
+
+      <div class="ecube-acts">
+        <a class="ex-cta" style="padding:7px 12px;font-size:12.5px" href="downloads/olap_excel_workbook_xlsx_da616fba36.xlsx">🚀 В Excel</a>
+        <a class="ex-btn-w" href="downloads/olap_excel_workbook_xlsx_da616fba36.xlsx">⬇ .xlsx</a>
+        
+        
+        <a class="ex-btn-g" href="p/olap_6e6e5b054a.html">🧊 2D-куб</a>
+      </div>
+
+      <div class="ecube-sub" style="opacity:.82">💡 Потоки Power Query (.iqy / .odc / HTML / CSV / JSON) работают в серверной установке; здесь скачиваются готовые .xlsx-книги с формулами SUMIFS.</div>
+      
+    </div>
+    
+    <div class="ecube t-ocean">
+      <div class="ecube-head">
+        <div class="ecube-title">
+          <div class="ecube-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <h2>Продажи и Геоаналитика СПб</h2>
+        </div>
+        <span class="ecube-cnt">9432 строк</span>
+      </div>
+      <p class="ecube-desc">Вся реализация по торговым площадкам Санкт-Петербурга, номенклатуре, марже и динамике</p>
+
+      <div class="ecube-kpis">
+        
+        <div class="ecube-kpi"><span>Выручка сети</span><b>199 676 433 ₽</b></div>
+        
+        <div class="ecube-kpi"><span>Валовая прибыль</span><b>94 234 826 ₽</b></div>
+        
+        <div class="ecube-kpi"><span>Валовая маржа</span><b>47,2%</b></div>
+        
+      </div>
+
+      <div class="ecube-bars">
+        <div class="ecube-btitle">Рейтинг площадок СПб по выручке</div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>ТРЦ «Галерея» · Лиговский пр., 30</span><b>47 649 806 ₽ · 23.9%</b></div>
+          <div class="ex-track"><i style="width:100.0%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>ДЛТ · Б. Конюшенная, 21 (Флагман)</span><b>38 245 559 ₽ · 19.2%</b></div>
+          <div class="ex-track"><i style="width:80.3%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>«Пассаж» · Невский пр., 48</span><b>33 954 211 ₽ · 17.0%</b></div>
+          <div class="ex-track"><i style="width:71.3%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>«Севкабель Порт» · Васильевский о-в</span><b>29 208 180 ₽ · 14.6%</b></div>
+          <div class="ex-track"><i style="width:61.3%"></i></div>
+        </div>
+        
+      </div>
+
+      <div class="ecube-acts">
+        <a class="ex-cta" style="padding:7px 12px;font-size:12.5px" href="downloads/olap_excel_workbook_xlsx_7f401a8c22.xlsx">🚀 В Excel</a>
+        <a class="ex-btn-w" href="downloads/olap_excel_workbook_xlsx_7f401a8c22.xlsx">⬇ .xlsx</a>
+        
+        
+        <a class="ex-btn-g" href="p/olap_e025cf9646.html">🧊 2D-куб</a>
+      </div>
+
+      <div class="ecube-sub" style="opacity:.82">💡 Потоки Power Query (.iqy / .odc / HTML / CSV / JSON) работают в серверной установке; здесь скачиваются готовые .xlsx-книги с формулами SUMIFS.</div>
+      
+    </div>
+    
+    <div class="ecube t-cobalt">
+      <div class="ecube-head">
+        <div class="ecube-title">
+          <div class="ecube-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <h2>Кассы ОФД, Чеки и Эквайринг</h2>
+        </div>
+        <span class="ecube-cnt">8 строк</span>
+      </div>
+      <p class="ecube-desc">Все пробитые чеки касс и терминалов: точки СПб, средний чек, карта vs наличные и почасовой поток</p>
+
+      <div class="ecube-kpis">
+        
+        <div class="ecube-kpi"><span>Оборот касс ОФД</span><b>89 500 ₽</b></div>
+        
+        <div class="ecube-kpi"><span>Средний чек</span><b>11 188 ₽</b></div>
+        
+        <div class="ecube-kpi"><span>Безнал (карта)</span><b>88,2%</b></div>
+        
+      </div>
+
+      <div class="ecube-bars">
+        <div class="ecube-btitle">Чековый поток по точкам</div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>ДЛТ · Б. Конюшенная, 21 (Флагман)</span><b>35 200 ₽ · 39.3%</b></div>
+          <div class="ex-track"><i style="width:100.0%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>ТРЦ «Галерея» · Лиговский пр., 30</span><b>18 650 ₽ · 20.8%</b></div>
+          <div class="ex-track"><i style="width:53.0%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>«Большой Гостиный Двор» · Невский, 35</span><b>10 580 ₽ · 11.8%</b></div>
+          <div class="ex-track"><i style="width:30.1%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>«Пассаж» · Невский пр., 48</span><b>8 990 ₽ · 10.0%</b></div>
+          <div class="ex-track"><i style="width:25.5%"></i></div>
+        </div>
+        
+      </div>
+
+      <div class="ecube-acts">
+        <a class="ex-cta" style="padding:7px 12px;font-size:12.5px" href="downloads/olap_excel_workbook_xlsx_77b7dcd6b8.xlsx">🚀 В Excel</a>
+        <a class="ex-btn-w" href="downloads/olap_excel_workbook_xlsx_77b7dcd6b8.xlsx">⬇ .xlsx</a>
+        
+        
+        <a class="ex-btn-g" href="p/olap_e228f2c928.html">🧊 2D-куб</a>
+      </div>
+
+      <div class="ecube-sub" style="opacity:.82">💡 Потоки Power Query (.iqy / .odc / HTML / CSV / JSON) работают в серверной установке; здесь скачиваются готовые .xlsx-книги с формулами SUMIFS.</div>
+      
+    </div>
+    
+    <div class="ecube t-violet">
+      <div class="ecube-head">
+        <div class="ecube-title">
+          <div class="ecube-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <h2>Cash Flow, Расходы и ОСВ</h2>
+        </div>
+        <span class="ecube-cnt">153 строк</span>
+      </div>
+      <p class="ecube-desc">Все статьи затрат 44.01, ФОТ, первичные документы 1С/СБИС и корреспонденция счетов ОСВ</p>
+
+      <div class="ecube-kpis">
+        
+        <div class="ecube-kpi"><span>Обороты ОСВ</span><b>679 171 837 ₽</b></div>
+        
+        <div class="ecube-kpi"><span>Расходы 44.01</span><b>49 098 786 ₽</b></div>
+        
+        <div class="ecube-kpi"><span>Записей</span><b>153</b></div>
+        
+      </div>
+
+      <div class="ecube-bars">
+        <div class="ecube-btitle">Крупнейшие статьи затрат</div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>Оплата труда персонала</span><b>25 351 524 ₽ · 51.6%</b></div>
+          <div class="ex-track"><i style="width:100.0%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>Аренда торговых площадей</span><b>12 129 036 ₽ · 24.7%</b></div>
+          <div class="ex-track"><i style="width:47.8%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>Логистика и доставка</span><b>4 307 169 ₽ · 8.8%</b></div>
+          <div class="ex-track"><i style="width:17.0%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>Маркетинг и витрина</span><b>3 346 415 ₽ · 6.8%</b></div>
+          <div class="ex-track"><i style="width:13.2%"></i></div>
+        </div>
+        
+      </div>
+
+      <div class="ecube-acts">
+        <a class="ex-cta" style="padding:7px 12px;font-size:12.5px" href="downloads/olap_excel_workbook_xlsx_a6feda7834.xlsx">🚀 В Excel</a>
+        <a class="ex-btn-w" href="downloads/olap_excel_workbook_xlsx_a6feda7834.xlsx">⬇ .xlsx</a>
+        
+        
+        <a class="ex-btn-g" href="p/olap_8754c3881a.html">🧊 2D-куб</a>
+      </div>
+
+      <div class="ecube-sub" style="opacity:.82">💡 Потоки Power Query (.iqy / .odc / HTML / CSV / JSON) работают в серверной установке; здесь скачиваются готовые .xlsx-книги с формулами SUMIFS.</div>
+      
+    </div>
+    
+    <div class="ecube t-crimson">
+      <div class="ecube-head">
+        <div class="ecube-title">
+          <div class="ecube-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <h2>Факторный анализ ΔВыручки и HHI</h2>
+        </div>
+        <span class="ecube-cnt">18 строк</span>
+      </div>
+      <p class="ecube-desc">Декомпозиция прироста выручки месяц-к-месяцу: влияние объёма, цены и концентрации по точкам СПб</p>
+
+      <div class="ecube-kpis">
+        
+        <div class="ecube-kpi"><span>Прирост ΔВыручки</span><b>−19 298 718 ₽</b></div>
+        
+        <div class="ecube-kpi"><span>Фактор объёма ΔQ</span><b>−19 199 969 ₽</b></div>
+        
+        <div class="ecube-kpi"><span>Фактор цены ΔP</span><b>−98 749 ₽</b></div>
+        
+      </div>
+
+      <div class="ecube-bars">
+        <div class="ecube-btitle">Вклад точек СПб в ΔВыручки</div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>ТРЦ «Галерея» · Лиговский пр., 30</span><b>−4 367 243 ₽ · 22.6%</b></div>
+          <div class="ex-track"><i style="width:100.0%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>ДЛТ · Б. Конюшенная, 21 (Флагман)</span><b>−3 387 274 ₽ · 17.6%</b></div>
+          <div class="ex-track"><i style="width:77.6%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>«Пассаж» · Невский пр., 48</span><b>−3 267 806 ₽ · 16.9%</b></div>
+          <div class="ex-track"><i style="width:74.8%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>«Севкабель Порт» · Васильевский о-в</span><b>−3 215 594 ₽ · 16.7%</b></div>
+          <div class="ex-track"><i style="width:73.6%"></i></div>
+        </div>
+        
+      </div>
+
+      <div class="ecube-acts">
+        <a class="ex-cta" style="padding:7px 12px;font-size:12.5px" href="downloads/olap_excel_workbook_xlsx_49f5cb9b54.xlsx">🚀 В Excel</a>
+        <a class="ex-btn-w" href="downloads/olap_excel_workbook_xlsx_49f5cb9b54.xlsx">⬇ .xlsx</a>
+        
+        
+        <a class="ex-btn-g" href="p/olap_7bf88381fd.html">🧊 2D-куб</a>
+      </div>
+
+      <div class="ecube-sub" style="opacity:.82">💡 Потоки Power Query (.iqy / .odc / HTML / CSV / JSON) работают в серверной установке; здесь скачиваются готовые .xlsx-книги с формулами SUMIFS.</div>
+      
+    </div>
+    
+    <div class="ecube t-amber">
+      <div class="ecube-head">
+        <div class="ecube-title">
+          <div class="ecube-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <h2>Закупки 44-ФЗ и Экономия НМЦК</h2>
+        </div>
+        <span class="ecube-cnt">6 строк</span>
+      </div>
+      <p class="ecube-desc">Все государственные и коммерческие тендеры: НМЦК, цена контракта и достигнутая экономия</p>
+
+      <div class="ecube-kpis">
+        
+        <div class="ecube-kpi"><span>Контрактов</span><b>4 626 800 ₽</b></div>
+        
+        <div class="ecube-kpi"><span>Экономия НМЦК</span><b>553 200 ₽</b></div>
+        
+        <div class="ecube-kpi"><span>Лотов в базе</span><b>6</b></div>
+        
+      </div>
+
+      <div class="ecube-bars">
+        <div class="ecube-btitle">Крупнейшие закупки 44-ФЗ</div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>Флагманский стенд и продукция к ПМЭФ (Экспофорум)</span><b>1 276 000 ₽ · 27.6%</b></div>
+          <div class="ex-track"><i style="width:100.0%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>Оформление витрин и подсветка · Невский проспект</span><b>882 000 ₽ · 19.1%</b></div>
+          <div class="ex-track"><i style="width:69.1%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>Премиум-упаковка «Севкабель / Пассаж» для ТВ-кампании</span><b>747 000 ₽ · 16.1%</b></div>
+          <div class="ex-track"><i style="width:58.5%"></i></div>
+        </div>
+        
+        <div class="ecube-brow">
+          <div class="ecube-bline"><span>Сувенирный фарфор ИФЗ для делегаций Правительства СПб</span><b>684 000 ₽ · 14.8%</b></div>
+          <div class="ex-track"><i style="width:53.6%"></i></div>
+        </div>
+        
+      </div>
+
+      <div class="ecube-acts">
+        <a class="ex-cta" style="padding:7px 12px;font-size:12.5px" href="downloads/olap_excel_workbook_xlsx_576e9ddf10.xlsx">🚀 В Excel</a>
+        <a class="ex-btn-w" href="downloads/olap_excel_workbook_xlsx_576e9ddf10.xlsx">⬇ .xlsx</a>
+        
+        
+        <a class="ex-btn-g" href="p/olap_c071ffe24f.html">🧊 2D-куб</a>
+      </div>
+
+      <div class="ecube-sub" style="opacity:.82">💡 Потоки Power Query (.iqy / .odc / HTML / CSV / JSON) работают в серверной установке; здесь скачиваются готовые .xlsx-книги с формулами SUMIFS.</div>
+      
+    </div>
+    
+  </div>
+</div>
+
+<script>
+(function () {
+  var charts = {"monthly": {"datasets": [{"backgroundColor": "#38bdf8", "borderRadius": 6, "data": [17062126.0, 13109721.0, 14043443.0, 18747756.0, 18117853.0, 21331312.0, 21518487.0, 2219769.0], "label": "\u0412\u044b\u0440\u0443\u0447\u043a\u0430, \u20bd"}, {"backgroundColor": "#34d399", "borderRadius": 6, "data": [3831469.0, 3051228.0, 3253224.0, 4185278.0, 4033284.0, 4696484.0, 4897706.0, 537688.0], "label": "EBITDA / \u041f\u0440\u0438\u0431\u044b\u043b\u044c, \u20bd"}], "labels": ["2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"]}, "stream": {"datasets": [{"backgroundColor": ["#38bdf8", "#a78bfa", "#34d399", "#fbbf24", "#fb7185"], "borderWidth": 0, "data": [679171837.0, 199676433.0, 49098786.0, 4626800.0, 89500.0]}], "labels": ["\u041f\u0440\u043e\u0432\u043e\u0434\u043a\u0438 \u041e\u0421\u0412", "\u041f\u0440\u043e\u0434\u0430\u0436\u0438 1\u0421/\u0421\u0411\u0418\u0421", "\u0420\u0430\u0441\u0445\u043e\u0434\u044b \u0438 \u0424\u041e\u0422", "\u0417\u0430\u043a\u0443\u043f\u043a\u0438 / \u0442\u0435\u043d\u0434\u0435\u0440\u044b", "\u041a\u0430\u0441\u0441\u044b \u041e\u0424\u0414 / \u0447\u0435\u043a\u0438"]}};
+  if (window.Chart && charts) {
+    var mCan = document.getElementById('ex-ch-mon');
+    if (mCan && charts.monthly) {
+      new Chart(mCan.getContext('2d'), {
+        type: 'bar',
+        data: charts.monthly,
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#e2e8f0' } } },
+          scales: {
+            x: { ticks: { color: '#cbd5e1' }, grid: { color: 'rgba(255,255,255,.08)' } },
+            y: { ticks: { color: '#cbd5e1' }, grid: { color: 'rgba(255,255,255,.08)' }, beginAtZero: true }
+          }
+        }
+      });
+    }
+    var sCan = document.getElementById('ex-ch-str');
+    if (sCan && charts.stream) {
+      new Chart(sCan.getContext('2d'), {
+        type: 'doughnut',
+        data: charts.stream,
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { color: '#e2e8f0', boxWidth: 10, font: { size: 11 } } } }
+        }
+      });
+    }
+  }
+})();
+function copyFeed(id, btn) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.select();
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(el.value);
+    } else {
+      document.execCommand('copy');
+    }
+    var orig = btn.textContent;
+    btn.textContent = '✓ Скопировано';
+    setTimeout(function () { btn.textContent = orig; }, 1600);
+  } catch (e) {}
+}
+</script>
+
+</main>
+<script src="./static/theme.js"></script>
+<script>window.__DEMO_BASE="./";</script>
+<script src="./static/demo-runtime.js?v=1"></script>
+</body>
+</html>

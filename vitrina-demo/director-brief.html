@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="ru" data-scheme="cobalt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Полный отчёт директора с замечаниями — Платформа</title>
+<link rel="manifest" href="./static/manifest.json">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Витрина">
+<link rel="icon" type="image/png" sizes="192x192" href="./static/icon-192.png?v=5">
+<link rel="icon" type="image/svg+xml" href="./static/favicon.svg?v=5">
+<link rel="shortcut icon" href="./static/vitrina.ico?v=5">
+<link rel="apple-touch-icon" href="./static/apple-touch-icon.png?v=5">
+<link rel="stylesheet" href="./static/style.css?v=5">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="reports.html"><img class="brand-ico" src="./static/icon-192.png?v=5" alt="" width="26" height="26"> ГК «Нева-Индустрия» · СПб · Витрина</a>
+  <nav>
+    <a href="index.html">Руководителю</a>
+    <a href="reports.html">Отчёты</a>
+    <a href="sales.html">Продажи</a>
+    <a href="osv.html">Бухгалтерия</a>
+    <a href="docs.html">Документы</a>
+    
+    <a href="director-brief.html" class="nav-cubes active">📋 Досье</a>
+    <a href="audit-economist.html" class="nav-cubes">🛡 Аудит</a>
+    <a href="olap-excel.html" class="nav-cubes">🧊 Кубы Excel</a>
+    
+    
+    
+    
+    
+    
+  </nav>
+  <span class="right">
+    <button id="theme-btn" type="button" title="Тёмная тема">🌙</button>
+    <span class="who" title="Публичная демо-витрина"><i class="who-dot"></i>Демо-витрина · Обзор</span> 
+  </span>
+</header>
+<main>
+
+<script src="./static/chart.umd.js"></script>
+<script src="./static/gauge4k.js?v=2"></script>
+<style>
+.db-wrap { margin:-16px -20px 0; padding:18px 22px 32px; min-height:78vh; background:radial-gradient(1000px 420px at 10% 0%, var(--page-rad1,rgba(16,185,129,.15)), transparent 60%), var(--page-bg,#ebf7f2); }
+.db-head { background:var(--hero-grad); color:#fff; border-radius:20px; padding:20px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:16px; box-shadow:0 18px 36px -18px rgba(15,23,42,.48); }
+.db-head h1 { margin:0; color:#fff; font-size:22px; font-weight:900; }
+.db-head p { margin:4px 0 0; opacity:.92; font-size:13.5px; }
+.db-acts { display:flex; gap:8px; flex-wrap:wrap; }
+.db-btnw { padding:8px 13px; border-radius:10px; background:#fff; color:var(--head-deep,#064e3b) !important; font-weight:800; font-size:13px; text-decoration:none; border:0; cursor:pointer; }
+.db-btng { padding:8px 13px; border-radius:10px; background:rgba(255,255,255,.18); color:#fff !important; border:1px solid rgba(255,255,255,.3); font-weight:700; font-size:13px; text-decoration:none; cursor:pointer; }
+
+.g4k-wrap { width:196px; max-width:100%; margin:0 auto; }
+.g4k-canvas { display:block; width:100%; height:auto; aspect-ratio:1/1; }
+
+.db-top { display:grid; grid-template-columns:260px 1fr; gap:16px; margin-bottom:16px; align-items:stretch; }
+@media (max-width:960px) { .db-top { grid-template-columns:1fr; } }
+.db-gcard { background:linear-gradient(145deg,#062c24 0%,#065f46 58%,#047857 100%); color:#fff; border:1px solid rgba(255,255,255,.22); border-radius:20px; padding:16px 14px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 18px 36px -14px rgba(6,78,59,.52), inset 0 1px 0 rgba(255,255,255,.26); }
+.db-gcard .db-gtitle { font-size:12px; font-weight:800; color:rgba(255,255,255,.92); text-transform:uppercase; letter-spacing:.45px; margin-bottom:8px; }
+.db-gcard .pill { margin-top:10px; background:rgba(255,255,255,.18); color:#fff; border:1px solid rgba(255,255,255,.32); }
+
+.db-kgrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+@media (max-width:1080px) { .db-kgrid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:640px) { .db-kgrid { grid-template-columns:1fr; } }
+.db-gcard, .db-kcard { text-decoration:none; transition:transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s ease; cursor:pointer; }
+.db-gcard:hover, .db-kcard:hover { transform:translateY(-3px); box-shadow:0 22px 38px -14px rgba(15,23,42,.52), inset 0 1px 0 rgba(255,255,255,.42); }
+.db-cue { display:inline-block; margin-top:6px; font-style:normal; font-size:11px; font-weight:800; color:rgba(255,255,255,.92); background:rgba(15,23,42,.22); border:1px solid rgba(255,255,255,.26); padding:2px 9px; border-radius:999px; align-self:flex-start; }
+.db-gcard .db-cue { align-self:center; }
+.db-pulse { animation:dbPulse 1.6s ease; }
+@keyframes dbPulse { 0% { box-shadow:0 0 0 0 rgba(5,150,105,.65); } 35% { box-shadow:0 0 0 8px rgba(5,150,105,.25); } 100% { box-shadow:0 12px 28px -18px rgba(15,23,42,.28); } }
+.db-kcard { position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; color:#fff; border:1px solid rgba(255,255,255,.25); border-radius:16px; padding:14px 16px; box-shadow:0 16px 30px -14px rgba(15,23,42,.42), inset 0 1px 0 rgba(255,255,255,.32); }
+.db-kcard::before { content:''; position:absolute; top:-42%; right:-18%; width:190px; height:190px; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.22) 0%,transparent 68%); pointer-events:none; }
+.db-kcard.kc1 { background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 55%,#3b82f6 100%); }
+.db-kcard.kc2 { background:linear-gradient(135deg,#047857 0%,#059669 55%,#10b981 100%); }
+.db-kcard.kc3 { background:linear-gradient(135deg,#0f766e 0%,#0891b2 55%,#06b6d4 100%); }
+.db-kcard.kc4 { background:linear-gradient(135deg,#4338ca 0%,#6d28d9 55%,#8b5cf6 100%); }
+.db-kcard.kc5 { background:linear-gradient(135deg,#b45309 0%,#d97706 55%,#f59e0b 100%); }
+.db-kcard.kc6 { background:linear-gradient(135deg,#9f1239 0%,#e11d48 55%,#f43f5e 100%); }
+.db-kcard span { display:block; font-size:11px; font-weight:800; text-transform:uppercase; color:rgba(255,255,255,.88); letter-spacing:.35px; }
+.db-kcard b { display:block; font-size:23px; font-weight:900; color:#fff; margin:5px 0 3px; text-shadow:0 2px 10px rgba(15,23,42,.22); }
+.db-kcard small { font-size:12px; color:rgba(255,255,255,.92); line-height:1.35; }
+
+.db-sec { background:#fff; border:1px solid var(--soft-line,#bbf7d0); border-radius:18px; padding:16px 18px; margin-bottom:16px; box-shadow:0 12px 28px -18px rgba(15,23,42,.28); min-width:0; max-width:100%; box-sizing:border-box; }
+.db-sec h2 { margin:0 0 12px; font-size:17px; color:var(--head-deep); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+.db-sec .scroll { max-width:100%; overflow-x:auto; }
+.db-2col { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; }
+@media (max-width:980px) { .db-2col { grid-template-columns:1fr; } }
+
+.rmk-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:12px; }
+.rmk { border:1px solid #cbd5e1; border-left:6px solid var(--head); border-radius:14px; padding:13px 15px; background:linear-gradient(135deg,#f8fffc,#ecfdf5); }
+.rmk.critical { border-color:#fecdd3; border-left-color:#dc2626; background:linear-gradient(135deg,#fff1f2,#ffe4e6); }
+.rmk.warn { border-color:#fde68a; border-left-color:#d97706; background:linear-gradient(135deg,#fffbeb,#fef3c7); }
+.rmk.opportunity { border-color:#a7f3d0; border-left-color:#059669; background:linear-gradient(135deg,#ecfdf5,#d1fae5); }
+.rmk-top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; }
+.rmk-badge { font-size:11.5px; font-weight:800; color:#0f172a; }
+.rmk-eff { font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px; background:rgba(15,23,42,.08); color:#0f172a; }
+.rmk h3 { margin:0 0 5px; font-size:14.5px; color:#0f172a; }
+.rmk p { margin:0 0 7px; font-size:12.5px; color:#334155; line-height:1.4; }
+.rmk-act { font-size:12px; font-weight:700; color:var(--head-deep); }
+
+.pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11.5px; font-weight:800; }
+.pill.ok { background:#dcfce7; color:#166534; }
+.pill.warn { background:#fef3c7; color:#92400e; }
+.pill.bad { background:#fee2e2; color:#991b1b; }
+
+.fc-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+.fc-card { border-radius:14px; padding:13px 15px; background:linear-gradient(135deg,#064e3b,#047857); color:#fff; }
+.fc-card span { display:block; font-size:11px; text-transform:uppercase; opacity:.85; font-weight:700; }
+.fc-card b { display:block; font-size:21px; font-weight:900; margin:4px 0; }
+.fc-card small { font-size:12px; opacity:.9; }
+
+html.dark .db-wrap { background:#0b1220; }
+html.dark .db-sec { background:#16233b; border-color:#2b3a55; color:#e2e8f0; }
+html.dark .rmk { background:#111b2e; border-color:#2b3a55; }
+html.dark .rmk h3, html.dark .rmk-badge { color:#f8fafc; }
+html.dark .rmk p { color:#cbd5e1; }
+@media print { header.top, .db-acts { display:none !important; } .db-wrap { margin:0; padding:0; background:#fff !important; } }
+</style>
+
+<div class="db-wrap">
+  <div class="db-head">
+    <div>
+      <h1>📋 Полный отчёт директора с замечаниями и раскладом данных</h1>
+      <p>Период 2026-12-01 — 2026-12-31 · Управленческие замечания, 12-месячный P&amp;L, все площадки СПб, полная матрица SKU, расходы 44.01, ОСВ, кассы и прогноз</p>
+    </div>
+    <div class="db-acts">
+      <a class="db-btng" href="index.html">← На экран показателей</a>
+      <button type="button" class="db-btng" onclick="window.print()">🖨 Печать / PDF</button>
+      <a class="db-btnw" href="downloads/director_brief_export_docx_3b201788ff.docx">📄 Досье в Word (.docx)</a>
+      <a class="db-btnw" href="downloads/director_brief_export_xlsx_ab417657e7.xlsx">⬇ Полное досье в Excel (.xlsx)</a>
+    </div>
+  </div>
+
+  <div class="db-top">
+    <a class="db-gcard db-jump" href="#db-sec-remarks">
+      <div class="db-gtitle">Индекс здоровья бизнеса</div>
+      <div class="g4k-wrap" style="width:184px;max-width:100%;margin:0 auto"><canvas id="dir_hlth_g_c" class="g4k-canvas g4k-big" width="440" height="440" data-mode="big" data-val="70.00" data-max="100.00" data-sfx="" data-dec="0" data-invert="0" data-zones="1" aria-label="70.0"></canvas></div>
+      <span class="pill ok">Устойчиво (70/100)</span>
+      <em class="db-cue">↓ Замечания и план</em>
+    </a>
+    <div class="db-kgrid">
+      <a class="db-kcard kc1 db-jump" href="#db-sec-pnl"><div><span>Выручка за период</span><b>2 219 769 ₽</b><small>К прошлому периоду: -89,7%</small></div><em class="db-cue">↓ Помесячный P&amp;L</em></a>
+      <a class="db-kcard kc2 db-jump" href="#db-sec-pnl"><div><span>Операционная прибыль (EBIT)</span><b>537 688 ₽</b><small>Рентабельность ROS: 24,2%</small></div><em class="db-cue">↓ Расчёт EBITDA/ROS</em></a>
+      <a class="db-kcard kc3 db-jump" href="#db-sec-sku"><div><span>Валовая маржа / Наценка</span><b>47,5%</b><small>Торговая наценка: 90,6%</small></div><em class="db-cue">↓ Матрица SKU ABC/XYZ</em></a>
+      <a class="db-kcard kc4 db-jump" href="#db-sec-exp"><div><span>Точка безубыточности (BEP)</span><b>1 088 817 ₽</b><small>Запас прочности: 50,9%</small></div><em class="db-cue">↓ Статьи затрат 44.01</em></a>
+      <a class="db-kcard kc5 db-jump" href="#db-sec-shops"><div><span>Кассы сегодня онлайн</span><b>89 500 ₽</b><small>8 чеков · безнал 88%</small></div><em class="db-cue">↓ Расклад по точкам</em></a>
+      <a class="db-kcard kc6 db-jump" href="#db-sec-osv"><div><span>Экономия 44-ФЗ / HHI</span><b>553 200 ₽</b><small>Индекс концентрации HHI: 1798</small></div><em class="db-cue">↓ Тендеры и ОСВ</em></a>
+    </div>
+  </div>
+
+  <div class="db-sec" id="db-sec-remarks">
+    <h2>Управленческие замечания и план действий <span class="pill ok">5 вывода</span></h2>
+    <div class="rmk-grid">
+      
+      <div class="rmk critical">
+        <div class="rmk-top">
+          <span class="rmk-badge">🔴 КРИТИЧНО · Точки продаж</span>
+          <span class="rmk-eff">+67 195 ₽ / мес. потенциальный прирост выручки</span>
+        </div>
+        <h3>Отставание 6 площадок СПб от среднего оборота сети (369 961 ₽)</h3>
+        <p>Площадки с просадкой или пониженным вкладом: ТРЦ «Галерея» · Лиговский пр., 30, ДЛТ · Б. Конюшенная, 21 (Флагман), «Севкабель Порт» · Васильевский о-в. Разрыв к лидерам снижает общую отдачу аренды и ФОТ.</p>
+        <div class="rmk-act">Решение: Назначить промо-план, ротацию топ-SKU класса AX и проверку конверсии по кассам.</div>
+      </div>
+      
+      <div class="rmk opportunity">
+        <div class="rmk-top">
+          <span class="rmk-badge">🟢 КОНТРОЛЬ · Затраты 44.01</span>
+          <span class="rmk-eff">Экономия 5% даёт +25 883 ₽ чистой прибыли</span>
+        </div>
+        <h3>Крупнейшая статья затрат «Оплата труда персонала» — 266 284 ₽ (51.4% расходов)</h3>
+        <p>Совокупные операционные расходы периода: 517 655 ₽ (23.3% от выручки).</p>
+        <div class="rmk-act">Решение: Утвердить лимиты по статье «Оплата труда персонала» на следующий месяц и контролировать ФОТ/выручка.</div>
+      </div>
+      
+      <div class="rmk warn">
+        <div class="rmk-top">
+          <span class="rmk-badge">🟡 ВНИМАНИЕ · Ассортимент ABC/XYZ</span>
+          <span class="rmk-eff">Высвобождение до 49 829 ₽ оборотного капитала</span>
+        </div>
+        <h3>10 позиций группы C занимают оборотные средства (142 367 ₽ выручки)</h3>
+        <p>Товары категории C/CZ замораживают складские остатки и отвлекают деньги от локомотивов группы A.</p>
+        <div class="rmk-act">Решение: Запустить распродажу неликвидов C/Z и перенаправить бюджет закупок в категорию AX/AY.</div>
+      </div>
+      
+      <div class="rmk opportunity">
+        <div class="rmk-top">
+          <span class="rmk-badge">🟢 ОНЛАЙН · Кассы сегодня</span>
+          <span class="rmk-eff">Прогноз закрытия смены: 259 266 ₽</span>
+        </div>
+        <h3>Пробито 8 чеков на 89 500 ₽ (безнал 88.2%, возвратов: 0)</h3>
+        <p>Средний чек 11 188 ₽ по 7 активным кассам (включая СБИС ОФД).</p>
+        <div class="rmk-act">Решение: Проконтролировать возвратные чеки и вечерний пик выручки с управляющими площадок.</div>
+      </div>
+      
+      <div class="rmk opportunity">
+        <div class="rmk-top">
+          <span class="rmk-badge">🟢 ВОЗМОЖНОСТЬ · Закупки 44-ФЗ</span>
+          <span class="rmk-eff">+553 200 ₽ сохранённого бюджета</span>
+        </div>
+        <h3>Подтверждённая экономия на тендерах: 553 200 ₽ (6 лотов)</h3>
+        <p>Снижение цены контрактов относительно НМЦК напрямую улучшает себестоимость и EBITDA.</p>
+        <div class="rmk-act">Решение: Закрепить тендерную практику для оптовых закупок сырья и расходников.</div>
+      </div>
+      
+    </div>
+  </div>
+
+  <div class="db-sec" id="db-sec-pnl">
+    <h2>1. Помесячный P&amp;L за всю историю (Выручка, Себестоимость, OPEX 44.01, EBITDA)</h2>
+    <div style="height:240px;margin-bottom:14px"><canvas id="brief-pnl-chart"></canvas></div>
+    <div class="scroll"><table class="grid">
+      <tr><th>Месяц</th><th>Выручка, ₽</th><th>Себестоимость, ₽</th><th>Валовая прибыль, ₽</th><th>Маржа</th><th>Расходы 44.01, ₽</th><th>EBITDA, ₽</th><th>ROS</th><th>Δ MoM</th></tr>
+      
+      <tr>
+        <td><b>2025-12</b></td>
+        <td class="num"><b>14 373 226 ₽</b></td>
+        <td class="num">7 563 214 ₽</td>
+        <td class="num">6 810 011 ₽</td>
+        <td class="num">47,4%</td>
+        <td class="num">3 545 748 ₽</td>
+        <td class="num"><b>3 264 264 ₽</b></td>
+        <td class="num">22,7%</td>
+        <td class="num">0,0%</td>
+      </tr>
+      
+      <tr>
+        <td><b>2026-01</b></td>
+        <td class="num"><b>14 523 426 ₽</b></td>
+        <td class="num">7 708 852 ₽</td>
+        <td class="num">6 814 574 ₽</td>
+        <td class="num">46,9%</td>
+        <td class="num">3 586 532 ₽</td>
+        <td class="num"><b>3 228 042 ₽</b></td>
+        <td class="num">22,2%</td>
+        <td class="num">1,0%</td>
+      </tr>
+      
+      <tr>
+        <td><b>2026-02</b></td>
+        <td class="num"><b>12 921 724 ₽</b></td>
+        <td class="num">6 807 296 ₽</td>
+        <td class="num">6 114 427 ₽</td>
+        <td class="num">47,3%</td>
+        <td class="num">3 225 244 ₽</td>
+        <td class="num"><b>2 889 183 ₽</b></td>
+        <td class="num">22,4%</td>
+        <td class="num">-11,0%</td>
+      </tr>
+      
+      <tr>
+        <td><b>2026-03</b></td>
+        <td class="num"><b>17 164 785 ₽</b></td>
+        <td class="num">9 033 203 ₽</td>
+        <td class="num">8 131 582 ₽</td>
+        <td class="num">47,4%</td>
+        <td class="num">4 168 953 ₽</td>
+        <td class="num"><b>3 962 629 ₽</b></td>
+        <td class="num">23,1%</td>
+        <td class="num">32,8%</td>
+      </tr>
+      
+      <tr>
+        <td><b>2026-04</b></td>
+        <td class="num"><b>14 542 806 ₽</b></td>
+        <td class="num">7 664 498 ₽</td>
+        <td class="num">6 878 308 ₽</td>
+        <td class="num">47,3%</td>
+        <td class="num">3 572 745 ₽</td>
+        <td class="num"><b>3 305 563 ₽</b></td>
+        <td class="num">22,7%</td>
+        <td class="num">-15,3%</td>
+      </tr>
+      
+      <tr>
+        <td><b>2026-05</b></td>
+        <td class="num"><b>17 062 126 ₽</b></td>
+        <td class="num">9 028 148 ₽</td>
+        <td class="num">8 033 978 ₽</td>
+        <td class="num">47,1%</td>
+        <td class="num">4 202 509 ₽</td>
+        <td class="num"><b>3 831 469 ₽</b></td>
+        <td class="num">22,5%</td>
+        <td class="num">17,3%</td>
+      </tr>
+      
+      <tr>
+        <td><b>2026-06</b></td>
+        <td class="num"><b>13 109 721 ₽</b></td>
+        <td class="num">6 959 694 ₽</td>
+        <td class="num">6 150 027 ₽</td>
+        <td class="num">46,9%</td>
+        <td class="num">3 098 799 ₽</td>
+        <td class="num"><b>3 051 228 ₽</b></td>
+        <td class="num">23,3%</td>
+        <td class="num">-23,2%</td>
+      </tr>
+      
+      <tr>
+        <td><b>2026-07</b></td>
+        <td class="num"><b>14 043 443 ₽</b></td>
+        <td class="num">7 428 813 ₽</td>
+        <td class="num">6 614 630 ₽</td>
+        <td class="num">47,1%</td>
+        <td class="num">3 361 406 ₽</td>
+        <td class="num"><b>3 253 224 ₽</b></td>
+        <td class="num">23,2%</td>
+        <td class="num">7,1%</td>
+      </tr>
+      
+      <tr>
+        <td><b>2026-08</b></td>
+        <td class="num"><b>18 747 756 ₽</b></td>
+        <td class="num">9 926 120 ₽</td>
+        <td class="num">8 821 636 ₽</td>
+        <td class="num">47,1%</td>
+        <td class="num">4 636 359 ₽</td>
+        <td class="num"><b>4 185 278 ₽</b></td>
+        <td class="num">22,3%</td>
+        <td class="num">33,5%</td>
+      </tr>
+      
+      <tr>
+        <td><b>2026-09</b></td>
+        <td class="num"><b>18 117 853 ₽</b></td>
+        <td class="num">9 577 670 ₽</td>
+        <td class="num">8 540 184 ₽</td>
+        <td class="num">47,1%</td>
+        <td class="num">4 506 900 ₽</td>
+        <td class="num"><b>4 033 284 ₽</b></td>
+        <td class="num">22,3%</td>
+        <td class="num">-3,4%</td>
+      </tr>
+      
+      <tr>
+        <td><b>2026-10</b></td>
+        <td class="num"><b>21 331 312 ₽</b></td>
+        <td class="num">11 241 351 ₽</td>
+        <td class="num">10 089 961 ₽</td>
+        <td class="num">47,3%</td>
+        <td class="num">5 393 477 ₽</td>
+        <td class="num"><b>4 696 484 ₽</b></td>
+        <td class="num">22,0%</td>
+        <td class="num">17,7%</td>
+      </tr>
+      
+      <tr>
+        <td><b>2026-11</b></td>
+        <td class="num"><b>21 518 487 ₽</b></td>
+        <td class="num">11 338 323 ₽</td>
+        <td class="num">10 180 163 ₽</td>
+        <td class="num">47,3%</td>
+        <td class="num">5 282 458 ₽</td>
+        <td class="num"><b>4 897 706 ₽</b></td>
+        <td class="num">22,8%</td>
+        <td class="num">0,9%</td>
+      </tr>
+      
+      <tr>
+        <td><b>2026-12</b></td>
+        <td class="num"><b>2 219 769 ₽</b></td>
+        <td class="num">1 164 426 ₽</td>
+        <td class="num">1 055 343 ₽</td>
+        <td class="num">47,5%</td>
+        <td class="num">517 655 ₽</td>
+        <td class="num"><b>537 688 ₽</b></td>
+        <td class="num">24,2%</td>
+        <td class="num">-89,7%</td>
+      </tr>
+      
+    </table></div>
+  </div>
+
+  <div class="db-sec" id="db-sec-shops">
+    <h2>2. Полный расклад по всем площадкам СПб (текущий период к прошлому)</h2>
+    <div style="height:230px;margin-bottom:14px"><canvas id="brief-shop-chart"></canvas></div>
+    <div class="scroll"><table class="grid">
+      <tr><th>Площадка СПб</th><th>Выручка, ₽</th><th>Прошлый период, ₽</th><th>Δ%</th><th>Прибыль, ₽</th><th>Маржа</th><th>Доля сети</th><th>Кол-во</th><th>Замечание</th></tr>
+      
+      <tr>
+        <td><a href="p/olap_fd454e8d9b.html"><b>ТРЦ «Галерея» · Лиговский пр., 30</b></a></td>
+        <td class="num"><b>531 910 ₽</b></td>
+        <td class="num">4 899 154 ₽</td>
+        <td class="num">-89,1%</td>
+        <td class="num">251 451 ₽</td>
+        <td class="num">47,3%</td>
+        <td class="num">24,0%</td>
+        <td class="num">92</td>
+        <td><span class="pill bad">Требует внимания (просадка / маржа)</span></td>
+      </tr>
+      
+      <tr>
+        <td><a href="p/olap_8b3f62e048.html"><b>ДЛТ · Б. Конюшенная, 21 (Флагман)</b></a></td>
+        <td class="num"><b>470 219 ₽</b></td>
+        <td class="num">3 857 492 ₽</td>
+        <td class="num">-87,8%</td>
+        <td class="num">221 888 ₽</td>
+        <td class="num">47,2%</td>
+        <td class="num">21,2%</td>
+        <td class="num">86</td>
+        <td><span class="pill bad">Требует внимания (просадка / маржа)</span></td>
+      </tr>
+      
+      <tr>
+        <td><a href="p/olap_b92a2f8112.html"><b>«Севкабель Порт» · Васильевский о-в</b></a></td>
+        <td class="num"><b>376 535 ₽</b></td>
+        <td class="num">3 592 129 ₽</td>
+        <td class="num">-89,5%</td>
+        <td class="num">177 012 ₽</td>
+        <td class="num">47,0%</td>
+        <td class="num">17,0%</td>
+        <td class="num">74</td>
+        <td><span class="pill bad">Требует внимания (просадка / маржа)</span></td>
+      </tr>
+      
+      <tr>
+        <td><a href="p/olap_e08ece4b01.html"><b>«Пассаж» · Невский пр., 48</b></a></td>
+        <td class="num"><b>332 434 ₽</b></td>
+        <td class="num">3 600 240 ₽</td>
+        <td class="num">-90,8%</td>
+        <td class="num">161 198 ₽</td>
+        <td class="num">48,5%</td>
+        <td class="num">15,0%</td>
+        <td class="num">84</td>
+        <td><span class="pill bad">Требует внимания (просадка / маржа)</span></td>
+      </tr>
+      
+      <tr>
+        <td><a href="p/olap_c24168af59.html"><b>«Большой Гостиный Двор» · Невский, 35</b></a></td>
+        <td class="num"><b>257 591 ₽</b></td>
+        <td class="num">3 101 280 ₽</td>
+        <td class="num">-91,7%</td>
+        <td class="num">124 170 ₽</td>
+        <td class="num">48,2%</td>
+        <td class="num">11,6%</td>
+        <td class="num">61</td>
+        <td><span class="pill bad">Требует внимания (просадка / маржа)</span></td>
+      </tr>
+      
+      <tr>
+        <td><a href="p/olap_4218e066a8.html"><b>«Охта Молл» · Брантовская дор., 3</b></a></td>
+        <td class="num"><b>251 080 ₽</b></td>
+        <td class="num">2 468 192 ₽</td>
+        <td class="num">-89,8%</td>
+        <td class="num">119 624 ₽</td>
+        <td class="num">47,6%</td>
+        <td class="num">11,3%</td>
+        <td class="num">51</td>
+        <td><span class="pill bad">Требует внимания (просадка / маржа)</span></td>
+      </tr>
+      
+      <tr>
+        <td><a href="p/olap_dc85198858.html"><b>Логистический хаб «Шушары» · КАД СПб</b></a></td>
+        <td class="num"><b>0 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">0,0%</td>
+        <td class="num">0 ₽</td>
+        <td class="num">0,0%</td>
+        <td class="num">0,0%</td>
+        <td class="num">0</td>
+        <td><span class="pill bad">Нет продаж за период</span></td>
+      </tr>
+      
+    </table></div>
+  </div>
+
+  <div class="db-2col">
+    <div class="db-sec" id="db-sec-exp">
+      <h2>3. Статьи затрат (счёт 44.01) — 517 655 ₽</h2>
+      <div class="scroll"><table class="grid">
+        <tr><th>Статья расходов</th><th>Сумма, ₽</th><th>Доля</th></tr>
+        
+        <tr><td>Оплата труда персонала</td><td class="num"><b>266 284 ₽</b></td><td class="num">51,4%</td></tr>
+        
+        <tr><td>Аренда торговых площадей</td><td class="num"><b>127 816 ₽</b></td><td class="num">24,7%</td></tr>
+        
+        <tr><td>Логистика и доставка КАД</td><td class="num"><b>44 736 ₽</b></td><td class="num">8,6%</td></tr>
+        
+        <tr><td>Маркетинг и витрины СПб</td><td class="num"><b>36 215 ₽</b></td><td class="num">7,0%</td></tr>
+        
+        <tr><td>Электроэнергия и связь</td><td class="num"><b>23 433 ₽</b></td><td class="num">4,5%</td></tr>
+        
+        <tr><td>Упаковка и расходники</td><td class="num"><b>19 172 ₽</b></td><td class="num">3,7%</td></tr>
+        
+      </table></div>
+    </div>
+
+    <div class="db-sec" id="db-sec-osv">
+      <h2>4. Обороты по счетам ОСВ и закупки 44-ФЗ</h2>
+      <div class="scroll"><table class="grid">
+        <tr><th>Счёт</th><th>Наименование</th><th>Оборот Дт, ₽</th><th>Оборот Кт, ₽</th></tr>
+        
+        <tr><td><b>41</b></td><td>Товары на складах и в рознице</td><td class="num">1 785 749 ₽</td><td class="num">1 116 991 ₽</td></tr>
+        
+        <tr><td><b>50</b></td><td>Касса организации</td><td class="num">468 659 ₽</td><td class="num">0 ₽</td></tr>
+        
+        <tr><td><b>51</b></td><td>Расчётные счета</td><td class="num">1 818 299 ₽</td><td class="num">1 027 632 ₽</td></tr>
+        
+        <tr><td><b>60</b></td><td>Расчёты с поставщиками</td><td class="num">1 027 632 ₽</td><td class="num">1 785 749 ₽</td></tr>
+        
+        <tr><td><b>62</b></td><td>Расчёты с покупателями</td><td class="num">2 393 469 ₽</td><td class="num">2 286 958 ₽</td></tr>
+        
+        <tr><td><b>90.01</b></td><td>Выручка от продаж</td><td class="num">0 ₽</td><td class="num">2 393 469 ₽</td></tr>
+        
+        <tr><td><b>90.02</b></td><td>Себестоимость продаж</td><td class="num">1 116 991 ₽</td><td class="num">0 ₽</td></tr>
+        
+      </table></div>
+      
+      <h2 style="margin-top:14px">Закупки 44-ФЗ (экономия 553 200 ₽)</h2>
+      <div class="scroll"><table class="grid">
+        <tr><th>Предмет</th><th>НМЦК, ₽</th><th>Контракт, ₽</th><th>Экономия, ₽</th></tr>
+        
+        <tr><td>Флагманский стенд и продукция к ПМЭФ (Экспофорум)</td><td class="num">1 450 000 ₽</td><td class="num">1 276 000 ₽</td><td class="num"><b>174 000 ₽</b></td></tr>
+        
+        <tr><td>Оформление витрин и подсветка · Невский проспект</td><td class="num">980 000 ₽</td><td class="num">882 000 ₽</td><td class="num"><b>98 000 ₽</b></td></tr>
+        
+        <tr><td>Сувенирный фарфор ИФЗ для делегаций Правительства СПб</td><td class="num">760 000 ₽</td><td class="num">684 000 ₽</td><td class="num"><b>76 000 ₽</b></td></tr>
+        
+        <tr><td>Кассовый узел АТОЛ ФН-1.2 и RFID (Галерея / ДЛТ)</td><td class="num">540 000 ₽</td><td class="num">486 000 ₽</td><td class="num"><b>54 000 ₽</b></td></tr>
+        
+        <tr><td>Логистика и экспресс-доставка КАД – Шушары</td><td class="num">620 000 ₽</td><td class="num">551 800 ₽</td><td class="num"><b>68 200 ₽</b></td></tr>
+        
+        <tr><td>Премиум-упаковка «Севкабель / Пассаж» для ТВ-кампании</td><td class="num">830 000 ₽</td><td class="num">747 000 ₽</td><td class="num"><b>83 000 ₽</b></td></tr>
+        
+      </table></div>
+      
+    </div>
+  </div>
+
+  <div class="db-sec" id="db-sec-sku">
+    <h2>5. Полный расклад всей номенклатуры периода (26 SKU · ABC/XYZ)
+      <input type="search" id="sku-filter" placeholder="Поиск товара / класса..." style="padding:5px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:13px">
+    </h2>
+    <div class="scroll" style="max-height:460px"><table class="grid" id="sku-tbl">
+      <tr><th>Номенклатура</th><th>ABC/XYZ</th><th>Кол-во</th><th>Выручка, ₽</th><th>Себестоимость, ₽</th><th>Прибыль, ₽</th><th>Маржа</th><th>Доля</th><th>CV</th></tr>
+      
+      <tr>
+        <td><b>Часы «Ракета · Петродворец»</b></td>
+        <td style="text-align:center"><span class="pill ok">AZ</span></td>
+        <td class="num">36</td>
+        <td class="num"><b>496 948 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">496 948 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">22,4%</td>
+        <td class="num">32,8%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Плед «Ладога Меринос» Premium</b></td>
+        <td style="text-align:center"><span class="pill ok">AZ</span></td>
+        <td class="num">50</td>
+        <td class="num"><b>261 927 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">261 927 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">11,8%</td>
+        <td class="num">31,7%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Фарфор ИФЗ «Кобальтовая сетка»</b></td>
+        <td style="text-align:center"><span class="pill ok">AZ</span></td>
+        <td class="num">31</td>
+        <td class="num"><b>213 601 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">213 601 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">9,6%</td>
+        <td class="num">34,8%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Свитер «Балтийский бриз» Кашемир</b></td>
+        <td style="text-align:center"><span class="pill ok">AZ</span></td>
+        <td class="num">26</td>
+        <td class="num"><b>152 228 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">152 228 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">6,9%</td>
+        <td class="num">30,8%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Пальто «Невская мануфактура»</b></td>
+        <td style="text-align:center"><span class="pill ok">AZ</span></td>
+        <td class="num">15</td>
+        <td class="num"><b>145 650 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">145 650 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">6,6%</td>
+        <td class="num">44,3%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Кардиган «Василеостровский» Шерсть</b></td>
+        <td style="text-align:center"><span class="pill ok">AZ</span></td>
+        <td class="num">26</td>
+        <td class="num"><b>129 820 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">129 820 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">5,8%</td>
+        <td class="num">34,1%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Худи «Севкабель» Лимитированная серия</b></td>
+        <td style="text-align:center"><span class="pill ok">AZ</span></td>
+        <td class="num">22</td>
+        <td class="num"><b>90 650 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">90 650 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">4,1%</td>
+        <td class="num">36,2%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Шоколад «Фабрика Крупской · Особый» (набор)</b></td>
+        <td style="text-align:center"><span class="pill ok">AZ</span></td>
+        <td class="num">44</td>
+        <td class="num"><b>89 022 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">89 022 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">4,0%</td>
+        <td class="num">31,9%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Подарочный бокс «Белые ночи СПб»</b></td>
+        <td style="text-align:center"><span class="pill ok">AZ</span></td>
+        <td class="num">19</td>
+        <td class="num"><b>86 126 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">86 126 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">3,9%</td>
+        <td class="num">43,6%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Шарф «Мариинский» Кашемир-модал</b></td>
+        <td style="text-align:center"><span class="pill ok">AZ</span></td>
+        <td class="num">27</td>
+        <td class="num"><b>72 257 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">72 257 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">3,3%</td>
+        <td class="num">41,9%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Кофеобжарка «Северная Венеция» (1 кг)</b></td>
+        <td style="text-align:center"><span class="pill warn">BZ</span></td>
+        <td class="num">32</td>
+        <td class="num"><b>68 662 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">68 662 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">3,1%</td>
+        <td class="num">33,8%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Зонт-трость «Невский проспект»</b></td>
+        <td style="text-align:center"><span class="pill warn">BZ</span></td>
+        <td class="num">21</td>
+        <td class="num"><b>67 795 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">67 795 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">3,1%</td>
+        <td class="num">44,2%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Набор «Невская Косметика · Жемчуг»</b></td>
+        <td style="text-align:center"><span class="pill warn">BY</span></td>
+        <td class="num">37</td>
+        <td class="num"><b>65 884 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">65 884 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">3,0%</td>
+        <td class="num">29,4%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Платок «Эрмитаж» Натуральный шёлк</b></td>
+        <td style="text-align:center"><span class="pill warn">BZ</span></td>
+        <td class="num">9</td>
+        <td class="num"><b>50 324 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">50 324 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">2,3%</td>
+        <td class="num">43,1%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Термокомплект «Финский залив»</b></td>
+        <td style="text-align:center"><span class="pill warn">BZ</span></td>
+        <td class="num">13</td>
+        <td class="num"><b>45 863 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">45 863 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">2,1%</td>
+        <td class="num">40,2%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Сервиз ИФЗ «Императорский сад»</b></td>
+        <td style="text-align:center"><span class="pill warn">BZ</span></td>
+        <td class="num">4</td>
+        <td class="num"><b>40 644 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">40 644 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">1,8%</td>
+        <td class="num">37,0%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Ремень «Адмиралтейский» Премиум кожа</b></td>
+        <td style="text-align:center"><span class="pill bad">CY</span></td>
+        <td class="num">9</td>
+        <td class="num"><b>33 672 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">33 672 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">1,5%</td>
+        <td class="num">28,3%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Часы «Ракета · Петродворец» (СБИС ОФД)</b></td>
+        <td style="text-align:center"><span class="pill bad">CZ</span></td>
+        <td class="num">2</td>
+        <td class="num"><b>25 800 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">25 800 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">1,2%</td>
+        <td class="num">331,7%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Свеча интерьерная «Летний сад»</b></td>
+        <td style="text-align:center"><span class="pill bad">CZ</span></td>
+        <td class="num">12</td>
+        <td class="num"><b>19 196 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">19 196 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">0,9%</td>
+        <td class="num">31,1%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Фарфор ИФЗ «Кобальтовая сетка» (СБИС ОФД)</b></td>
+        <td style="text-align:center"><span class="pill bad">CZ</span></td>
+        <td class="num">2</td>
+        <td class="num"><b>12 980 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">12 980 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">0,6%</td>
+        <td class="num">331,7%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Платок «Эрмитаж» Натуральный шёлк (СБИС ОФД)</b></td>
+        <td style="text-align:center"><span class="pill bad">CZ</span></td>
+        <td class="num">2</td>
+        <td class="num"><b>10 580 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">10 580 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">0,5%</td>
+        <td class="num">331,7%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Сервиз ИФЗ «Императорский сад» (СБИС ОФД)</b></td>
+        <td style="text-align:center"><span class="pill bad">CZ</span></td>
+        <td class="num">1</td>
+        <td class="num"><b>9 400 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">9 400 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">0,4%</td>
+        <td class="num">331,7%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Пальто «Невская мануфактура» (СБИС ОФД)</b></td>
+        <td style="text-align:center"><span class="pill bad">CZ</span></td>
+        <td class="num">1</td>
+        <td class="num"><b>8 990 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">8 990 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">0,4%</td>
+        <td class="num">331,7%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Подарочный бокс «Белые ночи СПб» (СБИС ОФД)</b></td>
+        <td style="text-align:center"><span class="pill bad">CZ</span></td>
+        <td class="num">2</td>
+        <td class="num"><b>8 500 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">8 500 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">0,4%</td>
+        <td class="num">331,7%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Худи «Севкабель» Лимитированная серия (СБИС ОФД)</b></td>
+        <td style="text-align:center"><span class="pill bad">CZ</span></td>
+        <td class="num">2</td>
+        <td class="num"><b>7 580 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">7 580 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">0,3%</td>
+        <td class="num">331,7%</td>
+      </tr>
+      
+      <tr>
+        <td><b>Шоколад «Фабрика Крупской · Особый» (набор) (СБИС ОФД)</b></td>
+        <td style="text-align:center"><span class="pill bad">CZ</span></td>
+        <td class="num">3</td>
+        <td class="num"><b>5 670 ₽</b></td>
+        <td class="num">0 ₽</td>
+        <td class="num">5 670 ₽</td>
+        <td class="num">100,0%</td>
+        <td class="num">0,3%</td>
+        <td class="num">331,7%</td>
+      </tr>
+      
+    </table></div>
+  </div>
+
+  <div class="db-sec" id="db-sec-forecast">
+    <h2>6. Математический прогноз выручки и закрытия касс</h2>
+    <div class="fc-row">
+      
+      <div class="fc-card">
+        <span>Прогноз +1 мес. (дек 26)</span>
+        <b>21 293 176 ₽</b>
+        <small>Коридор 95%: 17 849 578 – 24 736 774 ₽ · доверие 91%</small>
+      </div>
+      
+      <div class="fc-card">
+        <span>Прогноз +2 мес. (янв 27)</span>
+        <b>21 420 464 ₽</b>
+        <small>Коридор 95%: 16 550 481 – 26 290 447 ₽ · доверие 90%</small>
+      </div>
+      
+      <div class="fc-card">
+        <span>Прогноз +3 мес. (фев 27)</span>
+        <b>21 269 993 ₽</b>
+        <small>Коридор 95%: 15 305 507 – 27 234 480 ₽ · доверие 88%</small>
+      </div>
+      
+      
+      <div class="fc-card" style="background:linear-gradient(135deg,#0f766e,#0d9488)">
+        <span>Прогноз касс до конца смены</span>
+        <b>259 266 ₽</b>
+        <small>Ожидается ~8 чеков по сети СПб</small>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var c1 = document.getElementById('brief-pnl-chart');
+  if (c1 && window.Chart) {
+    new Chart(c1.getContext('2d'), {
+      type: 'bar',
+      data: {"datasets": [{"backgroundColor": "#059669", "borderRadius": 6, "data": [14373226.0, 14523426.0, 12921724.0, 17164785.0, 14542806.0, 17062126.0, 13109721.0, 14043443.0, 18747756.0, 18117853.0, 21331312.0, 21518487.0, 2219769.0], "label": "\u0412\u044b\u0440\u0443\u0447\u043a\u0430, \u20bd"}, {"backgroundColor": "#f59e0b", "borderRadius": 6, "data": [3545748.0, 3586532.0, 3225244.0, 4168953.0, 3572745.0, 4202509.0, 3098799.0, 3361406.0, 4636359.0, 4506900.0, 5393477.0, 5282458.0, 517655.0], "label": "\u0420\u0430\u0441\u0445\u043e\u0434\u044b 44.01, \u20bd"}, {"backgroundColor": "#1d4ed8", "borderColor": "#1d4ed8", "borderWidth": 3, "data": [3264264.0, 3228042.0, 2889183.0, 3962629.0, 3305563.0, 3831469.0, 3051228.0, 3253224.0, 4185278.0, 4033284.0, 4696484.0, 4897706.0, 537688.0], "label": "EBITDA, \u20bd", "tension": 0.25, "type": "line"}], "labels": ["2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"]},
+      options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+    });
+  }
+  var c2 = document.getElementById('brief-shop-chart');
+  if (c2 && window.Chart) {
+    new Chart(c2.getContext('2d'), {
+      type: 'bar',
+      data: {"datasets": [{"backgroundColor": "#10b981", "borderRadius": 6, "data": [531910.0, 470219.0, 376535.0, 332434.0, 257591.0, 251080.0, 0.0], "label": "\u0412\u044b\u0440\u0443\u0447\u043a\u0430 \u043f\u0435\u0440\u0438\u043e\u0434\u0430, \u20bd"}, {"backgroundColor": "#94a3b8", "borderRadius": 6, "data": [4899154.0, 3857492.0, 3592129.0, 3600240.0, 3101280.0, 2468192.0, 0.0], "label": "\u041f\u0440\u043e\u0448\u043b\u044b\u0439 \u043f\u0435\u0440\u0438\u043e\u0434, \u20bd"}], "labels": ["\u0422\u0420\u0426 \u00ab\u0413\u0430\u043b\u0435\u0440\u0435\u044f\u00bb \u00b7 \u041b\u0438\u0433\u043e\u0432\u0441", "\u0414\u041b\u0422 \u00b7 \u0411. \u041a\u043e\u043d\u044e\u0448\u0435\u043d\u043d\u0430\u044f, 2", "\u00ab\u0421\u0435\u0432\u043a\u0430\u0431\u0435\u043b\u044c \u041f\u043e\u0440\u0442\u00bb \u00b7 \u0412\u0430\u0441", "\u00ab\u041f\u0430\u0441\u0441\u0430\u0436\u00bb \u00b7 \u041d\u0435\u0432\u0441\u043a\u0438\u0439 \u043f\u0440.", "\u00ab\u0411\u043e\u043b\u044c\u0448\u043e\u0439 \u0413\u043e\u0441\u0442\u0438\u043d\u044b\u0439 \u0414\u0432\u043e\u0440", "\u00ab\u041e\u0445\u0442\u0430 \u041c\u043e\u043b\u043b\u00bb \u00b7 \u0411\u0440\u0430\u043d\u0442\u043e\u0432\u0441", "\u041b\u043e\u0433\u0438\u0441\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0445\u0430\u0431 \u00ab\u0428\u0443\u0448"]},
+      options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+    });
+  }
+  var inp = document.getElementById('sku-filter');
+  if (inp) {
+    inp.addEventListener('input', function () {
+      var q = (inp.value || '').trim().toLowerCase();
+      document.querySelectorAll('#sku-tbl tr').forEach(function (tr, i) {
+        if (i === 0) return;
+        tr.style.display = (!q || tr.textContent.toLowerCase().indexOf(q) >= 0) ? '' : 'none';
+      });
+    });
+  }
+  if (window.Gauge4K) {
+    window.Gauge4K.scan(document);
+    window.Gauge4K.resizeAll();
+  }
+  document.querySelectorAll('a.db-jump[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      var id = a.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if (!el) return;
+      ev.preventDefault();
+      var y = el.getBoundingClientRect().top + window.scrollY - 74;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      el.classList.remove('db-pulse');
+      void el.offsetWidth;
+      el.classList.add('db-pulse');
+      setTimeout(function () { el.classList.remove('db-pulse'); }, 1700);
+    });
+  });
+})();
+</script>
+
+</main>
+<script src="./static/theme.js"></script>
+<script>window.__DEMO_BASE="./";</script>
+<script src="./static/demo-runtime.js?v=1"></script>
+</body>
+</html>

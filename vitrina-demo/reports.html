@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru" data-scheme="cobalt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отчёты — Платформа</title>
+<link rel="manifest" href="./static/manifest.json">
+<meta name="theme-color" content="#1d4ed8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Витрина">
+<link rel="icon" type="image/png" sizes="192x192" href="./static/icon-192.png?v=5">
+<link rel="icon" type="image/svg+xml" href="./static/favicon.svg?v=5">
+<link rel="shortcut icon" href="./static/vitrina.ico?v=5">
+<link rel="apple-touch-icon" href="./static/apple-touch-icon.png?v=5">
+<link rel="stylesheet" href="./static/style.css?v=5">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="reports.html"><img class="brand-ico" src="./static/icon-192.png?v=5" alt="" width="26" height="26"> ГК «Нева-Индустрия» · СПб · Витрина</a>
+  <nav>
+    <a href="index.html">Руководителю</a>
+    <a href="reports.html" class="active">Отчёты</a>
+    <a href="sales.html">Продажи</a>
+    <a href="osv.html">Бухгалтерия</a>
+    <a href="docs.html">Документы</a>
+    
+    <a href="director-brief.html" class="nav-cubes">📋 Досье</a>
+    <a href="audit-economist.html" class="nav-cubes">🛡 Аудит</a>
+    <a href="olap-excel.html" class="nav-cubes">🧊 Кубы Excel</a>
+    
+    
+    
+    
+    
+    
+  </nav>
+  <span class="right">
+    <button id="theme-btn" type="button" title="Тёмная тема">🌙</button>
+    <span class="who" title="Публичная демо-витрина"><i class="who-dot"></i>Демо-витрина · Обзор</span> 
+  </span>
+</header>
+<main>
+
+<h1>Отчёты</h1>
+<p class="muted">Демонстрационный стенд с полным набором управленческих, торговых и аудиторских отчётов (данные: ГК «Нева-Индустрия» · СПб).</p>
+<div class="menu">
+
+  <section class="dept dept-dir">
+    <h2>Руководителю <span class="count">2</span></h2>
+    <div class="cards">
+    
+      <a class="report-card" href="index.html"><b>Руководителю</b><span>конструктор: руководитель выбирает показатели и отчёты</span></a>
+    
+      <a class="report-card" href="director-brief.html"><b>Полный отчёт директора с замечаниями</b><span>управленческие замечания, полный расклад (P&amp;L 12 мес., точки СПб, SKU, затраты, ОСВ, кассы) и план действий</span></a>
+    
+    </div>
+  </section>
+
+  <section class="dept dept-buh">
+    <h2>Бухгалтерия <span class="count">4</span></h2>
+    <div class="cards">
+    
+      <a class="report-card" href="osv.html"><b>Оборотно-сальдовая ведомость</b><span>обороты по счетам -&gt; документы</span></a>
+    
+      <a class="report-card" href="docs.html"><b>Журнал документов</b><span>документы за период -&gt; проводки</span></a>
+    
+      <a class="report-card" href="expenses.html"><b>Затраты по статьям (сч. 44.01)</b><span>структура расходов периода -&gt; первичные документы</span></a>
+    
+      <a class="report-card" href="auctions.html"><b>Закупки и экономия 44-ФЗ</b><span>реестр тендеров -&gt; карточка контракта и первичные документы</span></a>
+    
+    </div>
+  </section>
+
+  <section class="dept dept-sales">
+    <h2>Продажи <span class="count">3</span></h2>
+    <div class="cards">
+    
+      <a class="report-card" href="sales.html"><b>Продажи по точкам</b><span>выручка, номенклатура, прибыль и маржа по точкам СПб</span></a>
+    
+      <a class="report-card" href="nomenclature.html"><b>Номенклатура и маржинальность</b><span>рейтинг товаров по выручке, прибыли, марже и ABC-классу</span></a>
+    
+      <a class="report-card" href="pos-checks.html"><b>Журнал чеков онлайн-касс (ОФД)</b><span>первичные чеки касс СПб -&gt; карточка чека и документы 1С/СБИС</span></a>
+    
+    </div>
+  </section>
+
+  <section class="dept dept-econ">
+    <h2>Экономика <span class="count">4</span></h2>
+    <div class="cards">
+    
+      <a class="report-card" href="p/economics_420f73c78b.html"><b>Экономическая модель (50 показателей)</b><span>P&amp;L, безубыточность, риск-аналитика, ABC/XYZ, HHI, GMROI и советы дня</span></a>
+    
+      <a class="report-card" href="p/ml_model_1032192c2c.html"><b>Прогнозный центр и история</b><span>Динамический прогноз на 3 месяца, точность и история показателей</span></a>
+    
+      <a class="report-card" href="olap-excel.html"><b>OLAP-кубы и отчёты Excel</b><span>современные аналитические кубы (P&amp;L, ABC/XYZ, Факторный анализ, ОСВ, Кассы) и выгрузка в Excel</span></a>
+    
+      <a class="report-card" href="audit-economist.html"><b>Аудит и финконтроль экономиста</b><span>Бенфорд (MAD/χ²), Z-score/IQR аномалии, Altman Z″, Beneish M-Score, МСА 320, сверка 1С/СБИС</span></a>
+    
+    </div>
+  </section>
+
+</div>
+
+</main>
+<script src="./static/theme.js"></script>
+<script>window.__DEMO_BASE="./";</script>
+<script src="./static/demo-runtime.js?v=1"></script>
+</body>
+</html>

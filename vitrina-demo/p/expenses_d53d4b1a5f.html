@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru" data-scheme="cobalt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Затраты по статьям (счёт 44.01) — Платформа</title>
+<link rel="manifest" href="../static/manifest.json">
+<meta name="theme-color" content="#1d63b8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Витрина">
+<link rel="icon" type="image/png" sizes="192x192" href="../static/icon-192.png?v=5">
+<link rel="icon" type="image/svg+xml" href="../static/favicon.svg?v=5">
+<link rel="shortcut icon" href="../static/vitrina.ico?v=5">
+<link rel="apple-touch-icon" href="../static/apple-touch-icon.png?v=5">
+<link rel="stylesheet" href="../static/style.css?v=5">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../reports.html"><img class="brand-ico" src="../static/icon-192.png?v=5" alt="" width="26" height="26"> ГК «Нева-Индустрия» · СПб · Витрина</a>
+  <nav>
+    <a href="../index.html">Руководителю</a>
+    <a href="../reports.html">Отчёты</a>
+    <a href="../sales.html">Продажи</a>
+    <a href="../osv.html">Бухгалтерия</a>
+    <a href="../docs.html">Документы</a>
+    
+    <a href="../director-brief.html" class="nav-cubes">📋 Досье</a>
+    <a href="../audit-economist.html" class="nav-cubes">🛡 Аудит</a>
+    <a href="../olap-excel.html" class="nav-cubes">🧊 Кубы Excel</a>
+    
+    
+    
+    
+    
+    
+  </nav>
+  <span class="right">
+    <button id="theme-btn" type="button" title="Тёмная тема">🌙</button>
+    <span class="who" title="Публичная демо-витрина"><i class="who-dot"></i>Демо-витрина · Обзор</span> 
+  </span>
+</header>
+<main>
+
+
+<h1>Затраты по статьям (счёт 44.01)</h1>
+
+<form class="filters" method="get" action="/expenses">
+  <label>С даты <input type="date" name="d1" value="2025-01-01"></label>
+  <label>По дату <input type="date" name="d2" value="2025-12-31"></label>
+  <button type="submit">Показать</button>
+  <a class="preset" href="expenses_4476681078.html">Этот месяц</a><a class="preset" href="expenses_f8969823f0.html">Прошлый месяц</a><a class="preset" href="expenses_415c178545.html">С начала года</a><a class="preset" href="expenses_d53d4b1a5f.html">Прошлый год</a>
+</form>
+
+Нажмите на статью затрат для детализации по месяцам или сразу на номер первичного документа.
+
+  <h2>Статьи затрат 44.01</h2>
+  
+  
+  <p class="muted">Строк: 6.
+    <a href="../expenses.html">Скачать в Excel</a></p>
+  <div class="scroll"><table class="grid">
+  <tr><th>Статья затрат</th><th>Сумма, ₽</th><th>Доля</th></tr>
+  <tr><td><a href="../expenses.html">Оплата труда персонала</a></td><td class="num">1 822 789</td><td>51,4%</td></tr><tr><td><a href="../expenses.html">Аренда торговых площадей</a></td><td class="num">884 526</td><td>24,9%</td></tr><tr><td><a href="../expenses.html">Логистика и доставка</a></td><td class="num">332 939</td><td>9,4%</td></tr><tr><td><a href="../expenses.html">Маркетинг и витрина</a></td><td class="num">221 431</td><td>6,2%</td></tr><tr><td><a href="../expenses.html">Электроэнергия и связь</a></td><td class="num">169 722</td><td>4,8%</td></tr><tr><td><a href="../expenses.html">Упаковка и расходники</a></td><td class="num">114 342</td><td>3,2%</td></tr>
+  <tr class="total"><td>Итого</td><td class="num">3 545 748</td><td></td></tr>
+  </table></div>
+  
+
+  <h2>Первичные документы по расходам и оплатам периода</h2>
+  
+  
+  <p class="muted">Строк: 3.
+    <a href="../expenses.html">Скачать в Excel</a></p>
+  <div class="scroll"><table class="grid">
+  <tr><th>Номер</th><th>Вид операции</th><th>Дата</th><th>Сумма, ₽</th></tr>
+  <tr><td><a href="../docs.html">ПР-00004</a></td><td>Оплата поставщикам</td><td>2025-12-30</td><td class="num">7 109 422</td></tr><tr><td><a href="../docs.html">ПР-00003</a></td><td>Поступление товаров</td><td>2025-12-29</td><td class="num">8 470 800</td></tr><tr><td><a href="../docs.html">ПР-00005</a></td><td>Поступление эквайринга</td><td>2025-12-28</td><td class="num">11 211 116</td></tr>
+  <tr class="total"><td>Итого</td><td></td><td></td><td class="num">26 791 338</td></tr>
+  </table></div>
+  
+
+
+</main>
+<script src="../static/theme.js"></script>
+<script>window.__DEMO_BASE="../";</script>
+<script src="../static/demo-runtime.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru" data-scheme="cobalt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оборотно-сальдовая ведомость — Платформа</title>
+<link rel="manifest" href="./static/manifest.json">
+<meta name="theme-color" content="#1d63b8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Витрина">
+<link rel="icon" type="image/png" sizes="192x192" href="./static/icon-192.png?v=5">
+<link rel="icon" type="image/svg+xml" href="./static/favicon.svg?v=5">
+<link rel="shortcut icon" href="./static/vitrina.ico?v=5">
+<link rel="apple-touch-icon" href="./static/apple-touch-icon.png?v=5">
+<link rel="stylesheet" href="./static/style.css?v=5">
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="reports.html"><img class="brand-ico" src="./static/icon-192.png?v=5" alt="" width="26" height="26"> ГК «Нева-Индустрия» · СПб · Витрина</a>
+  <nav>
+    <a href="index.html">Руководителю</a>
+    <a href="reports.html">Отчёты</a>
+    <a href="sales.html">Продажи</a>
+    <a href="osv.html" class="active">Бухгалтерия</a>
+    <a href="docs.html">Документы</a>
+    
+    <a href="director-brief.html" class="nav-cubes">📋 Досье</a>
+    <a href="audit-economist.html" class="nav-cubes">🛡 Аудит</a>
+    <a href="olap-excel.html" class="nav-cubes">🧊 Кубы Excel</a>
+    
+    
+    
+    
+    
+    
+  </nav>
+  <span class="right">
+    <button id="theme-btn" type="button" title="Тёмная тема">🌙</button>
+    <span class="who" title="Публичная демо-витрина"><i class="who-dot"></i>Демо-витрина · Обзор</span> 
+  </span>
+</header>
+<main>
+
+
+<h1>Оборотно-сальдовая ведомость</h1>
+
+<form class="filters" method="get" action="/osv">
+  <label>С даты <input type="date" name="d1" value="2026-12-01"></label>
+  <label>По дату <input type="date" name="d2" value="2026-12-02"></label>
+  <button type="submit">Показать</button>
+  <a class="preset" href="p/osv_496f2d23d3.html">Этот месяц</a><a class="preset" href="p/osv_dc1f41f833.html">Прошлый месяц</a><a class="preset" href="p/osv_850e5b91a6.html">С начала года</a><a class="preset" href="p/osv_93e970e3f4.html">Прошлый год</a>
+</form>
+
+Нажмите на счёт — документы этого счёта.
+
+  <h2>Счета</h2>
+  
+  
+  <p class="muted">Строк: 7.
+    <a href="downloads/osv_03535f453d.xlsx">Скачать в Excel</a></p>
+  <div class="scroll"><table class="grid">
+  <tr><th>Счёт</th><th>Наименование</th><th>Оборот Дт, ₽</th><th>Оборот Кт, ₽</th></tr>
+  <tr><td><a href="p/osv_account_41_c0c8494645.html">41</a></td><td>Товары на складах и в рознице</td><td class="num">1 785 749</td><td class="num">1 116 991</td></tr><tr><td><a href="p/osv_account_50_64daa1bee4.html">50</a></td><td>Касса организации</td><td class="num">468 659</td><td class="num">0</td></tr><tr><td><a href="p/osv_account_51_3e0f6d3dd1.html">51</a></td><td>Расчётные счета</td><td class="num">1 818 299</td><td class="num">1 027 632</td></tr><tr><td><a href="p/osv_account_60_3d482ac4b7.html">60</a></td><td>Расчёты с поставщиками</td><td class="num">1 027 632</td><td class="num">1 785 749</td></tr><tr><td><a href="p/osv_account_62_e2226b3f93.html">62</a></td><td>Расчёты с покупателями</td><td class="num">2 393 469</td><td class="num">2 286 958</td></tr><tr><td><a href="p/osv_account_90_01_2ec8f011c6.html">90.01</a></td><td>Выручка от продаж</td><td class="num">0</td><td class="num">2 393 469</td></tr><tr><td><a href="p/osv_account_90_02_d9d4c9dfe2.html">90.02</a></td><td>Себестоимость продаж</td><td class="num">1 116 991</td><td class="num">0</td></tr>
+  <tr class="total"><td>Итого</td><td></td><td class="num">8 610 799</td><td class="num">8 610 799</td></tr>
+  </table></div>
+  
+
+
+</main>
+<script src="./static/theme.js"></script>
+<script>window.__DEMO_BASE="./";</script>
+<script src="./static/demo-runtime.js?v=1"></script>
+</body>
+</html>

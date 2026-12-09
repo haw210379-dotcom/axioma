@@ -20,15 +20,38 @@ const types = {
   '.json': 'application/json; charset=utf-8',
   '.xml': 'application/xml',
   '.txt': 'text/plain; charset=utf-8',
+  '.mp4': 'video/mp4',
+  '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  '.apk': 'application/vnd.android.package-archive',
+  '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 };
 
 createServer(async (req, res) => {
   const clean = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^([/\\])+/, '');
   let file = join(root, clean);
   try {
-    if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
+    let st = await stat(file);
+    if (st.isDirectory()) { file = join(file, 'index.html'); st = await stat(file); }
+    const ct = types[extname(file).toLowerCase()] || 'application/octet-stream';
     const body = await readFile(file);
-    res.writeHead(200, { 'Content-Type': types[extname(file).toLowerCase()] || 'application/octet-stream' });
+    const range = req.headers.range;
+    if (range) {
+      const m = /^bytes=(\d*)-(\d*)$/.exec(range);
+      if (m) {
+        const start = m[1] ? Number(m[1]) : 0;
+        const end = m[2] ? Math.min(Number(m[2]), body.length - 1) : body.length - 1;
+        res.writeHead(206, {
+          'Content-Type': ct,
+          'Accept-Ranges': 'bytes',
+          'Content-Range': `bytes ${start}-${end}/${body.length}`,
+          'Content-Length': end - start + 1,
+        });
+        res.end(body.subarray(start, end + 1));
+        return;
+      }
+    }
+    res.writeHead(200, { 'Content-Type': ct, 'Accept-Ranges': 'bytes', 'Content-Length': body.length });
     res.end(body);
   } catch {
     res.writeHead(404, { 'Content-Type': types['.html'] });
