@@ -1834,10 +1834,153 @@ html[data-theme="light"] .ptable__dots { border-bottom-color: rgba(100, 67, 100,
    ========================================================================== */
 ::selection { background: var(--accent); color: #fff; }
 
-/* Мягкая кинематографичная виньетка (только в тёмной теме) */
+/* ===== ЖИВОЙ ПРЕМИАЛЬНЫЙ ФОН С ДВИЖЕНИЕМ (Аура + Финтех-сетка + Интерактивный Canvas) ===== */
+.topbar, #main, .footer { position: relative; z-index: 2; }
+
+.fx-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+.fx-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(88px);
+  will-change: transform;
+  opacity: .72;
+}
+.fx-orb--1 {
+  width: 62vw;
+  height: 62vw;
+  max-width: 860px;
+  max-height: 860px;
+  top: -18%;
+  left: -14%;
+  background: radial-gradient(circle at 42% 42%, rgba(164, 72, 232, .44) 0%, rgba(100, 40, 150, .20) 46%, transparent 72%);
+  animation: fxOrbA 24s ease-in-out infinite alternate;
+}
+.fx-orb--2 {
+  width: 58vw;
+  height: 58vw;
+  max-width: 820px;
+  max-height: 820px;
+  top: 12%;
+  right: -16%;
+  background: radial-gradient(circle at 55% 45%, rgba(231, 103, 130, .42) 0%, rgba(176, 46, 92, .18) 48%, transparent 74%);
+  animation: fxOrbB 20s ease-in-out infinite alternate;
+}
+.fx-orb--3 {
+  width: 54vw;
+  height: 54vw;
+  max-width: 780px;
+  max-height: 780px;
+  bottom: -22%;
+  left: 24%;
+  background: radial-gradient(circle at 50% 50%, rgba(234, 210, 172, .26) 0%, rgba(188, 128, 72, .11) 46%, transparent 72%);
+  animation: fxOrbC 28s ease-in-out infinite alternate;
+}
+
+@keyframes fxOrbA {
+  0%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  50%  { transform: translate3d(10vw, 12vh, 0) scale(1.14) rotate(12deg); }
+  100% { transform: translate3d(-4vw, 22vh, 0) scale(.94) rotate(-8deg); }
+}
+@keyframes fxOrbB {
+  0%   { transform: translate3d(0, 0, 0) scale(1.04) rotate(0deg); }
+  50%  { transform: translate3d(-12vw, 16vh, 0) scale(.92) rotate(-14deg); }
+  100% { transform: translate3d(-5vw, -8vh, 0) scale(1.15) rotate(10deg); }
+}
+@keyframes fxOrbC {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(14vw, -16vh, 0) scale(1.16); }
+  100% { transform: translate3d(-12vw, -6vh, 0) scale(.92); }
+}
+
+/* Тонкая архитектурная финтех-сетка, живая по краям экрана */
+.fx-grid {
+  position: absolute;
+  inset: -64px;
+  background-image:
+    linear-gradient(to right, rgba(234, 210, 172, .055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(234, 210, 172, .055) 1px, transparent 1px);
+  background-size: 68px 68px;
+  -webkit-mask-image: radial-gradient(88% 78% at 50% 42%, rgba(0, 0, 0, .28) 0%, rgba(0, 0, 0, .86) 68%, rgba(0, 0, 0, .95) 100%);
+  mask-image: radial-gradient(88% 78% at 50% 42%, rgba(0, 0, 0, .28) 0%, rgba(0, 0, 0, .86) 68%, rgba(0, 0, 0, .95) 100%);
+  animation: fxGridDrift 32s linear infinite;
+}
+@keyframes fxGridDrift {
+  0%   { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(68px, 68px, 0); }
+}
+
+/* Плавный диагональный луч золотисто-кораллового света */
+.fx-beam {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    118deg,
+    transparent 38%,
+    rgba(231, 103, 130, .06) 46%,
+    rgba(234, 210, 172, .095) 50%,
+    rgba(164, 92, 232, .06) 54%,
+    transparent 62%
+  );
+  animation: fxBeamSweep 15s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes fxBeamSweep {
+  0%   { transform: translate3d(-32%, -10%, 0); opacity: .35; }
+  50%  { transform: translate3d(28%, 10%, 0); opacity: .95; }
+  100% { transform: translate3d(-32%, -10%, 0); opacity: .35; }
+}
+
+.fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Светлая тема — воздушный шёлковый перламутр + кораллово-сиреневые волны */
+html[data-theme="light"] .fx-orb { opacity: .48; filter: blur(96px); }
+html[data-theme="light"] .fx-orb--1 {
+  background: radial-gradient(circle at 42% 42%, rgba(162, 102, 214, .26) 0%, rgba(132, 74, 168, .09) 50%, transparent 72%);
+}
+html[data-theme="light"] .fx-orb--2 {
+  background: radial-gradient(circle at 55% 45%, rgba(231, 103, 130, .24) 0%, rgba(204, 58, 91, .08) 50%, transparent 72%);
+}
+html[data-theme="light"] .fx-orb--3 {
+  background: radial-gradient(circle at 50% 50%, rgba(224, 178, 114, .24) 0%, rgba(188, 134, 68, .08) 50%, transparent 72%);
+}
+html[data-theme="light"] .fx-grid {
+  background-image:
+    linear-gradient(to right, rgba(100, 67, 100, .065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(100, 67, 100, .065) 1px, transparent 1px);
+}
+html[data-theme="light"] .fx-beam {
+  background: linear-gradient(
+    118deg,
+    transparent 38%,
+    rgba(204, 58, 91, .055) 47%,
+    rgba(234, 194, 132, .085) 50%,
+    rgba(124, 72, 178, .05) 53%,
+    transparent 62%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-orb, .fx-grid, .fx-beam { animation: none !important; }
+}
+
+/* Мягкая кинематографичная виньетка (деликатная, чтобы боковые переливы фона дышали) */
 .fx-vignette {
   position: fixed; inset: 0; z-index: 35; pointer-events: none;
-  background: radial-gradient(122% 94% at 50% 45%, transparent 60%, rgba(5, 2, 10, .48) 100%);
+  background: radial-gradient(128% 96% at 50% 45%, transparent 66%, rgba(5, 2, 10, .30) 100%);
 }
 html[data-theme="light"] .fx-vignette { display: none; }
 

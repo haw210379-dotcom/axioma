@@ -1039,4 +1039,260 @@
     });
   }
 
+  // 14. Живой кинематографичный фон Canvas (шёлковые волны + созвездие + параллакс + реакция на курсор)
+  const fxCanvas = $('[data-fx-canvas]');
+  if (fxCanvas && fxCanvas.getContext) {
+    const ctx = fxCanvas.getContext('2d', { alpha: true });
+    const reduced = prefersReduced();
+    let W = 0; let H = 0; let dpr = 1;
+    let rafId = 0;
+    let nodes = [];
+    let sparks = [];
+    const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, active: false };
+    let scrollY = window.scrollY;
+    let smoothScroll = scrollY;
+
+    const palette = () => {
+      const light = root.dataset.theme === 'light';
+      return light
+        ? {
+            waves: [
+              'rgba(204, 58, 91, 0.16)',
+              'rgba(122, 68, 168, 0.14)',
+              'rgba(176, 128, 62, 0.14)',
+            ],
+            nodes: ['rgba(204, 58, 91, 0.55)', 'rgba(116, 62, 158, 0.48)', 'rgba(176, 124, 52, 0.52)'],
+            line: [130, 72, 146],
+            lineMaxA: 0.20,
+            mouseLine: [204, 58, 91],
+            glowA: 'rgba(204, 58, 91, 0.10)',
+            glowB: 'rgba(128, 72, 178, 0.06)',
+            spark: 'rgba(204, 58, 91, 0.45)',
+          }
+        : {
+            waves: [
+              'rgba(231, 103, 130, 0.24)',
+              'rgba(164, 96, 240, 0.20)',
+              'rgba(234, 210, 172, 0.22)',
+            ],
+            nodes: ['rgba(255, 146, 172, 0.85)', 'rgba(234, 210, 172, 0.85)', 'rgba(186, 134, 255, 0.78)'],
+            line: [234, 210, 172],
+            lineMaxA: 0.22,
+            mouseLine: [255, 138, 163],
+            glowA: 'rgba(231, 103, 130, 0.15)',
+            glowB: 'rgba(234, 210, 172, 0.07)',
+            spark: 'rgba(234, 210, 172, 0.72)',
+          };
+    };
+
+    const seed = () => {
+      const mobile = W < 760;
+      const count = mobile ? 22 : Math.min(58, Math.max(36, Math.round((W * H) / 26000)));
+      nodes = Array.from({ length: count }, (_, i) => {
+        // Распределяем чуть больше частиц ближе к боковым полям, чтобы края экрана красиво дышали
+        let x = Math.random() * W;
+        if (!mobile && i % 3 !== 0) {
+          x = Math.random() < 0.5 ? Math.random() * (W * 0.26) : W - Math.random() * (W * 0.26);
+        }
+        return {
+          x,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.34,
+          vy: (Math.random() - 0.5) * 0.28,
+          r: 1.3 + Math.random() * 2.1,
+          z: 0.35 + Math.random() * 0.85, // слой глубины для параллакса
+          phase: Math.random() * Math.PI * 2,
+          ci: i % 3,
+        };
+      });
+      const sparkCount = mobile ? 10 : 22;
+      sparks = Array.from({ length: sparkCount }, () => ({
+        x: Math.random() < 0.5 ? Math.random() * (W * 0.24) : W - Math.random() * (W * 0.24),
+        y: Math.random() * H,
+        vy: -(0.18 + Math.random() * 0.42),
+        drift: Math.random() * Math.PI * 2,
+        r: 0.9 + Math.random() * 1.5,
+        a: 0.25 + Math.random() * 0.65,
+      }));
+    };
+
+    const resize = () => {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      fxCanvas.width = Math.round(W * dpr);
+      fxCanvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seed();
+      if (reduced) drawFrame(0);
+    };
+
+    const drawWaves = (t, pal) => {
+      const specs = [
+        { yBase: H * 0.26, amp: 46, freq: 0.0022, speed: 0.00055, width: 1.6, color: pal.waves[0], shift: 0 },
+        { yBase: H * 0.54, amp: 58, freq: 0.0018, speed: -0.00042, width: 1.4, color: pal.waves[1], shift: 2.1 },
+        { yBase: H * 0.78, amp: 42, freq: 0.0025, speed: 0.00038, width: 1.3, color: pal.waves[2], shift: 4.2 },
+      ];
+      const parallax = (smoothScroll * 0.06) % (H * 0.4);
+      for (let s = 0; s < specs.length; s++) {
+        const w = specs[s];
+        ctx.beginPath();
+        const step = Math.max(18, Math.round(W / 44));
+        for (let x = -step; x <= W + step; x += step) {
+          const y = w.yBase - parallax * (0.25 + s * 0.12)
+            + Math.sin(x * w.freq + t * w.speed + w.shift) * w.amp
+            + Math.cos(x * w.freq * 0.55 - t * w.speed * 1.3) * (w.amp * 0.45);
+          if (x === -step) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = w.color;
+        ctx.lineWidth = w.width;
+        ctx.stroke();
+      }
+    };
+
+    const drawFrame = (t) => {
+      ctx.clearRect(0, 0, W, H);
+      const pal = palette();
+
+      smoothScroll += (scrollY - smoothScroll) * 0.08;
+      if (mouse.active) {
+        mouse.x += (mouse.tx - mouse.x) * 0.1;
+        mouse.y += (mouse.ty - mouse.y) * 0.1;
+      }
+
+      // 1. Мягкий ореол за курсором
+      if (mouse.active && canHover) {
+        const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 260);
+        g.addColorStop(0, pal.glowA);
+        g.addColorStop(0.5, pal.glowB);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(mouse.x, mouse.y, 260, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 2. Плавные шёлковые финтех-волны
+      drawWaves(t, pal);
+
+      // 3. Обновляем и рисуем живое созвездие с 3D-параллаксом
+      const linkDist = W < 760 ? 115 : 168;
+      const pts = [];
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        if (!reduced) {
+          n.x += n.vx * n.z;
+          n.y += n.vy * n.z;
+          if (n.x < -30) n.x = W + 30;
+          else if (n.x > W + 30) n.x = -30;
+          if (n.y < -30) n.y = H + 30;
+          else if (n.y > H + 30) n.y = -30;
+        }
+        const py = ((n.y - smoothScroll * 0.14 * n.z) % (H + 60) + (H + 60)) % (H + 60) - 30;
+        pts.push({ x: n.x, y: py, n });
+      }
+
+      // Соединительные нити между близкими узлами
+      ctx.lineWidth = 0.85;
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i];
+        for (let j = i + 1; j < pts.length; j++) {
+          const b = pts[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < linkDist * linkDist) {
+            const alpha = (1 - Math.sqrt(d2) / linkDist) * pal.lineMaxA;
+            ctx.strokeStyle = `rgba(${pal.line[0]},${pal.line[1]},${pal.line[2]},${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+        // Тонкое притяжение нитями к курсору
+        if (mouse.active && canHover) {
+          const mdx = a.x - mouse.x;
+          const mdy = a.y - mouse.y;
+          const md2 = mdx * mdx + mdy * mdy;
+          if (md2 < 210 * 210) {
+            const ma = (1 - Math.sqrt(md2) / 210) * 0.36;
+            ctx.strokeStyle = `rgba(${pal.mouseLine[0]},${pal.mouseLine[1]},${pal.mouseLine[2]},${ma.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Светящиеся точки-звёзды
+      for (let i = 0; i < pts.length; i++) {
+        const { x, y, n } = pts[i];
+        const pulse = 0.72 + 0.28 * Math.sin(t * 0.0018 + n.phase);
+        const rad = n.r * pulse;
+        ctx.fillStyle = pal.nodes[n.ci];
+        ctx.beginPath();
+        ctx.arc(x, y, rad, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 4. Восходящие золотистые искры вдоль боковых полей
+      ctx.fillStyle = pal.spark;
+      for (let i = 0; i < sparks.length; i++) {
+        const sp = sparks[i];
+        if (!reduced) {
+          sp.y += sp.vy;
+          sp.x += Math.sin(t * 0.001 + sp.drift) * 0.22;
+          if (sp.y < -12) {
+            sp.y = H + 12;
+            sp.x = Math.random() < 0.5 ? Math.random() * (W * 0.24) : W - Math.random() * (W * 0.24);
+          }
+        }
+        const flick = sp.a * (0.55 + 0.45 * Math.sin(t * 0.003 + sp.drift));
+        ctx.globalAlpha = flick;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    const loop = (t) => {
+      drawFrame(t);
+      rafId = requestAnimationFrame(loop);
+    };
+
+    const start = () => {
+      if (reduced || rafId) return;
+      rafId = requestAnimationFrame(loop);
+    };
+    const stop = () => {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    };
+
+    resize();
+    if (!reduced) start();
+
+    let resizeTimer = 0;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 160);
+    }, { passive: true });
+    window.addEventListener('scroll', () => { scrollY = window.scrollY; }, { passive: true });
+    if (canHover) {
+      window.addEventListener('pointermove', (e) => {
+        mouse.tx = e.clientX;
+        mouse.ty = e.clientY;
+        if (!mouse.active) { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; }
+      }, { passive: true });
+      window.addEventListener('pointerleave', () => { mouse.active = false; });
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else start();
+    });
+  }
+
 })();
