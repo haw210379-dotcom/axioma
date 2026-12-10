@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Админка AXIOMA — простое управление сайтом</title>
+  <link rel="icon" href="../assets/img/logo-orig.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('axioma-admin-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="admin.css?v=2">
+</head>
+<body>
+  <div class="adm-shell">
+    <!-- ЛЕВОЕ МЕНЮ -->
+    <aside class="adm-side" id="admSide" aria-label="Разделы сайта">
+      <div class="adm-brand">
+        <a href="../" class="adm-brand-link" target="_blank" rel="noopener" title="Открыть сам сайт в новой вкладке">
+          <img src="../assets/img/logo-orig.png" alt="AXIOMA" class="adm-logo">
+          <div class="adm-brand-txt">
+            <strong>AXIOMA</strong>
+            <span>Управление сайтом</span>
+          </div>
+        </a>
+        <button type="button" class="adm-icon-btn adm-side-close" id="btnSideClose" aria-label="Закрыть меню">✕</button>
+      </div>
+
+      <div class="adm-mode-pill" id="modePill">
+        <span class="dot"></span>
+        <span class="txt">Подключение…</span>
+      </div>
+
+      <div class="adm-quick-search">
+        <span class="qs-ico" aria-hidden="true">🔍</span>
+        <input type="search" id="quickSearch" placeholder="Найти услугу, цену, новость…" autocomplete="off">
+      </div>
+      <div class="adm-search-results" id="searchResults" hidden></div>
+
+      <nav class="adm-nav" id="admNav">
+        <div class="adm-nav-group">Что менять на сайте</div>
+        <button type="button" class="adm-nav-item active" data-tab="home">
+          <span class="ni-ico">🏠</span>
+          <span class="ni-lbl">Главная страница</span>
+        </button>
+        <button type="button" class="adm-nav-item" data-tab="tariffs">
+          <span class="ni-ico">💰</span>
+          <span class="ni-lbl">Цены и тарифы</span>
+          <span class="ni-cnt" id="cnt-tariffs">—</span>
+        </button>
+        <button type="button" class="adm-nav-item" data-tab="services">
+          <span class="ni-ico">🧩</span>
+          <span class="ni-lbl">Услуги</span>
+          <span class="ni-cnt" id="cnt-services">—</span>
+        </button>
+        <button type="button" class="adm-nav-item" data-tab="news">
+          <span class="ni-ico">📰</span>
+          <span class="ni-lbl">Новости и законы</span>
+          <span class="ni-cnt" id="cnt-news">—</span>
+        </button>
+        <button type="button" class="adm-nav-item" data-tab="site">
+          <span class="ni-ico">📞</span>
+          <span class="ni-lbl">Контакты и реквизиты</span>
+        </button>
+        <button type="button" class="adm-nav-item" data-tab="clients">
+          <span class="ni-ico">🤝</span>
+          <span class="ni-lbl">Клиенты и партнёры</span>
+          <span class="ni-cnt" id="cnt-clients">—</span>
+        </button>
+        <button type="button" class="adm-nav-item" data-tab="glossary">
+          <span class="ni-ico">📚</span>
+          <span class="ni-lbl">Справочник</span>
+          <span class="ni-cnt" id="cnt-glossary">—</span>
+        </button>
+
+        <div class="adm-nav-group">Фотографии и безопасность</div>
+        <button type="button" class="adm-nav-item" data-tab="media">
+          <span class="ni-ico">🖼️</span>
+          <span class="ni-lbl">Картинки и фото</span>
+          <span class="ni-cnt" id="cnt-media">—</span>
+        </button>
+        <button type="button" class="adm-nav-item" data-tab="backups">
+          <span class="ni-ico">🕰️</span>
+          <span class="ni-lbl">История и откат</span>
+          <span class="ni-cnt" id="cnt-backups">0</span>
+        </button>
+      </nav>
+
+      <div class="adm-side-foot">
+        <a href="../" target="_blank" rel="noopener" class="adm-open-site">
+          <span>🌐 Открыть сайт в новой вкладке</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="adm-side-backdrop" id="sideBackdrop"></div>
+
+    <!-- ОСНОВНАЯ РАБОЧАЯ ОБЛАСТЬ -->
+    <div class="adm-main">
+      <!-- ВЕРХНЯЯ ПАНЕЛЬ ДЕЙСТВИЙ -->
+      <header class="adm-top">
+        <div class="adm-top-left">
+          <button type="button" class="adm-icon-btn adm-burger" id="btnSideOpen" aria-label="Открыть меню">☰</button>
+          <div class="adm-top-title">
+            <h1 id="pageTitle">Главная страница</h1>
+            <p id="pageSub">Меняйте тексты, цены, фото и нажимайте «Сохранить на сайте»</p>
+          </div>
+        </div>
+
+        <div class="adm-top-actions">
+          <span class="adm-dirty-badge" id="dirtyBadge" hidden>● Есть несохранённые правки</span>
+          <button type="button" class="adm-btn adm-btn-ghost" id="btnHelp" title="Короткая подсказка за 15 секунд">
+            <span>❓</span><span class="btn-txt">Помощь</span>
+          </button>
+          <button type="button" class="adm-icon-btn" id="btnTheme" title="Светлая или тёмная тема" aria-label="Переключить тему">🌙</button>
+          <button type="button" class="adm-btn adm-btn-soft" id="btnPreview">
+            <span>👁️</span><span class="btn-txt">Посмотреть сайт</span>
+          </button>
+          <button type="button" class="adm-btn adm-btn-save" id="btnSave">
+            <span>💾</span><span id="btnSaveTxt">Сохранить на сайте</span>
+          </button>
+          <button type="button" class="adm-btn adm-btn-publish" id="btnPublish" title="Отправить обновлённый сайт в интернет на GitHub Pages">
+            <span>🚀</span><span class="btn-txt">В интернет</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- БАННЕР РЕЖИМА / ПОДСКАЗКИ -->
+      <div class="adm-banners" id="admBanners">
+        <div class="adm-welcome" id="welcomeBanner">
+          <div class="aw-steps">
+            <div class="aw-step"><strong>1</strong><span>Выберите раздел слева и поправьте текст, цену или картинку</span></div>
+            <div class="aw-arrow">→</div>
+            <div class="aw-step"><strong>2</strong><span>Нажмите зелёную кнопку <b>«Сохранить на сайте»</b></span></div>
+            <div class="aw-arrow">→</div>
+            <div class="aw-step"><strong>3</strong><span>Нажмите <b>«В интернет»</b> — клиенты увидят обновление через минуту</span></div>
+          </div>
+          <button type="button" class="aw-close" id="btnCloseWelcome" aria-label="Скрыть подсказку" title="Скрыть подсказку">Понятно ✕</button>
+        </div>
+        <div class="adm-online-banner" id="onlineBanner" hidden>
+          <div class="aob-ico">🌐</div>
+          <div class="aob-txt">
+            <strong>Вы открыли онлайн-версию админки (просмотр и экспорт)</strong>
+            <p>Чтобы сохранять правки, загружать фото и публиковать сайт в 1 клик, просто дважды нажмите файл <code>Открыть_Админку_AXIOMA.bat</code> в папке сайта на вашем компьютере. Здесь вы всё равно можете редактировать и скачать готовые файлы кнопкой «Скачать изменения».</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- СОДЕРЖИМОЕ РАЗДЕЛА -->
+      <main class="adm-content" id="admContent">
+        <div class="adm-loading">
+          <div class="adm-spinner"></div>
+          <p>Загружаем содержимое сайта AXIOMA…</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: ПРЕДПРОСМОТР САЙТА -->
+  <div class="adm-modal" id="previewModal" hidden role="dialog" aria-modal="true" aria-label="Предпросмотр сайта">
+    <div class="adm-modal-card adm-preview-card">
+      <div class="adm-modal-head">
+        <div class="pv-left">
+          <strong>👁️ Как сайт выглядит сейчас</strong>
+          <select id="previewPageSelect" class="adm-select-sm" aria-label="Страница для предпросмотра">
+            <option value="../">🏠 Главная страница</option>
+            <option value="../tariffs/">💰 Цены и тарифы</option>
+            <option value="../services/">🧩 Все услуги</option>
+            <option value="../services/vitrina-1c/">📊 BI-Витрина 1С</option>
+            <option value="../news/">📰 Новости и законы</option>
+            <option value="../clients/">🤝 Клиенты и партнёры</option>
+            <option value="../spravochnik/">📚 Справочник</option>
+            <option value="../about/">🏢 О компании</option>
+            <option value="../contacts/">📞 Контакты</option>
+          </select>
+        </div>
+        <div class="pv-devices" role="group" aria-label="Устройство предпросмотра">
+          <button type="button" class="pv-dev active" data-dev="desktop">💻 Компьютер</button>
+          <button type="button" class="pv-dev" data-dev="mobile">📱 Телефон</button>
+          <button type="button" class="adm-btn adm-btn-ghost adm-btn-sm" id="btnPreviewReload">↻ Обновить</button>
+        </div>
+        <button type="button" class="adm-icon-btn" data-close-modal="previewModal" aria-label="Закрыть предпросмотр">✕</button>
+      </div>
+      <div class="pv-stage" id="previewStage">
+        <iframe id="previewFrame" title="Предпросмотр сайта AXIOMA"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: ВЫБОР И ЗАГРУЗКА КАРТИНКИ -->
+  <div class="adm-modal" id="imgModal" hidden role="dialog" aria-modal="true" aria-label="Выбор картинки">
+    <div class="adm-modal-card adm-img-card">
+      <div class="adm-modal-head">
+        <strong>🖼️ Выберите картинку или загрузите новую</strong>
+        <button type="button" class="adm-icon-btn" data-close-modal="imgModal" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="adm-img-body">
+        <div class="adm-dropzone" id="modalDropzone">
+          <input type="file" id="modalFileInput" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+          <div class="dz-ico">📤</div>
+          <div>
+            <strong>Загрузить новое фото с компьютера</strong>
+            <p>Перетащите картинку сюда или нажмите — PNG, JPG, WEBP или SVG до 12 МБ</p>
+          </div>
+          <div class="dz-controls">
+            <select id="modalUploadFolder" class="adm-select-sm" aria-label="Папка для сохранения">
+              <option value="img">Общие фото (assets/img)</option>
+              <option value="clients">Логотипы клиентов</option>
+              <option value="partners">Логотипы партнёров</option>
+              <option value="orig">Фото команды</option>
+            </select>
+            <button type="button" class="adm-btn adm-btn-soft adm-btn-sm" id="btnModalPickFile">Выбрать файл</button>
+          </div>
+        </div>
+        <div class="adm-img-toolbar">
+          <input type="search" id="imgPickerSearch" class="adm-input" placeholder="Поиск картинки по названию…">
+          <span class="adm-muted" id="imgPickerCount">0 картинок</span>
+        </div>
+        <div class="adm-img-grid" id="imgPickerGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: ПОМОЩЬ ЗА 15 СЕКУНД -->
+  <div class="adm-modal" id="helpModal" hidden role="dialog" aria-modal="true" aria-label="Инструкция по работе с админкой">
+    <div class="adm-modal-card adm-help-card">
+      <div class="adm-modal-head">
+        <strong>✨ Как пользоваться админкой — за 15 секунд</strong>
+        <button type="button" class="adm-icon-btn" data-close-modal="helpModal" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="adm-help-body">
+        <div class="help-step">
+          <span class="hs-num">1</span>
+          <div>
+            <h4>Выберите нужный раздел слева</h4>
+            <p>Хотите поменять телефон — откройте <b>«Контакты и реквизиты»</b>. Поменять цену — <b>«Цены и тарифы»</b>. Добавить статью — <b>«Новости и законы»</b>.</p>
+          </div>
+        </div>
+        <div class="help-step">
+          <span class="hs-num">2</span>
+          <div>
+            <h4>Исправьте текст, цифру или фото</h4>
+            <p>Слова в <code>[квадратных скобках]</code> в больших заголовках красиво подсвечиваются фирменным коралловым цветом сайта. Картинку можно заменить кнопкой <b>«Выбрать фото»</b>.</p>
+          </div>
+        </div>
+        <div class="help-step">
+          <span class="hs-num">3</span>
+          <div>
+            <h4>Нажмите зелёную кнопку «Сохранить на сайте»</h4>
+            <p>Также работает привычное сочетание клавиш <b>Ctrl + S</b>. Сайт автоматически пересоберёт все 60+ страниц за долю секунды. Посмотрите результат кнопкой <b>«Посмотреть сайт»</b>!</p>
+          </div>
+        </div>
+        <div class="help-step">
+          <span class="hs-num">4</span>
+          <div>
+            <h4>Нажмите синюю кнопку «В интернет»</h4>
+            <p>Админка сама отправит обновлённый сайт на GitHub Pages. Через 30–60 секунд все клиенты увидят свежую версию сайта!</p>
+          </div>
+        </div>
+        <div class="help-safe">
+          <strong>🛡️ Невозможно ничего сломать!</strong>
+          <p>Перед каждым сохранением админка автоматически делает резервную копию. В разделе <b>«История и откат»</b> всегда можно нажать <b>«Вернуть эту версию»</b> и откатить сайт назад.</p>
+        </div>
+      </div>
+      <div class="adm-modal-foot">
+        <button type="button" class="adm-btn adm-btn-save" data-close-modal="helpModal">Всё понятно, поехали!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО: ПОДТВЕРЖДЕНИЕ (УДАЛЕНИЕ / ОТКАТ / ПУБЛИКАЦИЯ) -->
+  <div class="adm-modal" id="confirmModal" hidden role="dialog" aria-modal="true" aria-label="Подтверждение действия">
+    <div class="adm-modal-card adm-confirm-card">
+      <div class="adm-modal-head">
+        <strong id="confirmTitle">Подтвердите действие</strong>
+        <button type="button" class="adm-icon-btn" data-close-modal="confirmModal" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="adm-confirm-body">
+        <p id="confirmText"></p>
+        <div id="confirmInputWrap" hidden>
+          <label class="adm-label" for="confirmInput" id="confirmInputLabel">Короткое описание правки (необязательно)</label>
+          <input type="text" id="confirmInput" class="adm-input" placeholder="Например: Обновили цены на УСН">
+        </div>
+      </div>
+      <div class="adm-modal-foot">
+        <button type="button" class="adm-btn adm-btn-ghost" data-close-modal="confirmModal">Отмена</button>
+        <button type="button" class="adm-btn adm-btn-save" id="confirmOkBtn">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ВСПЛЫВАЮЩИЕ УВЕДОМЛЕНИЯ -->
+  <div class="adm-toasts" id="admToasts" aria-live="polite"></div>
+
+  <script src="admin.js?v=1"></script>
+</body>
+</html>
